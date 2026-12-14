@@ -1,0 +1,16 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Model weights (distributed separately via GitHub Releases / Zenodo after manuscript submission)
+weights/*.pt
+weights/*.pth
+weights/*.pkl
+
+# Local runtime outputs & OS clutter
+results_auto/
+results_costvol/
+.DS_Store
+*.swp

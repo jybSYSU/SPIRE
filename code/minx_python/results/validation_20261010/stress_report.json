@@ -1,0 +1,193 @@
+{
+  "implementation": "minxpy",
+  "version": "0.1.0",
+  "seed": 20261010,
+  "n_per_scenario": 192,
+  "n_total": 2112,
+  "python": "3.13.9",
+  "numpy": "2.2.6",
+  "elapsed_s": 1.845927176999794,
+  "retrieval_config": {
+    "min_height_agl_m": 250.0,
+    "max_height_ellipsoid_m": 9000.0,
+    "max_wind_ms": 30.0
+  },
+  "scenarios": {
+    "ideal": {
+      "n": 192,
+      "n_valid": 192,
+      "valid_fraction": 1.0,
+      "height_bias_m": 1.1959820519700983,
+      "height_mae_m": 1.4652548056816765,
+      "height_rmse_m": 1.7645351325254597,
+      "height_abs_error_p95_m": 3.3390808279847985,
+      "height_abs_error_max_m": 3.9486563186310377,
+      "wind_vector_rmse_ms": 3.35120049740083e-05,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "0": 192
+      }
+    },
+    "terrain_relief": {
+      "n": 192,
+      "n_valid": 192,
+      "valid_fraction": 1.0,
+      "height_bias_m": 1.1935988519920226,
+      "height_mae_m": 1.467632412479734,
+      "height_rmse_m": 1.7661205225355416,
+      "height_abs_error_p95_m": 3.3399387725972245,
+      "height_abs_error_max_m": 3.948827081878335,
+      "wind_vector_rmse_ms": 3.3575784711050347e-05,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "0": 192
+      }
+    },
+    "pixel_noise_0_10": {
+      "n": 192,
+      "n_valid": 192,
+      "valid_fraction": 1.0,
+      "height_bias_m": 1.3956144193054782,
+      "height_mae_m": 12.093835593788498,
+      "height_rmse_m": 15.44001467352429,
+      "height_abs_error_p95_m": 29.843154906860732,
+      "height_abs_error_max_m": 52.72871536175899,
+      "wind_vector_rmse_ms": 0.16293806786994064,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "0": 192
+      }
+    },
+    "pixel_noise_0_25": {
+      "n": 192,
+      "n_valid": 192,
+      "valid_fraction": 1.0,
+      "height_bias_m": 0.7381881763136177,
+      "height_mae_m": 30.575212880863713,
+      "height_rmse_m": 41.666382887700856,
+      "height_abs_error_p95_m": 89.39979933367846,
+      "height_abs_error_max_m": 136.34733978866507,
+      "wind_vector_rmse_ms": 0.4623195269685418,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "0": 192
+      }
+    },
+    "one_camera_outlier": {
+      "n": 192,
+      "n_valid": 192,
+      "valid_fraction": 1.0,
+      "height_bias_m": 3.4281327820458283,
+      "height_mae_m": 6.26546384683093,
+      "height_rmse_m": 19.229724774505254,
+      "height_abs_error_p95_m": 44.01501045884754,
+      "height_abs_error_max_m": 106.83778734664065,
+      "wind_vector_rmse_ms": 3.809740074427246e-05,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "0": 192
+      }
+    },
+    "two_comparison_cameras": {
+      "n": 192,
+      "n_valid": 192,
+      "valid_fraction": 1.0,
+      "height_bias_m": 0.12803861001745057,
+      "height_mae_m": 0.1617528633540625,
+      "height_rmse_m": 0.1952027828860769,
+      "height_abs_error_p95_m": 0.37807086476102536,
+      "height_abs_error_max_m": 0.44944074493059816,
+      "wind_vector_rmse_ms": 4.019172499896074e-06,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "0": 192
+      }
+    },
+    "one_comparison_camera": {
+      "n": 192,
+      "n_valid": 0,
+      "valid_fraction": 0.0,
+      "height_bias_m": null,
+      "height_mae_m": null,
+      "height_rmse_m": null,
+      "height_abs_error_p95_m": null,
+      "height_abs_error_max_m": null,
+      "wind_vector_rmse_ms": null,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "1": 192
+      }
+    },
+    "near_along_2_deg": {
+      "n": 192,
+      "n_valid": 0,
+      "valid_fraction": 0.0,
+      "height_bias_m": null,
+      "height_mae_m": null,
+      "height_rmse_m": null,
+      "height_abs_error_p95_m": null,
+      "height_abs_error_max_m": null,
+      "wind_vector_rmse_ms": null,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "2": 192
+      }
+    },
+    "exact_along": {
+      "n": 192,
+      "n_valid": 0,
+      "valid_fraction": 0.0,
+      "height_bias_m": null,
+      "height_mae_m": null,
+      "height_rmse_m": null,
+      "height_abs_error_p95_m": null,
+      "height_abs_error_max_m": null,
+      "wind_vector_rmse_ms": null,
+      "valid_with_height_error_over_250m": 0,
+      "quality_flag_counts": {
+        "2": 192
+      }
+    },
+    "near_along_5_deg_noise": {
+      "n": 192,
+      "n_valid": 191,
+      "valid_fraction": 0.9947916666666666,
+      "height_bias_m": 16.80001246247791,
+      "height_mae_m": 89.0117771893856,
+      "height_rmse_m": 113.15775014729039,
+      "height_abs_error_p95_m": 205.1967836268775,
+      "height_abs_error_max_m": 471.0782402381367,
+      "wind_vector_rmse_ms": 1.2911516470578177,
+      "valid_with_height_error_over_250m": 5,
+      "quality_flag_counts": {
+        "0": 191,
+        "32": 1
+      }
+    },
+    "wind_direction_error_5_deg": {
+      "n": 192,
+      "n_valid": 192,
+      "valid_fraction": 1.0,
+      "height_bias_m": 12.326604854888203,
+      "height_mae_m": 121.4337974435269,
+      "height_rmse_m": 142.23797723378783,
+      "height_abs_error_p95_m": 255.67443290631093,
+      "height_abs_error_max_m": 356.45025980072205,
+      "wind_vector_rmse_ms": 1.6399159066531708,
+      "valid_with_height_error_over_250m": 11,
+      "quality_flag_counts": {
+        "0": 192
+      }
+    }
+  },
+  "checks": {
+    "ideal_all_valid": true,
+    "ideal_max_error_below_50m": true,
+    "one_comparison_camera_rejected": true,
+    "exact_along_rejected": true,
+    "clipped_near_along_rejected": true
+  },
+  "passed": true,
+  "evidence_scope": "Synthetic spherical forward model plus perturbations. Does not establish real-scene accuracy or full IDL equivalence.",
+  "metrics_scope": "Errors are calculated only for valid outputs; coverage is reported separately."
+}

@@ -1,0 +1,2 @@
+point_index,height_ellipsoid_m,height_agl_m,zero_wind_height_ellipsoid_m,zero_wind_height_agl_m,wind_cross_ms,wind_along_ms,height_camera_spread_m,quality_flag,zero_wind_quality_flag,n_cameras,camera_indices
+0,2301.667821176521,2201.667821176521,2301.1742422985844,2201.1742422985844,5.001727424296911,0.0,4.013495537768471,0,0,2,0 2

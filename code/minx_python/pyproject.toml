@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minxpy"
+version = "0.1.0"
+description = "Python port of the MINX 4.1 stereo height and wind core"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+license = {file = "LICENSE.txt"}
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+native = ["pyhdf>=0.11", "scipy>=1.10", "pyproj>=3.4", "matplotlib>=3.6"]
+
+[project.scripts]
+minxpy = "minxpy.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["minxpy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

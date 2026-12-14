@@ -1,0 +1,43 @@
+{
+  "implementation": "minxpy",
+  "version": "0.1.0",
+  "upstream": "NASA MINX 4.1",
+  "upstream_commit": "bc642f7a9428c54e8836bc3ecdeefc9584108b10",
+  "mode": "wind_corrected",
+  "n_points": 5,
+  "n_valid": 5,
+  "valid_fraction": 1.0,
+  "median_height_agl_m": 2102.390105833887,
+  "min_height_agl_m": 500.7014491619843,
+  "max_height_agl_m": 4299.575345909108,
+  "quality_flag_counts": {
+    "0": 5
+  },
+  "quality_flag_bits": {
+    "GOOD": 0,
+    "INSUFFICIENT_CAMERAS": 1,
+    "POOR_GEOMETRY": 2,
+    "NO_CONSENSUS": 4,
+    "HEIGHT_OUT_OF_RANGE": 8,
+    "WIND_OUT_OF_RANGE": 16,
+    "WRONG_WIND_DIRECTION": 32,
+    "INVALID_INPUT": 64
+  },
+  "height_datum": "local ellipsoid; AGL subtracts reference-pixel terrain",
+  "spread_definition": "sample standard deviation of accepted camera heights; not a calibrated uncertainty",
+  "validation_status": "synthetic and translated-equation tests; no real-scene IDL comparison yet",
+  "retrieval_config": {
+    "min_height_agl_m": 250.0,
+    "max_height_ellipsoid_m": 6000.0,
+    "max_wind_ms": 30.0,
+    "min_correlation": 0.65,
+    "minimum_cameras": 2,
+    "max_direction_slope": 15.0,
+    "relaxed": false,
+    "bidirectional_wind": false
+  },
+  "input_path": null,
+  "demo_only": true,
+  "expected_n_valid": 5,
+  "demo_max_height_error_m": 2.585476912207014
+}
