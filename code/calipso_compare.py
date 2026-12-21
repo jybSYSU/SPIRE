@@ -247,7 +247,7 @@ def main():
                 q = D[(D.event == r["event"]) & (D.src == src) & (D.dist <= cl)].drop_duplicates(["src", "det_file", "pt"])
                 L.append(f"      {src:9s} within {cl:4.0f} km: " + (stats(q, a.tol) + f" | inside any lidar feature {100 * q.in_any.mean():3.0f}%" if len(q) and q.cal_top.notna().any() else stats(q, a.tol)))
     U = P.drop_duplicates(["rule", "src", "det_file", "pt"]) if len(P) else P        # a point counted once, wherever two windows overlap
-    L.append(f"-- summary: one median per crossing and distance class; unique points ({len(U)} rows for both rules); 'inside' = within the dominant aerosol layer +- {a.tol:.2f} km")
+    L.append(f"-- summary: one median per crossing and distance class; unique points ({len(U)} rows for both rules); 'inside' = within the layer of the rule (dominant: largest extinction x thickness; nearest: closest to the MISR height) +- {a.tol:.2f} km")
     for rule in ("dominant", "nearest"):
         for src in ("official", "automatic"):
             for lo, hi in zip([0] + classes, classes):
@@ -256,10 +256,11 @@ def main():
                     continue
                 g = q.groupby("event").agg(h=("wwnd", "median"), top=("cal_top", "median"), cen=("cal_cen", "median"), base=("cal_base", "median"), n=("wwnd", "size"), inside=("wwnd", "size"))
                 dtop = g.h - 1000 * g.top; dcen = g.h - 1000 * g.cen
-                ins = q.assign(x=(q.wwnd >= 1000 * (q.cal_base - a.tol)) & (q.wwnd <= 1000 * (q.cal_top + a.tol))).groupby("event").x.mean()
-                anyq = U[(U.rule == rule) & (U.src == src) & (U.dist > lo) & (U.dist <= hi)]
-                L.append(f"   {rule:8s} {src:9s} {lo:4.0f}-{hi:2.0f} km: {len(g):2d} crossings, {int(g.n.sum()):4d} points | inside the lidar's aerosol layer: {100 * ins.mean():3.0f}% of the points"
-                         f" | inside any lidar feature, cloud included: {100 * anyq.in_any.mean():3.0f}% ({100 * anyq.near_kind.eq('cloud').mean():.0f}% nearest to a cloud layer)"
+                x = (q.wwnd >= 1000 * (q.cal_base - a.tol)) & (q.wwnd <= 1000 * (q.cal_top + a.tol))      # the points of this class that lie inside the layer
+                ins = x.groupby(q.event).mean()                                                          # per crossing; its mean weights every crossing equally
+                anyq = U[(U.rule == rule) & (U.src == src) & (U.dist > lo) & (U.dist <= hi) & U.in_any.notna()]
+                L.append(f"   {rule:8s} {src:9s} {lo:4.0f}-{hi:2.0f} km: {len(g):2d} crossings, {int(g.n.sum()):4d} points | inside the lidar's aerosol layer: {100 * x.mean():3.0f}% of the points, {100 * ins.mean():3.0f}% as the mean over crossings"
+                         f" | inside any lidar feature, cloud included: {100 * anyq.in_any.mean():3.0f}% of the {len(anyq)} points with a feature ({100 * anyq.near_kind.eq('cloud').mean():.0f}% nearest to a cloud layer)"
                          f" | W - top {dtop.median():+5.0f} m (MAD {np.median(np.abs(dtop - dtop.median())):3.0f}) | W - centroid {dcen.median():+5.0f} m")
     both = U[U.rule == "dominant"].groupby(["event", "src"]).wwnd.median().unstack("src").dropna()
     if len(both):
