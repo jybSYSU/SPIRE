@@ -15,7 +15,7 @@ bit-identical: scores move by up to 0.02 and borderline proposals flip); the fin
 same per-tile outputs with detect_block's rules (score > 0.5, suppress(), top 30), so the network runs once per
 block.  Parsing the official files (0.7 s per block of pure Python) happens in a small process pool.
 
-usage: python plume_rescore.py --model /mnt/ssd2/minx_auto/det_rcnn_best_v2.pt \
+usage: python plume_rescore.py --model det_rcnn_best_v2.pt \
            (--blocks results_auto/bigplume_blocks_v2.txt | --sample 600 [--split train]) [--min-km2 0] --out x.csv
 """
 import argparse
@@ -32,7 +32,7 @@ import torch
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import autochain as A  # noqa: E402
 import det_lib as D  # noqa: E402
 from bigplume_diag import grid_of_mask  # noqa: E402
@@ -146,14 +146,14 @@ def parse_and_score(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=str(P.WEIGHTS / "det_rcnn_best_v2.pt"))
+    ap.add_argument("--model", default=str(PATHS.WEIGHTS / "det_rcnn_best_v2.pt"))
     ap.add_argument("--blocks", default=None, help="file of 'orbit blk' lines"); ap.add_argument("--sample", type=int, default=0, help="random library blocks with official plumes")
     ap.add_argument("--split", default=None, help="train | val | test (with --sample)"); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--min-km2", type=float, default=0.0); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--index", default=None, help="label index carrying the splits (default det/blocks.jsonl)")
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--cache", default=None, help="also write every proposal with score > 0.2 (score, box, packed mask) to O<orbit>-B<blk>.npz in this directory")
-    ap.add_argument("--out", default=str(P.OUT / "plume_rescore.csv")); ap.add_argument("--report", default=None, help="summary (default: <out>.txt)")
+    ap.add_argument("--out", default=str(PATHS.OUT / "plume_rescore.csv")); ap.add_argument("--report", default=None, help="summary (default: <out>.txt)")
     a = ap.parse_args()
     if a.index:
         D.INDEX = Path(a.index)

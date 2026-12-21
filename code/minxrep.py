@@ -6,7 +6,7 @@ The published MINX file header states the settings this replicates (O053750-B087
   Registration corrected: Yes | min ht 0.25 km | max ht 6 km | sample spacing 1.1 km
 
 Replicated, procedure by procedure:
-  stack        3 blocks (blk-1, blk, blk+1) on MINX's assembled grid: rows = 512*(block-first) +
+  stack        3 blocks (blk-1, blk, blk+1; 2 at the first/last block) on MINX's assembled grid: rows = 512*(block-first) +
                line, cols = GetBlockShifts cumulative cross-track shift + sample (MINX.pro)
   pass 1       MINX_stereo_disparities.pro FindDisparities at 1100 m (GetRawImageAllAt1100:
                4x4 mean for hi-res bands, native pixels for 1100 m bands), asymmetric comparison
@@ -28,14 +28,14 @@ import numpy as np
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
-sys.path.insert(0, str(P.MINXPY))
+import paths as PATHS  # noqa: E402
+sys.path.insert(0, str(PATHS.MINXPY))
 from make_ai_input import parse_plume_file  # noqa: E402
 from minxpy.retrieval import retrieve_point, RetrievalConfig  # noqa: E402
 from minxpy.geometry import CameraGeometry, DEFAULT_CAMERA_TIMES_S, geocentric_radius  # noqa: E402
 
-ROOT = P.CHAIN_HOME
-NINECAM = P.L1B2
+ROOT = PATHS.CHAIN_HOME
+NINECAM = PATHS.L1B2
 CAMS = ("DF", "CF", "BF", "AF", "AN", "AA", "BA", "CA", "DA")     # file-name tokens, Df..Da
 VIEW = np.array([-70.5, -60.0, -45.6, -26.1, 0.0, 26.1, 45.6, 60.0, 70.5])
 DT = np.array(DEFAULT_CAMERA_TIMES_S, float)
@@ -605,14 +605,43 @@ def swath_angle(an_hi):
 _GP_CACHE = {}
 
 
+def same_block_geometry_rows(res):
+    ok = np.isfinite(res[:, 1]) & (res[:, 1] != 0)
+    blk0 = res[:, 3].astype(int)
+    return ok & (blk0 == blk0[0])
+
+
+def grid_orientation(orbit, blk):
+    """Affine lon/lat per 275 m sample and line from the block's AGP grid, for degenerate plume-point fits."""
+    import re
+    from pyhdf.SD import SD, SDC
+    path = int(re.search(r"_P(\d{3})_", l1b2(orbit, "AN").name).group(1))
+    sd = SD(str(NINECAM / "agp" / f"MISR_AM1_AGP_P{path:03d}_F01_24.hdf"), SDC.READ)
+    try:
+        fields = []
+        for name in ("GeoLongitude", "GeoLatitude"):
+            s = sd.select(name); shp = s.info()[2]
+            a = np.asarray(s.get(start=(blk - 1, 0, 0), count=(1, shp[1], shp[2])))[0].astype(float)
+            a[a < -900] = np.nan
+            fields.append(a)
+    finally:
+        sd.end()
+    r, c = np.mgrid[0:fields[0].shape[0], 0:fields[0].shape[1]]
+    ok = np.isfinite(fields[0]) & np.isfinite(fields[1])
+    design = np.stack([(c[ok] + 0.5) * 4, (r[ok] + 0.5) * 4, np.ones(ok.sum())], 1)
+    lon, *_ = np.linalg.lstsq(design, fields[0][ok], rcond=None)
+    lat, *_ = np.linalg.lstsq(design, fields[1][ok], rcond=None)
+    return lon[0], lon[1], lat[0], lat[1], float(np.mean(fields[1][ok]))
+
+
 class GP:
     """Per-point camera zenith components from GP_GMP, as MINX GetGeomData -> AdjustCamZenithForTerrain ->
     ComputeZenithComponents, in MINX's swath frame (the ground-track direction = SOM line axis turned
     by the swath-edge angle), expressed as minxpy expects (cross = right of the track, along = up-track).
     The orientation of the (sample, line) grid in geographic terms comes from an affine fit to the
-    official points' lon/lat (the SOM grid is locally affine)."""
+    official points' lon/lat, or the block's AGP grid when those points are collinear."""
 
-    def __init__(self, orbit, b0, b1, shifts, res, R, theta=0.0):
+    def __init__(self, orbit, b0, b1, shifts, res, R, theta=0.0, blk=None):
         swath_angle_kw = {"theta": theta}
         key = (orbit, b0, b1, tuple(int(v) for v in shifts))
         if key not in _GP_CACHE:                       # the per-block zenith / azimuth grids, read once per block
@@ -634,9 +663,7 @@ class GP:
             _GP_CACHE.clear(); _GP_CACHE[key] = (zen, azi)
         self.zen, self.azi = _GP_CACHE[key]
         # image-frame orientation: lon/lat per sample and line from the official points
-        ok = np.isfinite(res[:, 1]) & (res[:, 1] != 0)
-        blk0 = res[ok, 3].astype(int)
-        use = ok & (blk0 == blk0[0])
+        use = same_block_geometry_rows(res)
         S, L = res[use, 4], res[use, 5]
         Amat = np.stack([np.ones(use.sum()), S, L], 1)
         (a0, a1, a2), *_ = np.linalg.lstsq(Amat, res[use, 1], rcond=None)
@@ -646,6 +673,12 @@ class GP:
         m_lat = 111132.954 - 559.822 * np.cos(p2) + 1.175 * np.cos(p4)          # m per degree
         m_lon = 111412.84 * np.cos(np.radians(lat0)) - 93.5 * np.cos(3 * np.radians(lat0))
         vs = np.array([a1 * m_lon, b1 * m_lat]); vl = np.array([a2 * m_lon, b2 * m_lat])   # (E, N) metres per sample / per line
+        if blk is not None and (np.linalg.matrix_rank(Amat) < 3 or not np.isfinite([vs, vl]).all() or min(np.linalg.norm(vs), np.linalg.norm(vl)) == 0):
+            a1, a2, b1, b2, lat0 = grid_orientation(orbit, blk)
+            p2, p4 = np.radians(2 * lat0), np.radians(4 * lat0)
+            m_lat = 111132.954 - 559.822 * np.cos(p2) + 1.175 * np.cos(p4)
+            m_lon = 111412.84 * np.cos(np.radians(lat0)) - 93.5 * np.cos(3 * np.radians(lat0))
+            vs = np.array([a1 * m_lon, b1 * m_lat]); vl = np.array([a2 * m_lon, b2 * m_lat])
         # components of a unit look vector along the (unit) sample and line axes: u = alpha*e_s + beta*e_l
         self.M = np.linalg.inv(np.stack([vs / np.linalg.norm(vs), vl / np.linalg.norm(vl)], 1))
         self.R = R
@@ -707,8 +740,8 @@ def load_case(case, band, bpad=1, ref=None, cache=True):
     _h, poly, direc, res = parse_plume_file(str(off_f))
     import re
     orbit = re.search(r"O(\d{6})-", Path(off_f).name).group(1)
-    blk = int(res[0, 3])
-    b0, b1 = blk - bpad, blk + bpad
+    blk = int(res[0, 3]) if len(res) else int(re.search(r"-B0*(\d+)", Path(off_f).name).group(1))
+    b0, b1 = max(1, blk - bpad), min(180, blk + bpad)
     shifts = block_shifts(l1b2(orbit, "AN"), b0, b1)
     key = (orbit, blk, band, bpad)
     if not cache:
@@ -728,19 +761,16 @@ def load_case(case, band, bpad=1, ref=None, cache=True):
 def run(case, band="Blue", cams="ABC", geom="nominal", n_pts=None, diag=0, tag="", ref=None, nowind=False, swath=True, cost=None, sweep=None, stem=None):
     """cost: a Cost instance or the name of a registered cost ('ncc', 'loghp', 'grad', 'census')."""
     t0 = time.time()
-    cost = cost if isinstance(cost, Cost) else make_cost(cost or "ncc")
-    tag = (tag + "_" if tag else "") + cost.name
-    if ref:
-        _h, _poly, direc, res = parse_plume_file(ref)
-        if not len(res):
-            ddeg = direction_deg(direc) if (len(direc) and not nowind) else None
-            return summarize(case, band, cams, geom, tag, [], res, ddeg, t0, stem)
     C = load_case(case, band, ref=ref)
     res, B, R = C["res"], C["band"], C["red"]
+    cost = cost if isinstance(cost, Cost) else make_cost(cost or "ncc")
     cost.prepare(B, R)
     sweep = [float(v) if ":" not in v else tuple(float(t) for t in v.split(":")) for v in sweep.split(",")] if isinstance(sweep, str) else sweep
     if sweep:                                   # keep every camera that found a peak; thresholds applied later
         cost.thr1 = cost.thr2 = -2.0
+    tag = (tag + "_" if tag else "") + cost.name
+    if not len(res):
+        return summarize(case, band, cams, geom, tag, [], res, None, t0, stem)
     G = Nominal()
     idx = np.arange(len(res))
     if n_pts and len(idx) > n_pts:
@@ -751,7 +781,7 @@ def run(case, band="Blue", cams="ABC", geom="nominal", n_pts=None, diag=0, tag="
     ddeg = direction_deg(C["direc"]) if (len(C["direc"]) and not nowind) else None
     if geom == "gp":
         theta = swath_angle(R.hi[4]) if swath else 0.0
-        G = GP(C["orbit"], C["b0"], C["b0"] + 2, C["shifts"], res, Rgeo, theta)
+        G = GP(C["orbit"], C["b0"], C["b0"] + len(C["shifts"]) - 1, C["shifts"], res, Rgeo, theta, blk=blk)
         zs = G.at(0, blk, int(res[0, 4]) + int(C["xoff"][blk - C["b0"]]), 512 * (blk - C["b0"]) + int(res[0, 5]), float(res[0, 8]))
         if ddeg is not None:                           # direction line drawn in image axes -> swath frame
             dvec = G.rotate(np.array([[np.sin(np.radians(ddeg)), np.cos(np.radians(ddeg))]]))[0]
@@ -947,7 +977,7 @@ def summarize(case, band, cams, geom, tag, out, res, ddeg, t0, stem=None):
                               med_err_px=float(np.median(v[3])) if v[3] else None) for k, v in per_cam.items()})
     SW = [sweep_row(out, *(thr if isinstance(thr, tuple) else (thr, thr)), m0=m0, m1=m1, cams=use_cams, Rgeo=Rgeo_sweep) for thr in (sweep or [])]
     s = dict(n=len(out), dir_deg=None if ddeg is None else round(ddeg, 1), wnd=W, nowind=Z, nowind_fbv=F, matcher=M, sweep=SW, flags=fc,
-             cam_fail={CAMS[int(k)]: v2 for k, v2 in codes.items()}, cams_per_pt=float(np.median([o["n_cam"] for o in out]) if out else np.nan))
+             cam_fail={CAMS[int(k)]: v2 for k, v2 in codes.items()}, cams_per_pt=float(np.median([o["n_cam"] for o in out])) if out else 0.0)
     def line(name, q):
         g = lambda a: "  None" if a is None else f"{a:6.0f}"
         return (f"{name} cov {100*q['cov']:3.0f}% ({q['n']}/{len(out)}) bias {g(q['bias'])} MAD {g(q['mad'])} MAE {g(q['mae'])} "

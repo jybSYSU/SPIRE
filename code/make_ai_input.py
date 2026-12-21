@@ -1,7 +1,8 @@
+import os
 #!/usr/bin/env python3
 """Build an AI-polygon input file for the official MINX engine (Route A step 1 front-end bake-off).
 
-For one plume case (e.g. O053750-B087, rerun in /mnt/ssd2/minx_auto/results/<case>/):
+For one plume case (e.g. O053750-B087, rerun in <chain home>/results/<case>/):
   --front unet : run the trained U-Net on the plume's 9-view crop (1.1-km grid), prob >= --thr,
                  largest component, morphological clean-up -> polygon.
   --front sam  : build a 275-m true-colour crop (An camera, RED/GREEN/BLUE) from L1B2 around the
@@ -20,7 +21,6 @@ writes results/<case>/ai_input_<tag>.txt, ai_input_<tag>_qc.json, ai_input_<tag>
 Run with the pytorch_gpu env python (SAM on cuda; the U-Net runs there too).
 """
 import json
-import os
 import re
 import subprocess
 import sys
@@ -31,14 +31,14 @@ import numpy as np
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 
-ROOT = P.CHAIN_HOME
-PROJ = P.PROJECT
-CROPS = Path(os.environ.get("MISR_CROPS", str(P.CHAIN_HOME / "MISR_crops_all")))
+ROOT = PATHS.CHAIN_HOME
+PROJ = PATHS.PROJECT
+CROPS = Path(os.environ.get("MISR_CROPS", str(PATHS.CHAIN_HOME / "MISR_crops_all")))
 BAND = 4                      # 1.1-km block pixel = 4 x 4 pixels of 275 m
 NROW, NCOL = 128, 512         # 1.1-km grid of one block
-PY_JUPYTER = os.environ.get("MISR_HDF_PYTHON", sys.executable)   # Python with pyhdf
+PY_JUPYTER = os.environ.get("MISR_HDF_PYTHON", sys.executable)   # has pyhdf
 
 
 def parse_plume_file(path):
@@ -124,7 +124,7 @@ def sam_mask(case, res):
     read_truecolor(case, tmp)
     with np.load(tmp) as d:
         rgb, box = d["rgb"], d["box"].astype(np.float32)
-    sam = sam_model_registry["vit_b"](checkpoint=str(P.MODELS / "sam_vit_b_01ec64.pth"))
+    sam = sam_model_registry["vit_b"](checkpoint=str(PATHS.MODELS / "sam_vit_b_01ec64.pth"))
     sam.to("cuda" if torch.cuda.is_available() else "cpu").eval()
     pred = SamPredictor(sam)
     pred.set_image(rgb)

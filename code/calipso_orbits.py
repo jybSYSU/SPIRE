@@ -31,13 +31,13 @@ from pyhdf.SD import SD, SDC
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import calipso_compare as K  # noqa: E402
 import compare_plume_files as C  # noqa: E402
 import terra_blocks as T  # noqa: E402
 from product_validate_strip import load_product  # noqa: E402
 
-A = P.OUT
+A = PATHS.OUT
 SUB = {3: "polluted continental/smoke", 6: "elevated smoke"}
 
 

@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Active-fire points from the yearly MODIS / VIIRS CSVs under /mnt/nas/16T/wildfire, for given dates.
+"""Active-fire points from the yearly MODIS / VIIRS CSVs under the directory of paths.FIRES (MISR_FIRES), for given dates.
 
 Columns of the CSVs: latitude, longitude, brightness, scan, track, acq_date, acq_time (HHMM UTC),
 satellite (Terra / Aqua / N / ...), instrument, confidence, version, bright_t31, frp, daynight, type.
 """
-
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-FIRE = P.FIRES
+FIRE = PATHS.FIRES
 COLS = ["latitude", "longitude", "acq_date", "acq_time", "satellite", "frp", "confidence", "daynight"]
 _CACHE = {}
 

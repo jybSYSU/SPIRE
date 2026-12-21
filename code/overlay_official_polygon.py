@@ -12,12 +12,11 @@ MINX "Samp" indexes the 2048-sample (across-track) axis, "Line" the 512-line
 (within-block, along-track) axis; both are 275 m (verified by fitting the
 lon/lat columns of the official file: 3.64 units/km, rms 0.04-0.12 units).
 """
-
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import json
 import re
 import sys
@@ -27,7 +26,7 @@ import numpy as np
 from PIL import Image
 from pyhdf.SD import SDC, SD
 
-TERRAIN = str(P.TERRAIN)
+TERRAIN = str(PATHS.TERRAIN)
 ORBIT, PATH, VER = "093285", "P139", "F03_0024"
 FILL = 65515
 NLINE = 512  # lines per block

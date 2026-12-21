@@ -1,0 +1,10 @@
+== audit: 210 of 210 tiles read (answers_user.csv)
+   unmatched, library block     n  70: smoke  49, partly   2, not smoke   6, cannot tell  13 | smoke among the decidable  86% [ 75,  93] (n 57), of all  70%
+   unmatched, neighbour block   n  70: smoke  49, partly   2, not smoke   8, cannot tell  11 | smoke among the decidable  83% [ 72,  91] (n 59), of all  70%
+   matched                      n  70: smoke  64, partly   2, not smoke   2, cannot tell   2 | smoke among the decidable  94% [ 86,  98] (n 68), of all  91%
+   product v2,nb,v2c,nbc: 50,896 detections (29,199 matched, 20,711 unmatched in library blocks, 986 in neighbour blocks)
+   share of all detections a reader would call smoke, by the group shares (smoke + partly at half weight)
+      smoke only                        90.6%   [unmatched 35.0, unmatched  1.6, matched 54.0 points]
+      cannot tell counted as not smoke  82.3%   [unmatched 28.5, unmatched  1.4, matched 52.5 points]
+      smoke + partly                    93.8%   [unmatched 36.4, unmatched  1.7, matched 55.7 points]
+   for comparison: against the library, 57.4% of the detections match a digitised plume

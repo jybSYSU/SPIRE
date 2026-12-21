@@ -30,10 +30,10 @@ import pandas as pd
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import autochain as A  # noqa: E402
 
-COUNTS = ("blocks", "official", "cross", "big", "cross_detected", "big_detected", "detected", "detections", "correct")
+COUNTS = ("blocks", "official", "cross", "big", "cross_detected", "big_detected", "detected", "detections", "correct", "unread", "dedup_differs", "twin_pairs")
 LISTS = ("dh", "daz", "dh_plume", "daz_plume", "rows")
 
 
@@ -49,12 +49,16 @@ def load_official(orbit, blk, path):
 def score(job):
     """Counts and height differences of one block (runs in a worker process: parsing the official file is the cost)."""
     orbit, blk, r, path, min_score, gate = job
-    offs = load_official(orbit, blk, path)
-    if not offs:
+    n_err = len(A.BLOCK_ERRORS)
+    raw = A.block_official(path, orbit, blk)
+    offs = A.complete_heights(raw, A.distinct_official(raw))                # one record per digitised plume, told apart on the old mapping (autochain.distinct_official); official heights from the other-band twin where the file has none (autochain.complete_heights, 12-03)
+    unread = len(A.BLOCK_ERRORS) - n_err                                   # official files of the block that could not be read or placed (autochain.block_official)
+    differs = int(any(A.dedup_differs(raw)))                               # the old mapping's rule and the corrected mask's rule do not give the same set of plumes
+    if not offs and not unread:                                            # nothing to score (a block whose files could not be read still counts as unread)
         return None
-    c = dict.fromkeys(COUNTS, 0); c.update({k: [] for k in LISTS}); c["blocks"] = 1
+    c = dict.fromkeys(COUNTS, 0); c.update({k: [] for k in LISTS}); c["blocks"] = 1; c["unread"] = unread; c["dedup_differs"] = differs
     geo = A.Geo(orbit, blk)
-    dets = [d for d in r["dets"] if "error" not in d and d["s2"] > min_score and (gate < 0 or (d.get("n_wwnd") or 0) >= gate)]
+    dets = [d for d in r["dets"] if d["s2"] > min_score and (gate < 0 or (d.get("n_wwnd") or 0) >= gate)]
     grids = [grid_of(r["polygons"][d["rank"] - 1]) for d in dets]
     iou = np.array([[A.grid_iou(g, o["g"]) for o in offs] for g in grids]).reshape(len(dets), len(offs))      # detections x official plumes
     cross = np.array([bool(np.any(o["poly"][:, 2] != blk)) for o in offs])            # the polygon leaves the block: scored on its in-block part here
@@ -81,7 +85,9 @@ def score(job):
             c["daz"].append(daz)
         c["rows"].append(dict(orbit=orbit, blk=blk, file=Path(offs[i]["file"]).name, plume=i, iou=round(float(iou[j, i]), 3), km2_official=area, cross=bool(cross[i]), rank=d["rank"], score=d["s2"],
                               nms=d.get("nms"), part_of=bool(d.get("part_of")), gate=bool(d.get("gate")), area_km2=d.get("area_km2"), n_wwnd=d.get("n_wwnd"), n_points=d.get("n_points"),
-                              h_auto=d.get("wwnd_median"), h_official=off_med[i], dh=dh, daz=daz, best_for_plume=bool(best_det[i] == j)))
+                              h_auto=d.get("wwnd_median"), h_official=off_med[i], dh=dh, daz=daz, best_for_plume=bool(best_det[i] == j), height_twin=offs[i]["height_twin"]))
+        if dh is not None and offs[i]["height_twin"]:
+            c["twin_pairs"] += 1
     for i in np.where(seen)[0]:                                                           # one sample per official plume: its best-matching detection
         d = dets[int(best_det[i])]
         area, dh, daz = diff(d, int(i))
@@ -124,7 +130,7 @@ def main():
     for month, odir, orbit, blk, kind, path in json.load(open(A.OUT / "library_index.json")):
         paths.setdefault((orbit, int(blk)), path)
     month_of = {}
-    for l in open(P.CHAIN_HOME / "det" / "blocks.jsonl"):
+    for l in open(str(PATHS.CHAIN_HOME / "det/blocks.jsonl")):
         try:
             r = json.loads(l); month_of[(r["orbit"], int(r["blk"]))] = r["month"]
         except Exception:
@@ -191,6 +197,10 @@ def main():
         print(say)
     print(f"criterion: block by block -- {tot['cross']} official plumes cross a block edge (in-block part detected in {tot['cross_detected']}, {100 * tot['cross_detected'] / max(tot['cross'], 1):.0f}%) and {tot['big']} are >= 1000 km2 "
           f"(in-block part detected in {tot['big_detected']}, {100 * tot['big_detected'] / max(tot['big'], 1):.0f}%); the whole-plume standard is product_validate_strip.py | {len(jobs)} blocks, {time.time() - t0:.0f} s")
+    if tot["unread"]:
+        print(f"WARNING: {tot['unread']} official files of blocks with a product run could not be read or placed and are missing from these counts")
+    print(f"blocks in which the two rules for 'the same digitising' differ (old mapping against corrected mask, autochain.distinct_official): {tot['dedup_differs']}")
+    print(f"matched pairs whose official heights come from the other-band twin of the same digitising (autochain.complete_heights; the column height_twin of the pairs table names the file): {tot['twin_pairs']}")
     if a.plumes and tot["rows"]:
         pd.DataFrame(tot["rows"]).to_csv(a.plumes, index=False); print("wrote", a.plumes, len(tot["rows"]), "matched pairs")
     if a.out:

@@ -21,7 +21,7 @@ import torch
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import autochain as A  # noqa: E402
 import det_lib as D  # noqa: E402
 
@@ -62,7 +62,7 @@ def visibility(img, m, direc):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="lib"); ap.add_argument("--min-km2", type=float, default=1000.0); ap.add_argument("--model", default=str(P.WEIGHTS / "det_rcnn_best_v2.pt"))
+    ap.add_argument("--tag", default="lib"); ap.add_argument("--min-km2", type=float, default=1000.0); ap.add_argument("--model", default=str(PATHS.WEIGHTS / "det_rcnn_best.pt"))
     ap.add_argument("--min-score", type=float, default=0.5); ap.add_argument("--out", default=None); ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     paths = {}

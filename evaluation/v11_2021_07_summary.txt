@@ -1,0 +1,9 @@
+month 2021-07: blocks with a row 4404 of 4404 expected; block-level errors 0; lines 4404
+detections 5659 (above 0.5: 3238, 0.3-0.5: 2421; 6 of the 8 that read 0.500 have a score below 0.5 and count as added); detection-level errors 0; wind-corrected points 247722, zero-wind points 403746
+points per detection: none 1683 (29.7%), 1-2 537 (9.5%), >= 3 (gated) 3439 (60.8%)
+height (wind-corrected median of the detection), detections with a point: n 3976, median 742.0, IQR 496.0-1190.25; gated: n 3439, median 789.0, IQR 539.0-1234.5
+fire inside: n 3095 (54.7%), gated 2478 (80.1%), median gated height 753.5
+fire near: n 421 (7.4%), gated 352 (83.6%), median gated height 798.5
+fire none: n 2143 (37.9%), gated 609 (28.4%), median gated height 1157.0
+score band ge05: n 3238, gated 2337 (72.2%), median gated height 800.0
+score band 03_05: n 2421, gated 1102 (45.5%), median gated height 753.0

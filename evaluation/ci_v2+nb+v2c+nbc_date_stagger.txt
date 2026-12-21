@@ -1,0 +1,26 @@
+== 95 % confidence intervals: block bootstrap over clusters ('date'), 2000 resamples (product v2,nb,v2c,nbc)
+   42881 official plumes and 50896 detections in 1541 clusters | plumes per cluster: median 20, largest 166 | the 10 largest hold 3% of the official plumes, the 50 largest 13%
+                                                          point    clustered 95 %   width  plumes independent 95 % width
+   recall, no gate: all official plumes           58.7% (n  42881)  [ 57.5,  59.9]   2.3  [ 58.2,  59.1]   0.9
+   recall, no gate: never-trained blocks          64.6% (n   1214)  [ 57.6,  71.8]  14.2  [ 61.9,  67.3]   5.4
+   recall, no gate: >= 1000 km2                   62.2% (n   1347)  [ 58.8,  65.5]   6.7  [ 59.6,  64.8]   5.2
+   recall, no gate: inside one block              60.7% (n  37992)  [ 59.5,  62.0]   2.5  [ 60.3,  61.2]   1.0
+   recall, no gate: crossing a block edge         42.5% (n   4889)  [ 40.9,  44.2]   3.3  [ 41.1,  43.9]   2.8
+   recall, gate >= 3: all official plumes         54.1% (n  42881)  [ 52.9,  55.3]   2.4  [ 53.6,  54.6]   0.9
+   recall, gate >= 3: >= 1000 km2                 59.5% (n   1347)  [ 56.3,  62.8]   6.6  [ 56.9,  62.2]   5.2
+   precision, no gate                             57.7% (n  50896)  [ 56.7,  58.7]   2.0  [ 57.3,  58.1]   0.9
+   precision, gate >= 3                           63.9% (n  42418)  [ 62.8,  65.0]   2.2  [ 63.4,  64.3]   0.9
+   precision, no gate, never-trained blocks       51.9% (n   1758)  [ 47.5,  56.7]   9.2  [ 49.6,  54.3]   4.7
+   F1, no gate   (recall and precision of the same draw)        58.2%             [ 57.5,  58.9]
+   F1, gate >= 3 (recall and precision of the same draw)        58.6%             [ 57.9,  59.3]
+   heights and directions of the matched pairs (plumes_v2v2c.csv; block by block, 28961 pairs)
+   all matched pairs: median difference (bias), m                28  clustered 95 % [   25,    31]  independent 95 % [   26,    30]  (n 27918, 1530 clusters)
+   all matched pairs: MAD, m                                     98  clustered 95 % [   96,   101]  independent 95 % [   97,   100]  (n 27918, 1530 clusters)
+   all matched pairs: within +-250 m, %                        81.4  clustered 95 % [ 80.7,  82.1]  independent 95 % [ 80.9,  81.8]  (n 27918, 1530 clusters)
+   all matched pairs: direction within 15 deg, %               84.5  clustered 95 % [ 83.9,  85.1]  independent 95 % [ 84.1,  84.9]  (n 28952, 1534 clusters)
+   all matched pairs: direction within 30 deg, %               93.4  clustered 95 % [ 93.0,  93.8]  independent 95 % [ 93.1,  93.7]  (n 28952, 1534 clusters)
+   one per official plume (its best detection): median difference (bias), m    29  clustered 95 % [   25,    32]  independent 95 % [   27,    31]  (n 23738, 1530 clusters)
+   one per official plume (its best detection): MAD, m           98  clustered 95 % [   95,   100]  independent 95 % [   96,    99]  (n 23738, 1530 clusters)
+   one per official plume (its best detection): within +-250 m, %  81.5  clustered 95 % [ 80.7,  82.2]  independent 95 % [ 81.0,  82.0]  (n 23738, 1530 clusters)
+   one per official plume (its best detection): direction within 15 deg, %  84.7  clustered 95 % [ 84.1,  85.3]  independent 95 % [ 84.3,  85.1]  (n 24655, 1534 clusters)
+   one per official plume (its best detection): direction within 30 deg, %  93.4  clustered 95 % [ 93.0,  93.8]  independent 95 % [ 93.1,  93.7]  (n 24655, 1534 clusters)

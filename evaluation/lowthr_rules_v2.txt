@@ -1,0 +1,24 @@
+== working points read off the detections rebuilt at 0.3 (/mnt/ssd2/minx_auto/results_auto/lowthr_v2.jsonl; in-block official plumes n 37992; 353 s)
+   smoke shares used: matched 94% (reading of 11-30); unmatched >= 0.5: 86% of the decidable (11-30); new unmatched: by size x score band (reading of 12-12)
+
+   rule | detections (added vs 0.5) | matching an official plume | estimated smoke among all kept | added: n, matching, estimated smoke | in-block official plumes found
+   0.5 (production)                           |  49406 (+    0) |  29033 (58.8%) | 90.8% | -- |  23041 (60.6%)
+   0.4                                        |  63650 (+14244) |  33895 (53.3%) | 91.0% | +14244,  4862 ( 34%),  92% |  25192 (66.3%)
+   0.3                                        |  82142 (+32736) |  39299 (47.8%) | 91.2% | +32736, 10266 ( 31%),  92% |  27055 (71.2%)
+   0.5, but 0.4 below 100 km2                 |  57744 (+ 8338) |  31453 (54.5%) | 91.2% | + 8338,  2420 ( 29%),  94% |  24541 (64.6%)
+   0.5, but 0.3 below 100 km2                 |  68826 (+19420) |  34080 (49.5%) | 91.6% | +19420,  5047 ( 26%),  94% |  25888 (68.1%)
+   0.5, but 0.3 below 500 km2                 |  80418 (+31012) |  38599 (48.0%) | 91.6% | +31012,  9566 ( 31%),  93% |  26921 (70.9%)
+   0.5; 0.3 below 500 km2; 0.4 from 500 km2   |  81171 (+31765) |  38920 (47.9%) | 91.5% | +31765,  9887 ( 31%),  93% |  26996 (71.1%)
+   0.4, but 0.3 below 500 km2                 |  81171 (+31765) |  38920 (47.9%) | 91.5% | +31765,  9887 ( 31%),  93% |  26996 (71.1%)
+
+   detections kept by detection size: n (share matching an official plume)
+   0.5 (production)                           | <50   8064 ( 46%) | 50-100  15709 ( 55%) | 100-500  22284 ( 65%) | >=500   3349 ( 68%)
+   0.4                                        | <50  11954 ( 39%) | 50-100  20157 ( 50%) | 100-500  27437 ( 61%) | >=500   4102 ( 63%)
+   0.3                                        | <50  17362 ( 33%) | 50-100  25831 ( 45%) | 100-500  33876 ( 56%) | >=500   5073 ( 58%)
+   0.5, but 0.4 below 100 km2                 | <50  11954 ( 39%) | 50-100  20157 ( 50%) | 100-500  22284 ( 65%) | >=500   3349 ( 68%)
+   0.5, but 0.3 below 100 km2                 | <50  17362 ( 33%) | 50-100  25831 ( 45%) | 100-500  22284 ( 65%) | >=500   3349 ( 68%)
+   0.5, but 0.3 below 500 km2                 | <50  17362 ( 33%) | 50-100  25831 ( 45%) | 100-500  33876 ( 56%) | >=500   3349 ( 68%)
+   0.5; 0.3 below 500 km2; 0.4 from 500 km2   | <50  17362 ( 33%) | 50-100  25831 ( 45%) | 100-500  33876 ( 56%) | >=500   4102 ( 63%)
+   0.4, but 0.3 below 500 km2                 | <50  17362 ( 33%) | 50-100  25831 ( 45%) | 100-500  33876 ( 56%) | >=500   4102 ( 63%)
+
+   added detections rescued by the containment rule (whole-plume proposals): 0.4: 4051 | 0.3: 9987 | 0.5, but 0.4 below 100 km2: 1437 | 0.5, but 0.3 below 100 km2: 3880 | 0.5, but 0.3 below 500 km2: 9338 | 0.5; 0.3 below 500 km2; 0.4 from 500 km2: 9617 | 0.4, but 0.3 below 500 km2: 9617

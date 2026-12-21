@@ -33,13 +33,13 @@ from pyhdf.SD import SD, SDC
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import autochain as A  # noqa: E402
 import compare_plume_files as C  # noqa: E402
 from product_validate_strip import load_product  # noqa: E402
 
-CAL = Path(str(P.CALIPSO))
-CAND = Path(str(P.PROJECT / "results/review_20261128/calipso_candidates_50km.csv"))
+CAL = PATHS.CALIPSO
+CAND = PATHS.PROJECT / "results/review_20261128/calipso_candidates_50km.csv"
 SUB = {0: "undetermined", 1: "clean marine", 2: "dust", 3: "polluted continental/smoke", 4: "clean continental", 5: "polluted dust", 6: "elevated smoke", 7: "dusty marine"}
 KEY = ["granule", "profile"]
 

@@ -2,7 +2,7 @@
 """Every aerosol layer CALIOP reported along its daytime tracks, as one compact table (for the collocation search
 with MISR; the raw granules are then never needed again).
 
-One row per aerosol layer of the 5 km aerosol profile product (release 4.51, /mnt/nas/16TA/<year>/Apr/*ZD.hdf):
+One row per aerosol layer of the 5 km aerosol profile product (release 4.51, paths.CALIPSO/<year>/Apr/*ZD.hdf):
 granule, profile, position, time, altitude of top, base and extinction centroid, subtype, a proxy of the layer's
 optical depth (extinction integrated over its bins) and the largest extinction in it.  Layers are the runs of aerosol
 bins in Atmospheric_Volume_Description (calipso_compare.layers); the 399 bins run top-down.
@@ -23,12 +23,12 @@ from pyhdf.SD import SD, SDC
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import calipso_compare as K  # noqa: E402
 import terra_blocks as T  # noqa: E402
 
-CAL = Path(str(P.CALIPSO))
-A = P.OUT
+CAL = PATHS.CALIPSO
+A = PATHS.OUT
 MIN_LOAD = 0.01
 
 

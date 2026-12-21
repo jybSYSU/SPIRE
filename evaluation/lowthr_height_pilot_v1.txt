@@ -1,0 +1,42 @@
+== low-score height pilot: 2000 of 2000 sampled detections; candidate population 8799
+   eligibility: 0.3 <= score < 0.5, area < 500 km2, best in-block official IoU > 0.3; production direction and height code unchanged
+   pooled estimates use stratum inclusion weights; 95% intervals resample whole orbit-blocks with replacement
+   weighted pooled          n 2000 | run success 99.9% | >=3 W/Wnd 84.3% | comparable 93.8% | median dh 26.0 m | MedAE 110.6 m | within 250 m 78.0%
+      95% block bootstrap: gate [82.7, 86.0]%, median dh [15.8, 36.0] m, MedAE [102.4, 117.1] m, within250 [75.9, 79.8]%
+   unweighted: errors 4, reference errors 0; median seconds/case 23.1
+
+== by stratum (unweighted within group; pooled row above is weighted)
+   0.3-0.4 | 100-500        n  334 | run success 100.0% | >=3 W/Wnd 92.2% | comparable 95.2% | median dh 31.4 m | MedAE 111.0 m | within 250 m 77.7%
+      direction n 334, within 15/30 deg 84/91%; median W/Wnd points 18
+   0.3-0.4 | 50-100         n  334 | run success 100.0% | >=3 W/Wnd 82.0% | comparable 93.4% | median dh 27.2 m | MedAE 125.4 m | within 250 m 76.6%
+      direction n 334, within 15/30 deg 80/91%; median W/Wnd points 8
+   0.3-0.4 | <50            n  334 | run success 99.4% | >=3 W/Wnd 69.8% | comparable 91.9% | median dh 16.0 m | MedAE 125.0 m | within 250 m 72.0%
+      direction n 332, within 15/30 deg 69/87%; median W/Wnd points 4
+   0.4-0.5 | 100-500        n  334 | run success 100.0% | >=3 W/Wnd 90.1% | comparable 95.2% | median dh 31.0 m | MedAE 96.3 m | within 250 m 80.8%
+      direction n 334, within 15/30 deg 85/91%; median W/Wnd points 19
+   0.4-0.5 | 50-100         n  334 | run success 99.7% | >=3 W/Wnd 82.6% | comparable 93.4% | median dh 9.2 m | MedAE 106.8 m | within 250 m 80.8%
+      direction n 333, within 15/30 deg 83/94%; median W/Wnd points 8
+   0.4-0.5 | <50            n  330 | run success 99.7% | >=3 W/Wnd 72.4% | comparable 90.0% | median dh 32.4 m | MedAE 109.6 m | within 250 m 76.1%
+      direction n 329, within 15/30 deg 71/87%; median W/Wnd points 5
+
+== by split (unweighted within group; pooled row above is weighted)
+   test                     n   36 | run success 100.0% | >=3 W/Wnd 100.0% | comparable 100.0% | median dh 67.0 m | MedAE 150.6 m | within 250 m 64.1%
+      direction n 36, within 15/30 deg 75/89%; median W/Wnd points 16
+   train                    n 1818 | run success 99.9% | >=3 W/Wnd 84.1% | comparable 93.7% | median dh 27.4 m | MedAE 107.1 m | within 250 m 78.5%
+      direction n 1815, within 15/30 deg 79/91%; median W/Wnd points 8
+   val                      n  146 | run success 99.4% | >=3 W/Wnd 82.6% | comparable 93.4% | median dh 20.1 m | MedAE 137.9 m | within 250 m 74.5%
+      direction n 145, within 15/30 deg 71/85%; median W/Wnd points 8
+
+== by score_band (unweighted within group; pooled row above is weighted)
+   0.3-0.4                  n 1002 | run success 99.9% | >=3 W/Wnd 84.6% | comparable 94.0% | median dh 25.0 m | MedAE 119.1 m | within 250 m 76.3%
+      direction n 1000, within 15/30 deg 77/90%; median W/Wnd points 8
+   0.4-0.5                  n  998 | run success 99.8% | >=3 W/Wnd 84.0% | comparable 93.5% | median dh 26.0 m | MedAE 101.1 m | within 250 m 79.8%
+      direction n 996, within 15/30 deg 80/90%; median W/Wnd points 8
+
+== by size (unweighted within group; pooled row above is weighted)
+   100-500                  n  668 | run success 100.0% | >=3 W/Wnd 91.2% | comparable 95.2% | median dh 31.0 m | MedAE 105.6 m | within 250 m 79.1%
+      direction n 668, within 15/30 deg 84/91%; median W/Wnd points 18
+   50-100                   n  668 | run success 99.9% | >=3 W/Wnd 82.3% | comparable 93.4% | median dh 17.3 m | MedAE 113.8 m | within 250 m 78.6%
+      direction n 667, within 15/30 deg 82/92%; median W/Wnd points 8
+   <50                      n  664 | run success 99.5% | >=3 W/Wnd 71.1% | comparable 91.0% | median dh 24.9 m | MedAE 116.8 m | within 250 m 74.0%
+      direction n 661, within 15/30 deg 70/87%; median W/Wnd points 5

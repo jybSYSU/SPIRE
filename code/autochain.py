@@ -37,16 +37,17 @@ import numpy as np
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
-PROJ = P.PROJECT
+import paths as PATHS  # noqa: E402
+PROJ = PATHS.PROJECT
+sys.path.insert(0, str(PROJ / "scripts"))
 import minxrep  # noqa: E402,F401  (also puts minxpy on sys.path)
 import overlay_official_polygon as O  # noqa: E402
 
-ROOT = P.CHAIN_HOME
-NAS = P.L1B2
+ROOT = PATHS.CHAIN_HOME
+NAS = PATHS.L1B2
 OUT = ROOT / "results_auto"
 PILOT = PROJ / "results/review_20261124/outputs/direction_pilot_plumes.csv"
-SAM_CKPT = str(P.MODELS / "sam_vit_b_01ec64.pth")
+SAM_CKPT = str(PATHS.MODELS / "sam_vit_b_01ec64.pth")
 UNET_CKPT = PROJ / "results/train_all_v1_stable/unet_9ch_best.pt"
 NROW, NCOL, BAND = 128, 512, 4
 M_LAT, M_LON = 111132.954, 111412.84      # metres per degree, as minxrep.GP
@@ -435,6 +436,14 @@ def run_plume(orbit, blk, verts, dline, geo, name, band="Blue", cams="ABC", tag=
     return out, f
 
 
+def height_status(n_grid_points, n_points, n_wwnd, gate=3):
+    if not n_grid_points:
+        return "no_grid_points"
+    if not n_points:
+        return "no_retrieved_points"
+    return "ok" if (n_wwnd or 0) >= gate else "below_gate"
+
+
 def summarize_plume(out, azimuth):
     h = np.array([np.nan if o["h"] is None else o["h"] for o in out], float)
     h0 = np.array([np.nan if o["h0"] is None else o["h0"] for o in out], float)
@@ -496,6 +505,8 @@ def write_outputs(out, f, verts, dline, orbit, blk, S, geo, box, poly_off=None, 
 def wwnd_coverage(orbit, blk, pts, geo, az, tag="ws"):
     """Fraction of the points that get a good wind-corrected height for a direction line at azimuth az."""
     import contextlib, io
+    if not len(pts):
+        return 0.0
     p0 = np.array(pts[0], float)
     dline = direction_line(p0, geo, azimuth_deg=az, length_px=200.0)
     f = OUT / "_wind_tmp" / f"Plumes_O{orbit}-B0{blk}-SPNB{os.getpid() % 100000:05d}.txt"     # one file per process
@@ -573,46 +584,178 @@ def grid_iou(a, b):
     return int((a & b).sum()) / u if u else 0.0
 
 
-def block_local(poly, blk):
+SHIFTS = ROOT / "det" / "block_shifts.json"          # cross-track offset of every block's grid, per orbit (block_shifts())
+_SH = {}
+
+
+def block_shifts(orbit):
+    """{block number: offset in 275 m samples} of every block of the orbit: MINX's GetBlockShifts (MINX.pro), the
+    cumulative ROUND of the change of the blocks' upper-left SOM y (ULCy of the L1B2 file's PerBlockMetadataCommon,
+    column 3) from one block to the next, divided by the across-track pixel size (LRCy - ULCy of the first block over
+    2048; column 5).  The grids of two neighbouring MISR blocks are not flush across the track.  Over all pairs of
+    consecutive blocks of the library (5,679 orbits) the offset from one block to the next (S[b + 1] - S[b]) is
+    -64 samples (17.6 km) in 65.1 % of the pairs, 0 in 31.9 %, +64 in 1.6 %, -128 in 1.4 %.  Among 4,313
+    cross-block plumes the neighbouring block's offset is -64 for 47 %, +64 for 32 %, 0 for 15 %, +-128 for 5 %.
+    Checked against the geolocation files, adjacent blocks (O047266 57/58, O045402 44/45, O056381 39/40, O045388
+    42/43 and 43/44): the same column difference at every column, equal to the cache; and against the official
+    files' lon / lat of the 4,313 cross-block plumes (block_stagger.py measure: a plane fitted on the file block):
+    4,303 agree within 6 samples, of the other ten three were examined with the geolocation files and all three
+    agree with the cache.  Blocks that are not neighbours are not related by one offset (one example, O056381 38
+    against 40: -18..-20 cells across the swath); that does not matter here, only neighbours share an edge.
+    Read from det/block_shifts.json (built for every orbit of the library by block_shift_cache.py); an orbit that
+    is not there is read from its L1B2 An file (record 0 is a row of zeros)."""
+    if not _SH and SHIFTS.exists():
+        try:
+            # JSON turns the block numbers into strings: they are put back, else every lookup of a neighbouring block fails
+            _SH.update({o: {int(b): int(x) for b, x in S.items()} for o, S in json.load(open(SHIFTS)).items()})
+        except (ValueError, OSError):
+            pass
+    orbit = "%06d" % int(orbit)                               # the library names orbits with six digits
+    if orbit not in _SH:
+        from pyhdf import hdfext as C
+        from pyhdf.HDF import HDF
+        from pyhdf.VS import VS
+        hdf = HDF(str(minxrep.l1b2(orbit, "AN")), C.DFACC_READ)
+        vs = VS(hdf)
+        vd = vs.attach("PerBlockMetadataCommon")
+        recs = np.array(vd.read(vd.inquire()[0]), float)
+        vd.detach(); vs.end(); hdf.close()
+        recs = recs[(recs[:, 0] > 0) & np.isfinite(recs).all(1) & (recs[:, 3] != 0)]
+        o = np.argsort(recs[:, 0])
+        uly = recs[o, 3]
+        cum = np.r_[0, np.cumsum(np.round(np.diff(uly) / ((recs[o, 5][0] - uly[0]) / 2048.0)))]
+        _SH[orbit] = {int(b): int(x) for b, x in zip(recs[o, 0].astype(int), cum)}
+    return _SH[orbit]
+
+
+def stag(orbit, blk, home):
+    """How far the grid of block `blk` of the orbit lies across the track from the grid of block `home`, in 275 m
+    samples: added to a sample number of block `blk` it gives that sample in the frame of `home`.  Rows need no
+    such term (line + 512 * (blk - home))."""
+    blk, home = int(blk), int(home)
+    if blk == home:
+        return 0
+    S = block_shifts(orbit)
+    if blk not in S or home not in S:
+        raise KeyError(f"block {blk} or {home} is not in orbit {orbit}")
+    return S[blk] - S[home]
+
+
+def block_local(poly, blk, orbit=None):
     """Official polygon / direction vertices into the coordinate frame of block `blk`.  The official tables carry
     (lon, lat, block, sample, line) with block-local lines (0..511 at 275 m, restart in every block); a plume filed
     under block 48 may have vertices in block 49 (line 9 there = 512 + 9 in block 48's frame).  Until 11-28 the
     block column was ignored, which folded such vertices back into the file block and inflated the polygon.
     11-29: the shift was NROW (128, the 1.1 km row count) instead of NROW * BAND (512 rows at 275 m), which put the
     neighbouring-block part at a quarter of its offset (block 99 line 500 -> 372 instead of -12): every evaluation
-    reference of a cross-block plume was distorted; labels (det_build, own NROW = 512) were right."""
-    q = np.array(poly, float, copy=True)
+    reference of a cross-block plume was distorted; labels (det_build, own NROW = 512) were right.
+    12-03: the samples need a term too.  The grids of neighbouring blocks are staggered across the track (see
+    block_shifts): a vertex of block 49 has its sample + stag(orbit, 49, 48) in block 48's frame.  Until then
+    only the lines were shifted, so the in-block part of every cross-block plume (11 % of the library) was
+    distorted where its edges run into the neighbouring block: for 47 % of them the in-block reference differed
+    from the true polygon by more than a fifth (block_stagger.py measure).  With orbit = None the samples are
+    left as they are."""
+    poly = np.asarray(poly, float).reshape(-1, 5)
+    q = poly.copy()
     q[:, 4] = poly[:, 4] + NROW * BAND * (poly[:, 2] - blk)
+    if orbit is not None and len(poly):
+        S = block_shifts(orbit)
+        for i in np.where(poly[:, 2] != blk)[0]:
+            q[i, 3] = poly[i, 3] + stag(orbit, int(poly[i, 2]), int(blk))
     return q
+
+
+def res_local(res, orbit, blk):
+    """(sample, row) of official result rows in the frame of block `blk`: each row carries its own block number
+    (column 3) with its line inside that block (column 5) and its sample in that block's grid (column 4)."""
+    res = np.asarray(res, float)
+    res = res.reshape(-1, res.shape[-1])
+    if not len(res):
+        return np.zeros((0, 2))
+    S = block_shifts(orbit)
+    home = S[int(blk)]
+    return np.column_stack([res[:, 4] + [stag(orbit, int(b), int(blk)) for b in res[:, 3]], res[:, 5] + NROW * BAND * (res[:, 3] - blk)])
+
+
+BLOCK_ERRORS = []       # (file, error) of the official records block_official could not read or place: such a plume is missing from every score
 
 
 def block_official(off, orbit, blk):
     """Official plume records of the block (a block may hold many; the Blue- and Red-band files repeat the
     same digitising): list of dicts with file, polygon (block-local frame; parts in the neighbouring blocks keep
-    lines outside 0..511), direction line, results, header, in-block mask, in-block bbox, official area."""
+    lines outside 0..511 and have the cross-track stagger of their block applied), direction line, results (as in
+    the file: block-local rows), header, in-block mask `g`, in-block bbox, official area.  `g0` is the in-block mask
+    of the old mapping (lines shifted, samples as in the file): distinct_official() tells digitisings of the same
+    plume apart on it (see there)."""
     out = []
     for f in sorted(Path(off).parent.glob(f"Plumes_O{orbit}-B{blk:03d}-*.txt")):
         try:
             h, poly, direc, res = minxrep.parse_plume_file(str(f))
             if len(poly) >= 3:
-                poly, direc = block_local(poly, blk), block_local(direc, blk)
+                g0 = off_grid(block_local(poly, blk))
+                poly, direc = block_local(poly, blk, orbit), block_local(direc, blk, orbit)
                 H = NROW * BAND                                           # block height at 275 m (512)
                 inside = (poly[:, 4] >= 0) & (poly[:, 4] <= H - 1)
-                out.append(dict(file=str(f), poly=poly, direc=direc, res=res, head=h, g=off_grid(poly), km2_official=float(h.get("Area (sq km)", "nan") or "nan"),
+                out.append(dict(file=str(f), poly=poly, direc=direc, res=res, head=h, g=off_grid(poly), g0=g0, km2_official=float(h.get("Area (sq km)", "nan") or "nan"),
                                 cross_block=bool(np.any(poly[:, 2] != blk)),
                                 bbox=(poly[inside, 3].min() if inside.any() else 0, max(poly[:, 4].min(), 0), poly[inside, 3].max() if inside.any() else 0, min(poly[:, 4].max(), H - 1))))
-        except Exception:
-            pass
+        except Exception as e:
+            BLOCK_ERRORS.append((str(f), repr(e)[:120]))
     return out
 
 
-def distinct_official(offs):
-    """One record per digitised plume (IoU > 0.9 with a kept one = the same plume)."""
+def distinct_official(offs, mask="g0"):
+    """One record per digitised plume (IoU > 0.9 on the in-block 1.1 km grid with a kept one = the same plume).
+
+    mask = "g0" (the default): compared on the mask of the OLD mapping (lines shifted, samples as in the file) -- the
+    mapping every table of this project was made with until 12-02, and the one the label index still decides on
+    which files give a plume of a block and which repeat one (det_build.block_labels).  So the set of official plumes
+    a score counts is the set it counted before the cross-track stagger went in, block for block, and the ledger of
+    the reading pass keeps its rows and numbers.  mask = "g": compared on the corrected mask.  The two differ in a
+    handful of digitisings that lie near the 0.9 line: O045388-B044 SPWB07 / SPWB08 (0.956 corrected, below 0.9 on the
+    old mapping) and O046527-B092 SPWB01 / SPWB02 (0.900 corrected, above 0.9 on the old one)."""
     out = []
     for o in offs:
-        if not any(grid_iou(o["g"], k["g"]) > 0.9 for k in out):
+        g = o.get(mask, o["g"])
+        if not any(grid_iou(g, k.get(mask, k["g"])) > 0.9 for k in out):
             out.append(o)
     return out
+
+
+def dedup_differs(offs):
+    """The files that the two rules for 'the same digitising' disagree on in a block: (kept only by the old mapping's
+    rule, kept only by the corrected one).  Empty for almost every block (distinct_official)."""
+    a = {o["file"] for o in distinct_official(offs, "g0")}
+    b = {o["file"] for o in distinct_official(offs, "g")}
+    return sorted(a - b), sorted(b - a)
+
+
+def twin_key(file):
+    """The name of an official file without its band letter: Plumes_O044385-B045-SPWB01 -> Plumes_O044385-B045-SPW01."""
+    stem = Path(file).stem
+    return stem[:-3] + stem[-2:] if len(stem) >= 3 else stem
+
+
+def complete_heights(raw, offs=None):
+    """The digitised plumes of a block (distinct_official of its files) with their official heights completed from the
+    other-band twin.  A record whose result rows carry no wind-corrected height (column 10 <= -1000 everywhere; the Blue
+    band often retrieves none) takes the result rows of the file of the SAME digitising in the other band when that has
+    any; o['height_twin'] names that file, and is "" for every other record.  Polygon and direction line stay those of
+    the record's own file.  Until 12-02 any file of the block with the same number of rows and wind-corrected heights
+    was taken: of the 49 ledger rows that got a "twin" then, 38 had another plume's points.  One rule for the ledger
+    and pages (case_page.load_official), the block-by-block validation (product_validate.score) and whatever else
+    follows (12-03)."""
+    offs = list(distinct_official(raw)) if offs is None else list(offs)
+    for o in offs:
+        o["height_twin"] = ""
+        if not (len(o["res"]) and not (o["res"][:, 10] > -1000).any()):
+            continue
+        key = twin_key(o["file"])
+        for t in raw:
+            if t["file"] != o["file"] and twin_key(t["file"]) == key and len(t["res"]) and (t["res"][:, 10] > -1000).any():
+                o["res"], o["height_twin"] = t["res"], Path(t["file"]).name
+                break
+    return offs
 
 
 def match_official(c, offs, cg=None):
@@ -668,8 +811,6 @@ def orient(orbit, blk, verts, fires, geo, n=40):
     v, origin, origin_in, az = oriented(verts, fires, geo)
     how = "fire inside" if origin_in else ("near fire" if origin is not None else "shape")
     pts = grid_points(v)
-    if not len(pts):
-        return v, origin, origin_in, az, how, 0.0, 0.0
     pts = pts[np.linspace(0, len(pts) - 1, min(len(pts), n)).round().astype(int)]
 
     c0 = wwnd_coverage(orbit, blk, pts, geo, az); c1 = wwnd_coverage(orbit, blk, pts, geo, (az + 180) % 360)
@@ -835,7 +976,7 @@ def evaluate(poly_off, direc_off, out, geo, verts, dline, R_off, blk=None):
     az_auto = geo.azimuth(verts[0], dline) if dline is not None else None
     R = dict(iou=iou, auto_area=a_area, official_area=o_area, az_official=az_off, az_auto=az_auto)
     auto = np.array([(o["samp"], o["line"], o["h"] if o["h"] is not None else np.nan, o["h0"] if o["h0"] is not None else np.nan, o["terr"])
-                     for o in out], float)
+                     for o in out], float).reshape(-1, 5)
     for col, name in ((10, "wwnd"), (9, "nownd")):
         offv = R_off[:, col] > -1000
         dw, dterr = [], []

@@ -25,10 +25,10 @@ import pandas as pd
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import firepoints as F  # noqa: E402
 
-RES = P.OUT
+RES = PATHS.OUT
 
 
 def clusters_of(df, mode):

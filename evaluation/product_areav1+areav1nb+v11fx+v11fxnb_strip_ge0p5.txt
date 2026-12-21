@@ -1,0 +1,40 @@
+== STANDARD VALIDATION: product (areav1,areav1nb,v11fx,v11fxnb) vs the official record, WHOLE plume x every block it touches (IoU > 0.3 on the 1.1 km grid)
+   42881 official plumes in 16415 blocks with a record | 4 plumes touch a block without a product run
+   gate      | detections | matching | precision | recall: all | inside one block | crossing an edge | >= 1000 km2 | F1
+   nogate    |  51303 |  29532 |  58% |  59% |  61% (n 37992) |  45% (n 4889) |  62% (n 1347) | 0.583
+   g2        |  44122 |  27757 |  63% |  55% |  58% (n 37992) |  39% (n 4889) |  60% (n 1347) | 0.589
+   g3        |  42435 |  27104 |  64% |  54% |  56% (n 37992) |  38% (n 4889) |  60% (n 1347) | 0.586
+   g5        |  38789 |  25485 |  66% |  51% |  53% (n 37992) |  35% (n 4889) |  59% (n 1347) | 0.573
+   (gate = minimum number of wind-corrected stereo heights of a detection; 'matching' = IoU > 0.3 with a whole official polygon; precision is a lower bound: many unmatched detections are plumes nobody digitised)
+
+== the same detections under the old block-by-block criterion (for reading earlier reports)
+   nogate: in-block part x file block  59% | whole polygon x file block  58% | whole x any touched block  59%   | >= 1000 km2:  66% /  53% /  62%
+   g3    : in-block part x file block  54% | whole polygon x file block  53% | whole x any touched block  54%   | >= 1000 km2:  63% /  51% /  60%
+
+== recall by official area (no gate): in-block part x file block -> whole x any touched block | of which crossing an edge (whole x any)
+      <50      n  12197 |  40% ->  40% | n   573:  16%
+      50-100   n  10892 |  60% ->  60% | n   823:  34%
+      100-200  n   9620 |  68% ->  69% | n  1038:  48%
+      200-500  n   6666 |  74% ->  73% | n  1179:  56%
+      500-1k   n   2160 |  74% ->  71% | n   595:  58%
+      1-2k     n    849 |  74% ->  71% | n   353:  61%
+      >2k      n    497 |  53% ->  47% | n   328:  37%
+
+== plumes crossing a block edge: were all the blocks they touch run?  (no gate)
+   every touched block has a product run  n  4885 | whole x any  45% | >= 1000 km2 (n 677):  50%
+   a touched block has no product run     n     4 | whole x any   0% | >= 1000 km2 (n 4):   0%
+   by in-block share of the file block: n | in-block part x file block -> whole x any
+      in-block <10%    n   622 |   7% ->  36%
+      in-block 10-25%  n   629 |  28% ->  24%
+      in-block 25-50%  n   938 |  47% ->  29%
+      in-block 50-75%  n  1013 |  55% ->  51%
+      in-block >75%    n  1687 |  63% ->  62%
+
+   oracle merge of all touching detections (nogate):  56% | crossing an edge  44% | >= 1000 km2  64%   (what stitching the existing fragments could at most add)
+
+   oracle merge of all touching detections (g3):  52% | crossing an edge  36% | >= 1000 km2  61%   (what stitching the existing fragments could at most add)
+
+== by block split (never trained on / model selection / trained on), no gate: whole x any | >= 1000 km2
+      test  n   1214 |  65% | n   58:  64%
+      train n  38331 |  59% | n 1187:  62%
+      val   n   3336 |  59% | n  102:  60%

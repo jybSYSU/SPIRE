@@ -1,0 +1,16 @@
+== low-threshold reading: 200 of 200 tiles read (answers_user.csv)
+   stratum = detection size | score band:  tiles read / drawn | clear + thin or diffuse smoke, partly smoke, not smoke, cannot tell | smoke among the decidable [95%] | smoke + partly at half weight
+      100-500  | 0.3-0.4   25 /  25 |  22,   1,   1,   1 |   92% [ 74,  98] (n 24) |   94%
+      100-500  | 0.4-0.5   25 /  25 |  22,   0,   3,   0 |   88% [ 70,  96] (n 25) |   88%
+      50-100   | 0.3-0.4   25 /  25 |  22,   1,   0,   2 |   96% [ 79,  99] (n 23) |   98%
+      50-100   | 0.4-0.5   25 /  25 |  21,   1,   2,   1 |   88% [ 69,  96] (n 24) |   90%
+      <50      | 0.3-0.4   25 /  25 |  22,   0,   2,   1 |   92% [ 74,  98] (n 24) |   92%
+      <50      | 0.4-0.5   25 /  25 |  24,   0,   0,   1 |  100% [ 86, 100] (n 24) |  100%
+      >=500    | 0.3-0.4   25 /  25 |  13,   4,   8,   0 |   52% [ 33,  70] (n 25) |   60%
+      >=500    | 0.4-0.5   25 /  25 |  16,   6,   3,   0 |   64% [ 45,  80] (n 25) |   76%
+
+   library blocks, own-block matching: detections | matching an official plume | estimated smoke (matched count as smoke; unmatched x the stratum shares, read strata only)
+      threshold 0.5 (the production threshold; its unmatched detections are not in this reading):      0 |      0 matched | unmatched      0, of which in read strata 0
+      threshold 0.4 (adds score 0.4 <= s < 0.5):  14402 |   4944 matched | unmatched   9458, of which in read strata 9458 -> estimated smoke among them   94%
+      threshold 0.3 (adds score 0.3 <= s < 0.5):  32736 |  10266 matched | unmatched  22470, of which in read strata 22470 -> estimated smoke among them   94%
+   the share among the >= 0.5 detections is NOT re-estimated here: see the reading of 2026-11-30 (audit_score.py).

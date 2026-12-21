@@ -1,0 +1,97 @@
+{
+ "score_boundary": {
+  "fixed_product": [
+   "/mnt/nas/16T/jupyter/MISR_smoke_high/PlumeHeightProject/results/pilot_2021_07_global/batch_v2_firefix/product_v2_firefix.jsonl"
+  ],
+  "reads_0p500": 8,
+  "reads_0p500_added": 6
+ },
+ "month": "2021-07",
+ "product": [
+  "/mnt/nas/16T/jupyter/MISR_smoke_high/PlumeHeightProject/results/pilot_2021_07_global/batch_v11/product_v11_p*.jsonl"
+ ],
+ "blocks_expected": 4404,
+ "product_lines": 4404,
+ "blocks_with_row": 4404,
+ "blocks_run": 4404,
+ "block_errors": 0,
+ "blocks_with_detections": 1733,
+ "blocks_without_fire": 2,
+ "detections": 5659,
+ "detection_errors": 0,
+ "detections_ge05": 3238,
+ "detections_03_05": 2421,
+ "wind_corrected_points": 247722,
+ "zero_wind_points": 403746,
+ "with_zero_points": 1683,
+ "with_1_2_points": 537,
+ "gated": 3439,
+ "gate_rate_pct": 60.8,
+ "score_median": 0.543,
+ "area_km2_median": 104.7,
+ "height_any_valid_point": {
+  "n": 3976,
+  "median_m": 742.0,
+  "q1_m": 496.0,
+  "q3_m": 1190.25
+ },
+ "height_gated": {
+  "n": 3439,
+  "median_m": 789.0,
+  "q1_m": 539.0,
+  "q3_m": 1234.5
+ },
+ "by_fire_association": {
+  "inside": {
+   "n": 3095,
+   "share_pct": 54.7,
+   "gated": 2478,
+   "gate_rate_pct": 80.1,
+   "median_gated_m": 753.5
+  },
+  "near": {
+   "n": 421,
+   "share_pct": 7.4,
+   "gated": 352,
+   "gate_rate_pct": 83.6,
+   "median_gated_m": 798.5
+  },
+  "none": {
+   "n": 2143,
+   "share_pct": 37.9,
+   "gated": 609,
+   "gate_rate_pct": 28.4,
+   "median_gated_m": 1157.0
+  }
+ },
+ "origin_fire_values": {
+  "inside": 3095,
+  "none": 2143,
+  "near": 421
+ },
+ "status": {
+  "below_gate": 2177,
+  "ok": 3439,
+  "no_grid_points": 43
+ },
+ "gated_by_score_band": {
+  "ge05": {
+   "n": 3238,
+   "gated": 2337
+  },
+  "03_05": {
+   "n": 2421,
+   "gated": 1102
+  }
+ },
+ "by_score_band": {
+  "ge05": {
+   "n": 3238,
+   "median_gated_m": 800.0
+  },
+  "03_05": {
+   "n": 2421,
+   "median_gated_m": 753.0
+  }
+ }
+}

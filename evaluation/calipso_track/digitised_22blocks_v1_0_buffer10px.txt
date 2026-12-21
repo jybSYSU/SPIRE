@@ -1,0 +1,21 @@
+== blind test on lidar-chosen blocks (events of class digitised; product v2,nb,v2c,nbc) | profiles inside the block and the swath | lidar class at optical-depth proxy >= 0.3
+   22 blocks with a product row, 715 lidar profiles crossing them (715 profiles in blocks with digitised plumes) | gap CALIPSO - Terra median +18 min (p10 +18, p90 +19)
+   lidar class      | profiles | inside a chain detection (score > 0.5) | of a gated one | inside an official polygon (blocks with digitised plumes)
+      smoke          |    70    |  18.6% (13)                     |  17.1%        |  11.4% (8) of 70
+      other aerosol  |    50    |  30.0% (15)                     |  30.0%        |   0.0% (0) of 50
+      thin aerosol   |   371    |   3.5% (13)                     |   2.7%        |   1.1% (4) of 371
+      cloud only     |    88    |   0.0% (0)                     |   0.0%        |   0.0% (0) of 88
+      clear          |   136    |   4.4% (6)                     |   4.4%        |   1.5% (2) of 136
+   chain against the digitised plumes along the track (715 profiles): both 14, chain only 33, official only 0, neither 668
+      smoke or polluted dust      : n  120 | inside a chain detection  23.3% | inside an official polygon   6.7% of 120
+      smoke, proxy >= 1           : n   12 | inside a chain detection  25.0% | inside an official polygon  16.7% of 12
+      smoke, elevated smoke       : n   33 | inside a chain detection  15.2% | inside an official polygon   6.1% of 33
+      smoke, layer top >= 2 km    : n   48 | inside a chain detection  12.5% | inside an official polygon   4.2% of 48
+      smoke, layer top < 2 km     : n   22 | inside a chain detection  31.8% | inside an official polygon  27.3% of 22
+      smoke with the surface seen : n   70 | inside a chain detection  18.6% | inside an official polygon  11.4% of 70
+   what the lidar saw where the chain detected (share of the profiles inside a detection): smoke 28%, other aerosol 32%, thin aerosol 28%, clear 13%
+   blocks with at least one smoke profile: 15 | of these with a detection somewhere on the lidar track: 7 | smoke profiles per block median 4
+   chain points with a wind-corrected height within 5 km of the track: 119 | lidar class of the nearest profile: smoke 29, other aerosol 70, thin aerosol 17, clear 3
+      over smoke profiles: n 29 | inside the lidar's aerosol layer 62% | height - layer top median -150 m (MAD 414) | height - centroid +511 m | median height 1361 m, layer top 1900 m
+   MINX points with a wind-corrected height within 5 km of the track: 121 | lidar class of the nearest profile: smoke 49, other aerosol 24, thin aerosol 31, clear 17
+      over smoke profiles: n 49 | inside the lidar's aerosol layer 92% | height - layer top median -297 m (MAD 299) | height - centroid +214 m | median height 1118 m, layer top 1360 m

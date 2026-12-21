@@ -27,10 +27,10 @@ import numpy as np
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import firepoints as F  # noqa: E402
 
-A = P.OUT
+A = PATHS.OUT
 KM = 111.32
 HALF_SWATH = 181.0                                # half the width of MISR's swath, km
 BLOCK_KM = 512 * 0.275                             # length of a block along the track, km
@@ -180,7 +180,7 @@ def build_table():
 
 def check_candidates():
     import pandas as pd
-    c = pd.read_csv(str(P.PROJECT / "results/review_20261128/calipso_candidates_50km.csv"), dtype=str).drop_duplicates(["calipso_granule", "profile_index_0based"])
+    c = pd.read_csv(str(PATHS.PROJECT / "results/review_20261128/calipso_candidates_50km.csv"), dtype=str).drop_duplicates(["calipso_granule", "profile_index_0based"])
     import calipso_compare as K
     ok = 0; gaps = []
     for r in c.itertuples():

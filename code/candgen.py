@@ -18,6 +18,8 @@ import numpy as np
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
+import paths as PATHS  # noqa: E402
+sys.path.insert(0, str(PATHS.PROJECT / "scripts"))
 import autochain as A  # noqa: E402
 import minxrep  # noqa: E402
 import firepoints as F  # noqa: E402
@@ -31,10 +33,21 @@ CHEAP_TOP = 30                                # candidates given the physics ver
 CROPS = [(0, 512, max(0, c0 - 60), min(2048, c0 + 512 + 60)) for c0 in range(0, 2048, 512)]
 
 
-def block_fires(f, geo, t_block_min, sat="Terra", win_min=60):
+def block_fires(f, geo, t_block_min, sat="Terra", win_min=60, prefilter_deg=None):
+    """Fires of one satellite within +-win_min minutes of the block that fall in the block (275 m block coordinates, a margin of
+    40 samples and 40 lines), strongest first.
+    prefilter_deg: the rule of every product up to 2026-12-20 (3.0) -- before the block test, fires farther than this many degrees
+    in longitude or in latitude from the mean position of the block are dropped.  A block is about 560 km wide, i.e. more than
+    6 degrees of longitude beyond 45 degrees latitude, so the rule lost the fires near the cross-track edges of such blocks (about
+    15 % of the library and neighbour blocks get a different fire list without it; in some the list had been empty).  Off by
+    default since 2026-12-21; pass 3.0 only to reproduce the archived products (auto_rcnn.py --fire-prefilter 3.0)."""
     sub = f[(f["sat"].str.contains(sat)) & (np.abs(f["t"].to_numpy() - t_block_min) <= win_min)]
     if len(sub) == 0:
         return []
+    if prefilter_deg is not None:
+        sub = F.near(sub, float(np.nanmean(geo.lon)), float(np.nanmean(geo.lat)), prefilter_deg)
+        if len(sub) == 0:
+            return []
     s, l = geo.to_block(sub["lon"].to_numpy(), sub["lat"].to_numpy())
     keep = (s > -40) & (s < 2088) & (l > -40) & (l < 552)
     return sorted([dict(s=float(a), l=float(b), frp=float(c), conf=float(d)) for a, b, c, d in

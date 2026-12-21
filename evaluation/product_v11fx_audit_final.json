@@ -1,0 +1,54 @@
+{
+  "tag": "v11fx",
+  "expected_blocks": 2703,
+  "rows": 2703,
+  "complete": true,
+  "expected_by_part": {
+    "0": 676,
+    "1": 676,
+    "2": 676,
+    "3": 675
+  },
+  "per_part": {
+    "0": {
+      "rows": 676,
+      "expected": 676
+    },
+    "1": {
+      "rows": 676,
+      "expected": 676
+    },
+    "2": {
+      "rows": 676,
+      "expected": 676
+    },
+    "3": {
+      "rows": 675,
+      "expected": 675
+    }
+  },
+  "missing_blocks": 0,
+  "unexpected_blocks": 0,
+  "duplicate_rows": 0,
+  "wrong_part_rows": 0,
+  "malformed_records": 0,
+  "block_errors": 0,
+  "detections": 13729,
+  "gate_pass": 10564,
+  "detection_errors": 0,
+  "status": {
+    "ok": 10564,
+    "below_gate": 3104,
+    "no_grid_points": 61
+  },
+  "error_stages": {},
+  "examples": {
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "wrong_part": [],
+    "malformed": [],
+    "block_errors": [],
+    "detection_errors": []
+  }
+}

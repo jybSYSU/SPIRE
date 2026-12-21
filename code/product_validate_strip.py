@@ -5,8 +5,12 @@ An official plume is filed under one block (B) but its polygon may continue into
 The block-by-block validation (product_validate.py) rasterises that polygon on B's canvas, so only the part
 inside B is the reference and only detections made on B's image can match it: a sliver match counts as
 'detected', and the body that the detector found on B +- 1 counts as an unmatched detection there.  Here every
-label plume is compared with the detections of every block its polygon touches, in orbit coordinates
-(line + 512 * (block - 1) at 275 m; adjacent blocks share the cross-track samples), IoU > 0.3 on the 1.1 km grid.
+label plume is compared with the detections of every block its polygon touches, in the file block's frame (rows
+line + 512 * (block - 1) at 275 m; samples with the cross-track stagger of the other block applied, see
+autochain.block_shifts), IoU > 0.3 on the 1.1 km grid.  12-03: neighbouring blocks do NOT share the cross-track
+samples (their grids are staggered by about 64 samples); until then the detections of the other blocks and the
+part of the polygon lying there were left in their own block's grid, which slanted every polygon edge crossing
+the block boundary and misplaced those detections by 17.6 km against the rest of the plume.
 Per plume both scores are kept so the old numbers can be reproduced:
   clip = the in-block part of the polygon vs the file block's detections (product_validate.py's criterion)
   own  = the whole polygon vs the file block's detections
@@ -64,7 +68,7 @@ def dets_of(rows, orbit, blk, min_score):
         return []
     out = []
     for d in r["dets"]:
-        if "error" in d or d["s2"] <= min_score or d["rank"] - 1 >= len(r["polygons"]):
+        if d["s2"] <= min_score or d["rank"] - 1 >= len(r["polygons"]):
             continue
         v = r["polygons"][d["rank"] - 1]
         if v is not None and len(v) >= 3:
@@ -119,7 +123,10 @@ def main():
             line_o = poly[:, 1] + H * (b - 1)
             rmin, rmax = float(line_o.min()), float(line_o.max())
             blocks = sorted(set(int(rmin // H) + 1 + k for k in range(int(rmax // H) - int(rmin // H) + 1)))
-            near = own if len(blocks) == 1 else [d for bb in blocks for d in dets(orbit, bb)]
+            if len(blocks) == 1:
+                near = own
+            else:                                   # a detection of another block lies in that block's grid: bring it into the file block's frame
+                near = own + [d[:4] + (d[4] + [A.stag(orbit, d[0], b), 0.0],) for bb in blocks if bb != b for d in dets(orbit, bb)]
             cmin, cmax = float(poly[:, 0].min()), float(poly[:, 0].max())
             pr0, pr1, pc0, pc1 = rmin, rmax, cmin, cmax          # the plume's own bounding box
             for d in near:

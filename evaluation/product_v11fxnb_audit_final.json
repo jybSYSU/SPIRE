@@ -1,0 +1,49 @@
+{
+  "tag": "v11fxnb",
+  "expected_blocks": 2149,
+  "rows": 2149,
+  "complete": true,
+  "expected_by_part": {
+    "0": 717,
+    "1": 716,
+    "2": 716
+  },
+  "per_part": {
+    "0": {
+      "rows": 717,
+      "expected": 717
+    },
+    "1": {
+      "rows": 716,
+      "expected": 716
+    },
+    "2": {
+      "rows": 716,
+      "expected": 716
+    }
+  },
+  "missing_blocks": 0,
+  "unexpected_blocks": 0,
+  "duplicate_rows": 0,
+  "wrong_part_rows": 0,
+  "malformed_records": 0,
+  "block_errors": 0,
+  "detections": 2386,
+  "gate_pass": 1152,
+  "detection_errors": 0,
+  "status": {
+    "below_gate": 1215,
+    "ok": 1152,
+    "no_grid_points": 19
+  },
+  "error_stages": {},
+  "examples": {
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "wrong_part": [],
+    "malformed": [],
+    "block_errors": [],
+    "detection_errors": []
+  }
+}

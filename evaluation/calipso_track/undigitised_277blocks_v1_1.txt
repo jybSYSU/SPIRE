@@ -1,0 +1,19 @@
+== blind test on lidar-chosen blocks (events of class library orbit,neighbour; product areav1,areav1nb,v11fx,v11fxnb,cal11) | profiles inside the block and the swath | lidar class at optical-depth proxy >= 0.3
+   277 blocks with a product row, 9564 lidar profiles crossing them (0 profiles in blocks with digitised plumes) | gap CALIPSO - Terra median +19 min (p10 +18, p90 +19)
+   lidar class      | profiles | inside a chain detection (every detection of the product rows) | of a gated one | inside an official polygon (blocks with digitised plumes)
+      smoke          |   968    |   0.4% (4)                     |   0.2%        | -
+      other aerosol  |   350    |   0.6% (2)                     |   0.3%        | -
+      thin aerosol   |  3994    |   0.2% (7)                     |   0.0%        | -
+      cloud only     |  3501    |   0.0% (1)                     |   0.0%        | -
+      clear          |   750    |   0.0% (0)                     |   0.0%        | -
+      blind          |     1    |   0.0% (0)                     |   0.0%        | -
+      smoke or polluted dust      : n 1233 | inside a chain detection   0.5%
+      smoke, proxy >= 1           : n  243 | inside a chain detection   0.0%
+      smoke, elevated smoke       : n  649 | inside a chain detection   0.3%
+      smoke, layer top >= 2 km    : n  805 | inside a chain detection   0.2%
+      smoke, layer top < 2 km     : n  163 | inside a chain detection   1.2%
+      smoke with the surface seen : n  824 | inside a chain detection   0.5%
+   what the lidar saw where the chain detected (share of the profiles inside a detection): smoke 29%, other aerosol 14%, thin aerosol 50%, cloud only 7%
+   blocks with at least one smoke profile: 121 | of these with a detection somewhere on the lidar track: 4 | smoke profiles per block median 6
+   chain points with a wind-corrected height within 5 km of the track: 30 | lidar class of the nearest profile: smoke 13, other aerosol 17
+      over smoke profiles: n 13 | inside the lidar's aerosol layer 85% | height - layer top median -436 m (MAD 569) | height - centroid -39 m | median height 1104 m, layer top 1540 m

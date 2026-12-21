@@ -1,4 +1,4 @@
-# Python 3.10.19; the environment the product v2,nb,v2c,nbc was made in (CUDA build of torch: 12.8)
+# Python 3.10.19; the environment the SPIRE 1.0 products (v2,nb,v2c,nbc) and the SPIRE 1.1 products (areav1,areav1nb,v11fx,v11fxnb, v11_2021_07) were made in (CUDA build of torch: 12.8)
 numpy==2.2.6
 pandas==2.3.3
 opencv-python-headless==5.0.0.93
@@ -10,3 +10,4 @@ joblib==1.5.3
 scikit-learn==1.7.2
 scipy==1.15.3
 tqdm==4.67.3
+matplotlib==3.10.8

@@ -17,13 +17,13 @@ from PIL import Image, ImageDraw
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import det_lib as D  # noqa: E402
 from cal_gallery import COLOUR, stretch  # noqa: E402
 
-A = P.OUT
-RGB = P.CHAIN_HOME / "det" / "rgb"
-MODEL = str(P.WEIGHTS / "det_rcnn_best_v2.pt")
+A = PATHS.OUT
+RGB = PATHS.CHAIN_HOME / "det/rgb"
+MODEL = str(PATHS.WEIGHTS / "det_rcnn_best_v2.pt")
 
 
 def main():

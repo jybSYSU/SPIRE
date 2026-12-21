@@ -5,18 +5,17 @@ Stage 1 (appearance + shape, every candidate)  -> p(plume)
 Stage 2 (stage-1 top-k + MINX replica physics)  -> final score
 Features are shared by training and inference; `rank` runs the full pipeline on a candidate list.
 """
-
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 from pathlib import Path
 
 import joblib
 import numpy as np
 
-MODEL = P.WEIGHTS / "verifier.pkl"
+MODEL = PATHS.WEIGHTS / "verifier.pkl"
 KINDS = ("point", "box12", "box25", "box45", "amg")   # prompt kinds (one-hot); amg = SAM's unprompted masks
 S1 = ["sam", "log_area", "elong", "onesided", "log_length", "log_width", "n_cells", "fire_dist", "smoke", "smoke_out", "agree", "unet_frac", "n_fires_in", "log_frp"] + \
       [f"k_{k}" for k in KINDS] + ["smoke_p10", "ring_smoke", "solidity", "elev_scan"]      # the last ones: rows without them carry NaN

@@ -1,0 +1,425 @@
+{
+  "audit_date": "2026-12-14",
+  "baseline_version": "SPIRE 1.0 (detector v2, tau=0.5, contain=0.8/1.5, gate>=3)",
+  "bootstrap_seed": 20261214,
+  "bootstrap_resamples": 2000,
+  "splits": {
+    "test": {
+      "blocks": 365,
+      "orbits": 110,
+      "plumes_in_blocks_jsonl": 1214
+    },
+    "train": {
+      "blocks": 14713,
+      "orbits": 5105,
+      "plumes_in_blocks_jsonl": 38331
+    },
+    "val": {
+      "blocks": 1337,
+      "orbits": 464,
+      "plumes_in_blocks_jsonl": 3336
+    }
+  },
+  "split_orbit_overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "ledger_rows": 42877,
+  "ledger_by_split": {
+    "train": 38327,
+    "val": 3336,
+    "test": 1214
+  },
+  "ledger_train_share_pct": 89.4,
+  "fourgroup": {
+    "n_candidates": 22522,
+    "n_orbits_candidates": 4754,
+    "pass_by_config": {
+      "OO": 20416,
+      "MM": 20696,
+      "AM": 20869,
+      "MA": 20586,
+      "AA": 20799
+    },
+    "fail_by_config": {
+      "OO": 2106,
+      "MM": 1826,
+      "AM": 1653,
+      "MA": 1936,
+      "AA": 1723
+    },
+    "n_common_all5": 18961,
+    "common_share_pct": 84.2,
+    "n_orbits_common": 4388,
+    "cluster_unit": "orbit",
+    "stereo_reversals_MA": 430,
+    "stereo_reversals_AA": 561,
+    "daz_A_bin_counts": {
+      "le5": 10570,
+      "5_15": 6223,
+      "15_30": 1405,
+      "gt30": 763
+    },
+    "metrics_with_ci95": {
+      "OO_minus_off_med": {
+        "point": 26.16,
+        "ci95": [
+          23.79,
+          28.39
+        ]
+      },
+      "OO_minus_off_MAD": {
+        "point": 73.2,
+        "ci95": [
+          71.16,
+          75.12
+        ]
+      },
+      "OO_minus_off_MedAE": {
+        "point": 74.66,
+        "ci95": [
+          72.75,
+          76.54
+        ]
+      },
+      "MM_minus_off_med": {
+        "point": 24.46,
+        "ci95": [
+          22.21,
+          26.86
+        ]
+      },
+      "MM_minus_off_MAD": {
+        "point": 68.3,
+        "ci95": [
+          66.7,
+          69.89
+        ]
+      },
+      "AM_minus_MM_MAD": {
+        "point": 11.46,
+        "ci95": [
+          10.79,
+          12.1
+        ]
+      },
+      "AM_minus_MM_MedAE": {
+        "point": 11.48,
+        "ci95": [
+          10.81,
+          12.1
+        ]
+      },
+      "MA_minus_MM_MAD": {
+        "point": 32.24,
+        "ci95": [
+          31.24,
+          33.22
+        ]
+      },
+      "MA_minus_MM_MedAE": {
+        "point": 32.24,
+        "ci95": [
+          31.24,
+          33.22
+        ]
+      },
+      "AA_minus_MM_med": {
+        "point": 2.31,
+        "ci95": [
+          1.09,
+          3.55
+        ]
+      },
+      "AA_minus_MM_MAD": {
+        "point": 53.45,
+        "ci95": [
+          52.15,
+          54.78
+        ]
+      },
+      "AA_minus_MM_MedAE": {
+        "point": 53.56,
+        "ci95": [
+          52.06,
+          55.02
+        ]
+      },
+      "MA_MM_MAD_le5": {
+        "point": 25.26,
+        "ci95": [
+          24.31,
+          26.1
+        ]
+      },
+      "MA_MM_MedAE_le5": {
+        "point": 25.26,
+        "ci95": [
+          24.31,
+          26.1
+        ]
+      },
+      "AA_MM_MAD_le5": {
+        "point": 32.02,
+        "ci95": [
+          30.99,
+          33.03
+        ]
+      },
+      "AA_MM_MedAE_le5": {
+        "point": 32.17,
+        "ci95": [
+          31.16,
+          33.02
+        ]
+      },
+      "MA_MM_MAD_5_15": {
+        "point": 38.17,
+        "ci95": [
+          36.55,
+          39.95
+        ]
+      },
+      "MA_MM_MedAE_5_15": {
+        "point": 38.17,
+        "ci95": [
+          36.55,
+          39.95
+        ]
+      },
+      "AA_MM_MAD_5_15": {
+        "point": 83.67,
+        "ci95": [
+          81.49,
+          86.26
+        ]
+      },
+      "AA_MM_MedAE_5_15": {
+        "point": 83.84,
+        "ci95": [
+          81.83,
+          86.11
+        ]
+      },
+      "MA_MM_MAD_15_30": {
+        "point": 62.65,
+        "ci95": [
+          56.95,
+          66.93
+        ]
+      },
+      "MA_MM_MedAE_15_30": {
+        "point": 61.92,
+        "ci95": [
+          56.67,
+          67.43
+        ]
+      },
+      "AA_MM_MAD_15_30": {
+        "point": 155.98,
+        "ci95": [
+          146.84,
+          165.57
+        ]
+      },
+      "AA_MM_MedAE_15_30": {
+        "point": 157.55,
+        "ci95": [
+          146.15,
+          167.1
+        ]
+      },
+      "MA_MM_MAD_gt30": {
+        "point": 119.74,
+        "ci95": [
+          100.64,
+          137.9
+        ]
+      },
+      "MA_MM_MedAE_gt30": {
+        "point": 117.57,
+        "ci95": [
+          102.15,
+          141.2
+        ]
+      },
+      "AA_MM_MAD_gt30": {
+        "point": 260.79,
+        "ci95": [
+          240.67,
+          286.37
+        ]
+      },
+      "AA_MM_MedAE_gt30": {
+        "point": 265.64,
+        "ci95": [
+          238.56,
+          286.34
+        ]
+      }
+    }
+  },
+  "july_2021": {
+    "n_det": 3238,
+    "n_no_height": 672,
+    "n_1_to_2_pts": 230,
+    "n_gate_ge3": 2336,
+    "gate_rate_pct": 72.1,
+    "any_height_n": 2566,
+    "any_height_median_m": 769.0,
+    "any_height_iqr_m": [
+      535.0,
+      1185.0
+    ],
+    "gate_height_n": 2336,
+    "gate_height_median_m": 800.0,
+    "gate_height_iqr_m": [
+      561.0,
+      1200.2
+    ],
+    "by_origin_fire": {
+      "inside": {
+        "n_det": 2119,
+        "share_det_pct": 65.4,
+        "n_gate": 1808,
+        "gate_rate_pct": 85.3,
+        "median_gate_m": 789.5
+      },
+      "near": {
+        "n_det": 275,
+        "share_det_pct": 8.5,
+        "n_gate": 242,
+        "gate_rate_pct": 88.0,
+        "median_gate_m": 796.5
+      },
+      "none": {
+        "n_det": 844,
+        "share_det_pct": 26.1,
+        "n_gate": 286,
+        "gate_rate_pct": 33.9,
+        "median_gate_m": 1019.0
+      }
+    }
+  },
+  "caliop": {
+    "tolerance_km": 0.05,
+    "dist_km_range": "(0, 5]",
+    "rule": "dominant",
+    "automatic_all_available": {
+      "n_events": 6,
+      "events": [
+        "E06",
+        "E17",
+        "E18",
+        "E20",
+        "E24",
+        "E25"
+      ],
+      "pooled_inside": 93,
+      "pooled_n": 138,
+      "pooled_pct": 67.4,
+      "per_event_eq_pct": 76.5,
+      "per_event": {
+        "E06": {
+          "inside": 16,
+          "n": 39,
+          "pct": 41.0
+        },
+        "E17": {
+          "inside": 13,
+          "n": 14,
+          "pct": 92.9
+        },
+        "E18": {
+          "inside": 7,
+          "n": 8,
+          "pct": 87.5
+        },
+        "E20": {
+          "inside": 13,
+          "n": 13,
+          "pct": 100.0
+        },
+        "E24": {
+          "inside": 21,
+          "n": 32,
+          "pct": 65.6
+        },
+        "E25": {
+          "inside": 23,
+          "n": 32,
+          "pct": 71.9
+        }
+      }
+    },
+    "official_all_available": {
+      "n_events": 6,
+      "events": [
+        "E11",
+        "E17",
+        "E18",
+        "E20",
+        "E24",
+        "E25"
+      ],
+      "pooled_inside": 212,
+      "pooled_n": 233,
+      "pooled_pct": 91.0,
+      "per_event_eq_pct": 91.0,
+      "per_event": {
+        "E11": {
+          "inside": 56,
+          "n": 65,
+          "pct": 86.2
+        },
+        "E17": {
+          "inside": 32,
+          "n": 36,
+          "pct": 88.9
+        },
+        "E18": {
+          "inside": 15,
+          "n": 17,
+          "pct": 88.2
+        },
+        "E20": {
+          "inside": 44,
+          "n": 44,
+          "pct": 100.0
+        },
+        "E24": {
+          "inside": 29,
+          "n": 32,
+          "pct": 90.6
+        },
+        "E25": {
+          "inside": 36,
+          "n": 39,
+          "pct": 92.3
+        }
+      }
+    },
+    "shared_events": [
+      "E17",
+      "E18",
+      "E20",
+      "E24",
+      "E25"
+    ],
+    "automatic_shared_5": {
+      "n_events": 5,
+      "pooled_inside": 77,
+      "pooled_n": 99,
+      "pooled_pct": 77.8,
+      "per_event_eq_pct": 83.6
+    },
+    "official_shared_5": {
+      "n_events": 5,
+      "pooled_inside": 156,
+      "pooled_n": 168,
+      "pooled_pct": 92.9,
+      "per_event_eq_pct": 92.0
+    }
+  }
+}

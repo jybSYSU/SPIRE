@@ -21,15 +21,15 @@ from matplotlib.patches import Rectangle
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import calipso_orbits as O  # noqa: E402
 import firepoints as F  # noqa: E402
 import terra_blocks as T  # noqa: E402
 from cal_gallery import COLOUR, stretch  # noqa: E402
 from product_validate_strip import load_product  # noqa: E402
 
-A = P.OUT
-RGB = P.CHAIN_HOME / "det" / "rgb"
+A = PATHS.OUT
+RGB = PATHS.CHAIN_HOME / "det/rgb"
 AER = {3: (0.85, 0.15, 0.15), 6: (0.85, 0.15, 0.15), 5: (0.95, 0.55, 0.1), 1: (0.5, 0.5, 0.5), 2: (0.5, 0.5, 0.5), 4: (0.5, 0.5, 0.5), 7: (0.5, 0.5, 0.5)}   # CALIOP aerosol subtypes: 3 smoke, 6 elevated smoke, 5 polluted dust
 
 

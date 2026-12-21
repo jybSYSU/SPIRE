@@ -1,0 +1,220 @@
+== CALIPSO crossings: 29 profiles in 18 overpasses | product areav1,areav1nb,v11fx,v11fxnb | candidate table of 2026-11-28
+   per event: CALIOP aerosol layers at the candidate profile(s); then the MISR points by distance from the track
+E00 093266 B036 profile 3008  dt +17.3 min, off-track 12.0 km | surface 0.41 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n   55: no aerosol layer where they cross the track
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n   32: no aerosol layer where they cross the track
+E01 093266 B035 profile 3043  dt +17.9 min, off-track 28.2 km | surface 0.78 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E02 093848 B036 profile 3183  dt +16.9 min, off-track 40.9 km | surface 0.32 km | aer 1.66-0.34 km clean continental (max ext 0.10)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E03 098309 B034 profile 3047  dt +17.6 min, off-track 12.0 km | surface 0.41 km | aer 1.84-0.40 km polluted continental/smoke (max ext 0.08)
+      official  within    5 km: no point
+      official  within   10 km: n   23 (100% where the lidar saw a layer): median W  1.36 km | inside the layer 100% | W - top  -481 m | W - centroid  +258 m | inside any lidar feature 100%
+      official  within   20 km: n  190 (100% where the lidar saw a layer): median W  1.48 km | inside the layer  98% | W - top  -359 m | W - centroid  +372 m | inside any lidar feature  98%
+      automatic within    5 km: no point
+      automatic within   10 km: n   10 (100% where the lidar saw a layer): median W  1.42 km | inside the layer 100% | W - top  -417 m | W - centroid  +321 m | inside any lidar feature 100%
+      automatic within   20 km: n  140 (100% where the lidar saw a layer): median W  1.39 km | inside the layer  97% | W - top  -451 m | W - centroid  +283 m | inside any lidar feature  97%
+E04 098309 B034 profile 3048  dt +17.6 min, off-track  7.2 km | surface 0.40 km | aer 1.84-0.40 km polluted continental/smoke (max ext 0.08)
+      official  within    5 km: no point
+      official  within   10 km: n   24 (100% where the lidar saw a layer): median W  1.33 km | inside the layer 100% | W - top  -513 m | W - centroid  +226 m | inside any lidar feature 100%
+      official  within   20 km: n  192 (100% where the lidar saw a layer): median W  1.48 km | inside the layer  98% | W - top  -365 m | W - centroid  +370 m | inside any lidar feature  98%
+      automatic within    5 km: no point
+      automatic within   10 km: n   10 (100% where the lidar saw a layer): median W  1.42 km | inside the layer 100% | W - top  -417 m | W - centroid  +321 m | inside any lidar feature 100%
+      automatic within   20 km: n  143 (100% where the lidar saw a layer): median W  1.40 km | inside the layer  97% | W - top  -445 m | W - centroid  +286 m | inside any lidar feature  97%
+E05 098309 B034 profile 3049  dt +17.6 min, off-track  4.3 km | surface 0.39 km | aer 1.84-0.40 km polluted continental/smoke (max ext 0.08)
+      official  within    5 km: no point
+      official  within   10 km: n   24 (100% where the lidar saw a layer): median W  1.33 km | inside the layer 100% | W - top  -513 m | W - centroid  +226 m | inside any lidar feature 100%
+      official  within   20 km: n  193 (100% where the lidar saw a layer): median W  1.48 km | inside the layer  98% | W - top  -364 m | W - centroid  +371 m | inside any lidar feature  98%
+      automatic within    5 km: no point
+      automatic within   10 km: n   10 (100% where the lidar saw a layer): median W  1.42 km | inside the layer 100% | W - top  -417 m | W - centroid  +321 m | inside any lidar feature 100%
+      automatic within   20 km: n  144 (100% where the lidar saw a layer): median W  1.40 km | inside the layer  97% | W - top  -443 m | W - centroid  +290 m | inside any lidar feature  97%
+E06 098629 B036 profile 3016  dt +16.6 min, off-track 36.8 km | surface 0.23 km | aer 2.92-2.26 km polluted dust (max ext 0.12); aer 1.54-0.22 km polluted continental/smoke (max ext 0.27)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n    1 (100% where the lidar saw a layer): median W  2.56 km | inside the layer   0% | W - top +1140 m | W - centroid +1694 m | inside any lidar feature   0%
+      automatic within    5 km: n   39 (100% where the lidar saw a layer): median W  1.60 km | inside the layer  41% | W - top  +229 m | W - centroid  +837 m | inside any lidar feature  41%
+      automatic within   10 km: n   95 (100% where the lidar saw a layer): median W  1.68 km | inside the layer  40% | W - top  +420 m | W - centroid  +957 m | inside any lidar feature  40%
+      automatic within   20 km: n  170 (100% where the lidar saw a layer): median W  1.55 km | inside the layer  56% | W - top  -129 m | W - centroid  +736 m | inside any lidar feature  56%
+E07 098629 B036 profile 3022  dt +16.4 min, off-track 19.5 km | surface 0.25 km | aer 1.42-0.28 km polluted dust (max ext 0.15)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n    1 (100% where the lidar saw a layer): median W  2.56 km | inside the layer   0% | W - top +1140 m | W - centroid +1694 m | inside any lidar feature   0%
+      automatic within    5 km: no point
+      automatic within   10 km: n    4 (100% where the lidar saw a layer): median W  0.92 km | inside the layer  75% | W - top  -624 m | W - centroid   -46 m | inside any lidar feature  75%
+      automatic within   20 km: n   83 (100% where the lidar saw a layer): median W  1.14 km | inside the layer  82% | W - top  -403 m | W - centroid  +175 m | inside any lidar feature  84%
+E08 098629 B035 profile 3025  dt +17.0 min, off-track 30.4 km | surface 0.24 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n    1 (100% where the lidar saw a layer): median W  2.56 km | inside the layer   0% | W - top +1140 m | W - centroid +1694 m | inside any lidar feature   0%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n   37 (100% where the lidar saw a layer): median W  0.96 km | inside the layer 100% | W - top  -578 m | W - centroid   -25 m | inside any lidar feature 100%
+E09 098629 B035 profile 3027  dt +17.1 min, off-track 24.6 km | surface 0.24 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n    1 (100% where the lidar saw a layer): median W  2.56 km | inside the layer   0% | W - top +1140 m | W - centroid +1694 m | inside any lidar feature   0%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E10 098672 B035 profile 3037  dt +16.9 min, off-track 28.6 km | surface 0.62 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E11 098851 B035 profile 3089  dt +17.2 min, off-track  1.6 km | surface 0.30 km | aer 1.54-0.40 km polluted continental/smoke (max ext 0.29)
+      official  within    5 km: n   80 ( 81% where the lidar saw a layer): median W  1.36 km | inside the layer  86% | W - top  -192 m | W - centroid  +320 m | inside any lidar feature  86%
+      official  within   10 km: n  150 ( 77% where the lidar saw a layer): median W  1.36 km | inside the layer  77% | W - top  -214 m | W - centroid  +303 m | inside any lidar feature  77%
+      official  within   20 km: n  179 ( 70% where the lidar saw a layer): median W  1.36 km | inside the layer  75% | W - top  -193 m | W - centroid  +319 m | inside any lidar feature  75%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E12 098960 B035 profile 3119  dt +17.2 min, off-track 42.0 km | surface 0.56 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E13 098964 B036 profile 3093  dt +16.5 min, off-track  7.9 km | surface 0.25 km | aer 3.76-0.34 km elevated smoke (max ext 0.19)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n   63 (100% where the lidar saw a layer): median W  2.47 km | inside the layer 100% | W - top -1292 m | W - centroid  +531 m | inside any lidar feature 100%
+      automatic within    5 km: no point
+      automatic within   10 km: n    1 (100% where the lidar saw a layer): median W  3.25 km | inside the layer 100% | W - top  -507 m | W - centroid +1316 m | inside any lidar feature 100%
+      automatic within   20 km: n   26 (100% where the lidar saw a layer): median W  3.31 km | inside the layer  85% | W - top  -452 m | W - centroid +1330 m | inside any lidar feature  85%
+E14 098993 B035 profile 3114  dt +16.9 min, off-track 49.4 km | surface 0.11 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E15 099109 B035 profile 3160  dt +17.1 min, off-track 16.3 km | surface 0.14 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n    2: no aerosol layer where they cross the track
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E16 099109 B034 profile 3186  dt +17.7 min, off-track  5.7 km | surface 0.33 km | aer 1.18-0.40 km polluted continental/smoke (max ext 0.18)
+      official  within    5 km: no point
+      official  within   10 km: n    1 (100% where the lidar saw a layer): median W  0.49 km | inside the layer 100% | W - top  -687 m | W - centroid  -452 m | inside any lidar feature 100%
+      official  within   20 km: n   21 ( 62% where the lidar saw a layer): median W  0.75 km | inside the layer  62% | W - top  -432 m | W - centroid  -197 m | inside any lidar feature  62%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E17 099109 B034 profile 3198  dt +17.7 min, off-track  1.5 km | surface 0.27 km | none
+      official  within    5 km: n   47 ( 77% where the lidar saw a layer): median W  0.80 km | inside the layer  89% | W - top  -414 m | W - centroid  +175 m | inside any lidar feature  89%
+      official  within   10 km: n   81 ( 64% where the lidar saw a layer): median W  0.81 km | inside the layer  83% | W - top  -348 m | W - centroid  +286 m | inside any lidar feature  83%
+      official  within   20 km: n  150 ( 51% where the lidar saw a layer): median W  0.74 km | inside the layer  88% | W - top  -371 m | W - centroid  +253 m | inside any lidar feature  88%
+      automatic within    5 km: n   17 ( 82% where the lidar saw a layer): median W  0.83 km | inside the layer  93% | W - top  -435 m | W - centroid  +272 m | inside any lidar feature  93%
+      automatic within   10 km: n   35 ( 63% where the lidar saw a layer): median W  0.92 km | inside the layer  77% | W - top  -284 m | W - centroid  +378 m | inside any lidar feature  77%
+      automatic within   20 km: n   81 ( 32% where the lidar saw a layer): median W  0.93 km | inside the layer  77% | W - top  -230 m | W - centroid  +425 m | inside any lidar feature  77%
+E18 099124 B035 profile 3172  dt +17.0 min, off-track  1.5 km | surface 0.19 km | aer 2.38-0.22 km polluted continental/smoke (max ext 1.20)
+      official  within    5 km: n   17 (100% where the lidar saw a layer): median W  1.52 km | inside the layer  88% | W - top  -862 m | W - centroid  +736 m | inside any lidar feature  88%
+      official  within   10 km: n   41 (100% where the lidar saw a layer): median W  1.43 km | inside the layer  95% | W - top  -947 m | W - centroid  +681 m | inside any lidar feature  95%
+      official  within   20 km: n  130 (100% where the lidar saw a layer): median W  1.24 km | inside the layer  98% | W - top -1140 m | W - centroid  +376 m | inside any lidar feature  98%
+      automatic within    5 km: n    9 (100% where the lidar saw a layer): median W  1.55 km | inside the layer  89% | W - top  -829 m | W - centroid  +782 m | inside any lidar feature  89%
+      automatic within   10 km: n   19 (100% where the lidar saw a layer): median W  1.84 km | inside the layer  63% | W - top  -540 m | W - centroid +1058 m | inside any lidar feature  84%
+      automatic within   20 km: n   48 (100% where the lidar saw a layer): median W  1.35 km | inside the layer  92% | W - top -1027 m | W - centroid  +479 m | inside any lidar feature  92%
+E19 099138 B035 profile 3188  dt +17.0 min, off-track 42.1 km | surface 0.53 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E20 099182 B034 profile 3272  dt +18.4 min, off-track  0.9 km | surface 0.17 km | aer 6.58-5.98 km elevated smoke (max ext 0.30); aer 4.36-4.00 km polluted dust (max ext 0.07); aer 2.62-0.22 km dust (max ext 1.06)
+      official  within    5 km: n   44 (100% where the lidar saw a layer): median W  0.82 km | inside the layer 100% | W - top -1804 m | W - centroid  +266 m | inside any lidar feature 100%
+      official  within   10 km: n   52 (100% where the lidar saw a layer): median W  0.82 km | inside the layer 100% | W - top -1804 m | W - centroid  +252 m | inside any lidar feature 100%
+      official  within   20 km: n   52 (100% where the lidar saw a layer): median W  0.82 km | inside the layer 100% | W - top -1804 m | W - centroid  +252 m | inside any lidar feature 100%
+      automatic within    5 km: n   13 (100% where the lidar saw a layer): median W  0.69 km | inside the layer 100% | W - top -1932 m | W - centroid   +97 m | inside any lidar feature 100%
+      automatic within   10 km: n   21 (100% where the lidar saw a layer): median W  0.72 km | inside the layer 100% | W - top -1903 m | W - centroid  +126 m | inside any lidar feature 100%
+      automatic within   20 km: n   21 (100% where the lidar saw a layer): median W  0.72 km | inside the layer 100% | W - top -1903 m | W - centroid  +126 m | inside any lidar feature 100%
+E21 099211 B035 profile 3220  dt +17.0 min, off-track  5.7 km | surface 0.53 km | aer 4.06-3.10 km polluted dust (max ext 0.60)
+      official  within    5 km: no point
+      official  within   10 km: n    7 (100% where the lidar saw a layer): median W  1.05 km | inside the layer   0% | W - top -3012 m | W - centroid -2566 m | inside any lidar feature  86%
+      official  within   20 km: n   48 (100% where the lidar saw a layer): median W  0.84 km | inside the layer   0% | W - top -3354 m | W - centroid -2872 m | inside any lidar feature  67%
+      automatic within    5 km: no point
+      automatic within   10 km: n    4 (100% where the lidar saw a layer): median W  1.15 km | inside the layer   0% | W - top -3031 m | W - centroid -2537 m | inside any lidar feature  25%
+      automatic within   20 km: n   41 (100% where the lidar saw a layer): median W  0.91 km | inside the layer   0% | W - top -3349 m | W - centroid -2834 m | inside any lidar feature  27%
+E22 099226 B035 profile 3208  dt +16.9 min, off-track 14.0 km | surface 0.04 km | aer 1.30-0.10 km polluted dust (max ext 0.15)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n   16 (100% where the lidar saw a layer): median W  1.60 km | inside the layer  25% | W - top  +297 m | W - centroid  +950 m | inside any lidar feature  25%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    2 (100% where the lidar saw a layer): median W  1.04 km | inside the layer 100% | W - top  -255 m | W - centroid  +398 m | inside any lidar feature 100%
+E23 099226 B036 profile 3210  dt +16.6 min, off-track 24.6 km | surface 0.07 km | aer 1.30-0.10 km polluted dust (max ext 0.15)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n   17 (100% where the lidar saw a layer): median W  1.62 km | inside the layer  24% | W - top  +325 m | W - centroid  +978 m | inside any lidar feature  24%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    3 (100% where the lidar saw a layer): median W  0.87 km | inside the layer 100% | W - top  -432 m | W - centroid  +221 m | inside any lidar feature 100%
+E24 099342 B034 profile 3295  dt +17.6 min, off-track  0.7 km | surface 0.29 km | aer 10.12-9.04 km dust (max ext 0.08); aer 0.94-0.40 km polluted dust (max ext 1.14)
+      official  within    5 km: n   32 (100% where the lidar saw a layer): median W  0.77 km | inside the layer  91% | W - top  -261 m | W - centroid   +54 m | inside any lidar feature  91%
+      official  within   10 km: n   81 (100% where the lidar saw a layer): median W  0.68 km | inside the layer  73% | W - top  -334 m | W - centroid    -3 m | inside any lidar feature  73%
+      official  within   20 km: n  230 (100% where the lidar saw a layer): median W  0.65 km | inside the layer  72% | W - top  -380 m | W - centroid   -47 m | inside any lidar feature  72%
+      automatic within    5 km: n   32 (100% where the lidar saw a layer): median W  0.88 km | inside the layer  66% | W - top  -103 m | W - centroid  +250 m | inside any lidar feature  66%
+      automatic within   10 km: n  104 (100% where the lidar saw a layer): median W  0.82 km | inside the layer  66% | W - top  -150 m | W - centroid  +183 m | inside any lidar feature  66%
+      automatic within   20 km: n  257 (100% where the lidar saw a layer): median W  0.80 km | inside the layer  63% | W - top  -192 m | W - centroid  +129 m | inside any lidar feature  63%
+E25 099342 B034 profile 3312  dt +17.6 min, off-track  9.1 km | surface 0.16 km | aer 1.30-0.16 km polluted dust (max ext 0.82)
+      official  within    5 km: n   39 (100% where the lidar saw a layer): median W  1.03 km | inside the layer  92% | W - top  -300 m | W - centroid  +338 m | inside any lidar feature  92%
+      official  within   10 km: n   77 (100% where the lidar saw a layer): median W  1.02 km | inside the layer  90% | W - top  -269 m | W - centroid  +297 m | inside any lidar feature  90%
+      official  within   20 km: n  224 (100% where the lidar saw a layer): median W  1.06 km | inside the layer  78% | W - top  -206 m | W - centroid  +299 m | inside any lidar feature  78%
+      automatic within    5 km: n   34 (100% where the lidar saw a layer): median W  1.17 km | inside the layer  68% | W - top  -123 m | W - centroid  +434 m | inside any lidar feature  71%
+      automatic within   10 km: n   61 (100% where the lidar saw a layer): median W  1.18 km | inside the layer  69% | W - top  -116 m | W - centroid  +413 m | inside any lidar feature  69%
+      automatic within   20 km: n   95 (100% where the lidar saw a layer): median W  1.20 km | inside the layer  62% | W - top   -58 m | W - centroid  +455 m | inside any lidar feature  62%
+E26 099342 B034 profile 3314  dt +17.7 min, off-track  1.5 km | surface 0.31 km | aer 1.36-0.34 km polluted continental/smoke (max ext 5.88)
+      official  within    5 km: n   39 (100% where the lidar saw a layer): median W  1.03 km | inside the layer  92% | W - top  -300 m | W - centroid  +338 m | inside any lidar feature  92%
+      official  within   10 km: n   78 (100% where the lidar saw a layer): median W  1.02 km | inside the layer  90% | W - top  -270 m | W - centroid  +298 m | inside any lidar feature  90%
+      official  within   20 km: n  225 (100% where the lidar saw a layer): median W  1.06 km | inside the layer  78% | W - top  -205 m | W - centroid  +300 m | inside any lidar feature  78%
+      automatic within    5 km: n   34 (100% where the lidar saw a layer): median W  1.17 km | inside the layer  68% | W - top  -123 m | W - centroid  +434 m | inside any lidar feature  71%
+      automatic within   10 km: n   61 (100% where the lidar saw a layer): median W  1.18 km | inside the layer  69% | W - top  -116 m | W - centroid  +413 m | inside any lidar feature  69%
+      automatic within   20 km: n   95 (100% where the lidar saw a layer): median W  1.20 km | inside the layer  62% | W - top   -58 m | W - centroid  +455 m | inside any lidar feature  62%
+E27 099444 B035 profile 3327  dt +16.8 min, off-track 44.4 km | surface 0.15 km | aer 2.08-1.60 km polluted continental/smoke (max ext 0.54); aer 1.42-0.22 km polluted continental/smoke (max ext 0.64)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: n    4 (100% where the lidar saw a layer): median W  2.36 km | inside the layer  25% | W - top  +281 m | W - centroid  +980 m | inside any lidar feature  25%
+      automatic within   20 km: n   45 (100% where the lidar saw a layer): median W  1.33 km | inside the layer  56% | W - top  -754 m | W - centroid   +57 m | inside any lidar feature  58%
+E28 099459 B035 profile 3332  dt +16.7 min, off-track 13.9 km | surface 0.07 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n   22 (  5% where the lidar saw a layer): median W  1.07 km | inside the layer 100% | W - top  -294 m | W - centroid  +453 m | inside any lidar feature   5%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+-- summary: one median per crossing and distance class; unique points (4702 rows for both rules); 'inside' = within the dominant aerosol layer +- 0.05 km
+   dominant official     0- 5 km:  6 crossings,  233 points | inside the lidar's aerosol layer:  91% of the points | inside any lidar feature, cloud included:  91% (0% nearest to a cloud layer) | W - top  -415 m (MAD 208) | W - centroid  +280 m
+   dominant official     5-10 km:  9 crossings,  216 points | inside the lidar's aerosol layer:  76% of the points | inside any lidar feature, cloud included:  78% (3% nearest to a cloud layer) | W - top  -481 m (MAD 282) | W - centroid  +236 m
+   dominant official    10-20 km: 16 crossings,  726 points | inside the lidar's aerosol layer:  67% of the points | inside any lidar feature, cloud included:  80% (7% nearest to a cloud layer) | W - top  -324 m (MAD 292) | W - centroid  +419 m
+   dominant automatic    0- 5 km:  6 crossings,  139 points | inside the lidar's aerosol layer:  77% of the points | inside any lidar feature, cloud included:  68% (0% nearest to a cloud layer) | W - top  -411 m (MAD 293) | W - centroid  +366 m
+   dominant automatic    5-10 km: 10 crossings,  196 points | inside the lidar's aerosol layer:  61% of the points | inside any lidar feature, cloud included:  59% (2% nearest to a cloud layer) | W - top  -147 m (MAD 315) | W - centroid  +641 m
+   dominant automatic   10-20 km: 13 crossings,  541 points | inside the lidar's aerosol layer:  77% of the points | inside any lidar feature, cloud included:  73% (6% nearest to a cloud layer) | W - top  -377 m (MAD 230) | W - centroid  +332 m
+   nearest  official     0- 5 km:  6 crossings,  233 points | inside the lidar's aerosol layer:  91% of the points | inside any lidar feature, cloud included:  91% (0% nearest to a cloud layer) | W - top  -415 m (MAD 208) | W - centroid  +280 m
+   nearest  official     5-10 km:  9 crossings,  216 points | inside the lidar's aerosol layer:  76% of the points | inside any lidar feature, cloud included:  78% (3% nearest to a cloud layer) | W - top  -481 m (MAD 282) | W - centroid  +236 m
+   nearest  official    10-20 km: 16 crossings,  726 points | inside the lidar's aerosol layer:  67% of the points | inside any lidar feature, cloud included:  80% (7% nearest to a cloud layer) | W - top  -324 m (MAD 292) | W - centroid  +419 m
+   nearest  automatic    0- 5 km:  6 crossings,  139 points | inside the lidar's aerosol layer:  77% of the points | inside any lidar feature, cloud included:  68% (0% nearest to a cloud layer) | W - top  -411 m (MAD 293) | W - centroid  +366 m
+   nearest  automatic    5-10 km: 10 crossings,  196 points | inside the lidar's aerosol layer:  61% of the points | inside any lidar feature, cloud included:  59% (2% nearest to a cloud layer) | W - top  -147 m (MAD 315) | W - centroid  +641 m
+   nearest  automatic   10-20 km: 13 crossings,  541 points | inside the lidar's aerosol layer:  77% of the points | inside any lidar feature, cloud included:  73% (6% nearest to a cloud layer) | W - top  -377 m (MAD 230) | W - centroid  +332 m
+   official against automatic on the same crossings, points within 20 km (14): median (official - automatic) -99 m, MAD 195 m; | E00 -0.12 km, E03 +0.09 km, E04 -0.53 km, E05 -0.08 km, E06 +1.01 km, E13 -0.84 km, E17 -0.37 km, E18 -0.11 km, E20 +0.10 km, E21 -0.08 km, E22 +0.55 km, E23 +1.28 km, E24 -0.15 km, E25 -0.15 km
+   2051 points with a lidar layer at the nearest profile (all distances, dominant rule): layer classified as smoke (polluted continental/smoke or elevated smoke) in 55%, polluted dust 39%, dust 5% | a cloud layer above it at 5% of the points

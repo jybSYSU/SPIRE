@@ -32,7 +32,7 @@ import pandas as pd
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import det_lib as D  # noqa: E402
 from bigplume_diag import grid_of_mask  # noqa: E402
 from plume_rescore import read_cache  # noqa: E402
@@ -85,10 +85,10 @@ def raw_rows(model, cache, orbit, blk, polys):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--strip-csv", default=str(P.OUT / "product_v2+nb_strip.csv"), help="output of product_validate_strip.py")
+    ap.add_argument("--strip-csv", default=str(PATHS.OUT / "product_v2+nb_strip.csv"), help="output of product_validate_strip.py")
     ap.add_argument("--min-km2", type=float, default=1000.0); ap.add_argument("--iou", type=float, default=0.3)
     ap.add_argument("--edge-share", type=float, default=0.9, help="a plume crossing an edge with at least this share of its area inside its block is diagnosed like one inside a block")
-    ap.add_argument("--cache", default=None, help="directory of raw proposals (plume_rescore.py --cache), e.g. /mnt/ssd2/minx_auto/det/rawcache_v2")
+    ap.add_argument("--cache", default=None, help="directory of raw proposals (plume_rescore.py --cache), e.g. <chain home>/det/rawcache_v2")
     ap.add_argument("--model", default=None, help="checkpoint: compute the raw proposals of the blocks without a cache (GPU)")
     ap.add_argument("--out", default=None, help="CSV (default: <strip-csv without _strip>_causes.csv)"); ap.add_argument("--report", default=None)
     ap.add_argument("--sel-dir", default=None, help="write <cause>.csv selections for xblock_gallery.py")

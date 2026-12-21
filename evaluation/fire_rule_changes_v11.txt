@@ -1,0 +1,7 @@
+fire rule change (areav1,areav1nb -> v11fx,v11fxnb): blocks compared 4852 (without an archived row: 0)
+fires: 165,534 -> 233,262; blocks whose fire list changed 4831; blocks without any fire before 454
+detections: 16,115 -> 16,115; same outline 10101 above 0.5 and 6014 below; added 0 above 0.5 and 0 below; removed 0 above 0.5 and 0 below
+status of the same outlines, old -> new: ok | ok: 11688; below_gate | below_gate: 4275; no_grid_points | no_grid_points: 80; no_retrieved_points | below_gate: 27; below_gate | ok: 24; ok | below_gate: 17; no_retrieved_points | ok: 4
+height gate of the same outlines: kept 11688, gained 28, lost 17
+source fire moved by more than 1 km: 763 of 16115; polygon axis turned by more than 15 deg: 139 of 16115
+wind-corrected median height of the same outlines ok on both sides: 11688; median absolute change 0.0 m; within 100 m 99.6 %

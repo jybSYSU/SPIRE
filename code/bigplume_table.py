@@ -27,7 +27,7 @@ import torch
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import autochain as A  # noqa: E402
 import det_lib as D  # noqa: E402
 from bigplume_diag import mask_of, grid_of_mask  # noqa: E402
@@ -63,9 +63,9 @@ def inside(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--blocks", default=str(P.OUT / "bigplume_blocks_v2.txt")); ap.add_argument("--min-km2", type=float, default=1000.0)
-    ap.add_argument("--model", default=str(P.WEIGHTS / "det_rcnn_best_v2.pt")); ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--out", default=str(P.OUT / "bigplume_table.csv"))
+    ap.add_argument("--blocks", default=str(PATHS.OUT / "bigplume_blocks_v2.txt")); ap.add_argument("--min-km2", type=float, default=1000.0)
+    ap.add_argument("--model", default=str(PATHS.WEIGHTS / "det_rcnn_best_v2.pt")); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--out", default=str(PATHS.OUT / "bigplume_table.csv"))
     a = ap.parse_args()
     paths = {}
     for month, odir, orbit, blk, kind, path in json.load(open(A.OUT / "library_index.json")):
@@ -93,13 +93,15 @@ def main():
             ious = np.array([A.grid_iou(grid_of_mask(it[2]), g) for it in items]) if items else np.zeros(0)
             bi = int(np.argmax(ious)) if len(ious) else -1
             fi = [A.grid_iou(fg, g) for fg in fgrid]; fb = int(np.argmax(fi)) if fi else -1
-            res = o["res"]; ww = res[:, 10] > -9000; inb = (res[:, 4] >= 0) & (res[:, 4] < 2048) & (res[:, 5] >= 0) & (res[:, 5] < 512)
+            res = o["res"]; ww = res[:, 10] > -9000
+            xy = A.res_local(res, orbit, blk)                                # official points in this block's frame (a row of a neighbouring block carries its line and sample shift)
+            inb = (xy[:, 0] >= 0) & (xy[:, 0] < 2048) & (xy[:, 1] >= 0) & (xy[:, 1] < 512)
             rec = dict(orbit=orbit, blk=blk, file=Path(o["file"]).name, km2=float(o["head"].get("Area (sq km)", "nan")), area_px=int(m.sum()),
                        raw_best_iou=float(ious[bi]) if bi >= 0 else 0.0, raw_best_score=float(items[bi][0]) if bi >= 0 else 0.0,
                        final_iou=float(fi[fb]) if fb >= 0 else 0.0, final_score=float(final[fb]["score"]) if fb >= 0 else 0.0,
                        n_pts=int(inb.sum()), frac_wwnd=float((ww & inb).sum() / max(inb.sum(), 1)),
                        edge=float(min(xs.min() - vx.min(), vx.max() - xs.max(), ys.min() - vy.min(), vy.max() - ys.max())) if len(vx) and len(vy) else 0.0)
-            px, py = res[inb, 4].astype(int), res[inb, 5].astype(int)
+            px, py = xy[inb, 0].astype(int), xy[inb, 1].astype(int)
             if len(px):
                 pm = np.zeros((512, 2048), np.uint8); pm[py, px] = 1
                 pm = cv2.dilate(pm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * R + 1, 2 * R + 1)))

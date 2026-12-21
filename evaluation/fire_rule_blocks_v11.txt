@@ -1,0 +1,20 @@
+Fire selection: archived rule (3-degree prefilter) vs v1.1 rule (precise block test), all library and neighbour blocks of the
+areav1 products (2026-12-21).  Source: fire_rule_diff.py -> fire_rule_diff_s*.jsonl; the transcription of the archived rule was
+checked against candgen.block_fires(prefilter_deg=3.0).
+library blocks (areav1): 16,415; the fire list differs in 2,703 (16.5%)
+   of these, 2,514 have detections (13,729 detections, 10,556 of them with height status ok)
+   fire list empty before, not after: 63 blocks; strongest fire changes: 797
+   satellite changes (Terra <-> Aqua): 70
+   fires: +49,452 in all differing blocks; 49,474 added, 22 dropped; net per block: median 7, max 370
+   where the added fires are, across the track (km from the block's centre line; the block is 282 km half-wide): p10 183, median 237, p90 280; within 200 km of the centre line: 19.4%
+   by abs(latitude), blocks differing: 0-32: 79 of 11,931 (1%); 32-45: 231 of 1,012 (23%); 45-55: 1,027 of 1,630 (63%); 55-65: 1,210 of 1,620 (75%); 65-90: 156 of 222 (70%)
+   by year: 2008: 897, 2009: 331, 2010: 393, 2011: 584, 2017: 280, 2018: 218
+neighbour blocks (areav1nb): 16,440; the fire list differs in 2,149 (13.1%)
+   of these, 1,046 have detections (2,386 detections, 1,149 of them with height status ok)
+   fire list empty before, not after: 391 blocks; strongest fire changes: 1,200
+   satellite changes (Terra <-> Aqua): 407
+   fires: +18,276 in all differing blocks; 18,514 added, 238 dropped; net per block: median 3, max 280
+   where the added fires are, across the track (km from the block's centre line; the block is 282 km half-wide): p10 197, median 249, p90 285; within 200 km of the centre line: 11.3%
+   by abs(latitude), blocks differing: 0-32: 61 of 11,265 (1%); 32-45: 270 of 1,461 (18%); 45-55: 938 of 1,891 (50%); 55-65: 759 of 1,510 (50%); 65-90: 121 of 313 (39%)
+   by year: 2008: 690, 2009: 302, 2010: 364, 2011: 427, 2017: 200, 2018: 166
+blocks to run again: 2,703 library + 2,149 neighbour = 4,852

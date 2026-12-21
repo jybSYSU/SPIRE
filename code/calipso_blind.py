@@ -15,7 +15,8 @@ Step 2  --tag TAG       score the blocks that have a product row (--official: wi
         cloud only     no aerosol with proxy >= 0.01, a cloud
         clear          no aerosol at all (proxy < 0.01), no cloud, the surface seen
         blind          no surface return and no aerosol: opaque cloud above, nothing known below
-  and the chain's: inside a detection (score > 0.5) or not; which detection, whether it passes the gate.
+  and the chain's: inside a detection (stored score > --min-score, 0.5 by default; 0 = every detection of the product rows) or not;
+  which detection, whether it passes the gate.
   Per automatic point with a wind-corrected height within --max-dist of the track: the lidar class of the nearest
   profile and, over smoke, whether the point lies in the dominant aerosol layer and how far below its top.
 
@@ -38,7 +39,9 @@ import pandas as pd
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
+import autochain as A  # noqa: E402
+import autochain as AC  # noqa: E402  (kept under this name: A is re-bound to the results directory below)
 import calipso_compare as K  # noqa: E402
 import compare_plume_files as C  # noqa: E402
 import calipso_orbits as O  # noqa: E402
@@ -47,7 +50,7 @@ import terra_blocks as T  # noqa: E402
 from audit_gallery import polygon  # noqa: E402
 from product_validate_strip import load_product  # noqa: E402
 
-A = P.OUT
+A = PATHS.OUT
 CLASSES = ("smoke", "other aerosol", "thin aerosol", "cloud only", "clear", "blind")
 
 
@@ -75,7 +78,7 @@ def lidar_class(lay, min_load):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--events", default=str(A / "calipso_events.csv")); ap.add_argument("--where", default="library orbit", help="classes of the event table to take")
-    ap.add_argument("--min-load", type=float, default=0.3); ap.add_argument("--min-score", type=float, default=0.5); ap.add_argument("--max-dist", type=float, default=5.0)
+    ap.add_argument("--min-load", type=float, default=0.3); ap.add_argument("--min-score", type=float, default=0.5, help="a profile counts as covered inside a detection with a stored score above this (0: every detection of the product rows, i.e. the operating point the product was made with)"); ap.add_argument("--max-dist", type=float, default=5.0)
     ap.add_argument("--blocks", default=None, help="step 1: write the block list here and stop"); ap.add_argument("--tag", default="cal"); ap.add_argument("--out", default=None)
     ap.add_argument("--buffer-px", type=float, default=0.0, help="count a profile as covered within this many pixels (275 m) of a polygon: a profile's place in the block is good to a few km")
     ap.add_argument("--official", action="store_true", help="also the digitised plumes of these blocks (where there are any): their polygons along the track and their points")
@@ -104,7 +107,10 @@ def main():
             for f in lib.get(key, []):
                 _h, poly, _d, _r = C.parse(f)
                 if poly is not None and len(poly) >= 3:
-                    q = poly.astype(float); q[:, 4] = q[:, 4] + 512 * (q[:, 2] - key[1])      # a vertex filed under another block: its line in this block's frame
+                    # a vertex filed under another block: its line and sample (with the cross-track stagger) in this block's frame.
+                    # (autochain under its own name: the module-level A of this file is the results directory -- the edit of 12-03
+                    # morning wrote A.block_local here and broke every run with --official until 12-03 evening)
+                    q = AC.block_local(poly, key[1], key[0])
                     out.append((Path(f).name, np.ascontiguousarray(q[:, 3:5], dtype=np.float32)))
             off_polys[key] = out
         return off_polys[key]
@@ -177,7 +183,7 @@ def main():
          f"   {P.groupby(['orbit', 'blk']).ngroups if len(P) else 0} blocks with a product row, {len(P)} lidar profiles crossing them ({dig} profiles in blocks with digitised plumes) | gap CALIPSO - Terra median {P.gap_min.median() if len(P) else float('nan'):+.0f} min (p10 {P.gap_min.quantile(0.1) if len(P) else float('nan'):+.0f}, p90 {P.gap_min.quantile(0.9) if len(P) else float('nan'):+.0f})"]
     if not len(P):
         print("\n".join(L)); Path(out).with_suffix(".txt").write_text("\n".join(L) + "\n"); return
-    L.append("   lidar class      | profiles | inside a chain detection (score > %.1f) | of a gated one | inside an official polygon (blocks with digitised plumes)" % a.min_score)
+    L.append("   lidar class      | profiles | inside a chain detection (%s) | of a gated one | inside an official polygon (blocks with digitised plumes)" % ("every detection of the product rows" if a.min_score <= 0 else "score > %.1f" % a.min_score))
     for c in CLASSES:
         q = P[P.cls == c]; qo = q[q.n_official > 0]
         if len(q):

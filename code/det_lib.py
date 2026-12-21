@@ -14,10 +14,10 @@ import torch.nn.functional as F
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import autochain as A  # noqa: E402
 
-DET = P.CHAIN_HOME / "det"
+DET = PATHS.CHAIN_HOME / "det"
 TILE, STRIDE = 512, 320                                   # 275 m pixels; a block is 2048 x 512
 OFFSETS = sorted(set(range(0, A.NCOL * A.BAND - TILE + 1, STRIDE)) | {A.NCOL * A.BAND - TILE})   # always covers the last column
 TRAIN_OFFSETS = OFFSETS + list(range(36, A.NCOL * A.BAND - TILE + 1, 73))     # training: more random window positions
@@ -225,6 +225,10 @@ def tile_offsets(stride=STRIDE):
     return sorted(set(range(0, A.NCOL * A.BAND - TILE + 1, stride)) | {A.NCOL * A.BAND - TILE})
 
 
+def area_score_ok(score, area_km2, area_tau, area_cut=500.0):
+    return score > (area_tau[0] if area_km2 < area_cut else area_tau[1])
+
+
 def suppress(boxes, scores, iou_thr=0.3, inside_thr=0.9):
     """Greedy non-maximum suppression by score: a detection is removed when its box overlaps a kept one with IoU >
     iou_thr, or lies almost entirely (> inside_thr of its own area) inside a kept box (a piece of a plume seen in
@@ -242,7 +246,7 @@ def suppress(boxes, scores, iou_thr=0.3, inside_thr=0.9):
     return keep
 
 
-def containment_extras(kept, cands, box, mask, iou_thr=0.3, inside_thr=0.9, contain=0.8, ratio=1.5, max_extra=10, valid=None):
+def containment_extras(kept, cands, box, mask, iou_thr=0.3, inside_thr=0.9, contain=0.8, ratio=1.5, max_extra=10, valid=None, piece_valid=None):
     """The containment exception to non-maximum suppression (E5, 11-29).
     Mask R-CNN often scores a dense piece of a big plume -- the source end, the far end -- higher than its whole
     extent; suppress() then drops the whole-plume proposal (box IoU > 0.3 with the piece).  A suppressed candidate
@@ -253,7 +257,8 @@ def containment_extras(kept, cands, box, mask, iou_thr=0.3, inside_thr=0.9, cont
     rescued copies suppress nothing and 2,236 instead of 620 come back on the 1,096 big-plume blocks).  The
     production detections are never re-examined: purely additive, nothing that suppress() kept is lost.
     kept, cands: item numbers, the candidates in score order; box(k) -> (x0, y0, x1, y1) at 275 m; mask(k) -> bool;
-    valid(k) -> the item has a polygon (default all).
+    valid(k) -> the item has a polygon (default all).  piece_valid(candidate, overlapping) can exclude an
+    overlapping item from the containment test (default: consider every item).
     Returns [(candidate, [the items it holds: kept or earlier rescued])] in score order, at most max_extra."""
     out, masks = [], {}
 
@@ -273,6 +278,8 @@ def containment_extras(kept, cands, box, mask, iou_thr=0.3, inside_thr=0.9, cont
             inter = max(0.0, min(x1, u1) - max(x0, u0)) * max(0.0, min(y1, v1) - max(y0, v0))
             if not (inter / max(area_i + (u1 - u0) * (v1 - v0) - inter, 1e-6) > iou_thr or inter / max(area_i, 1e-6) > inside_thr):
                 continue                                       # suppress() would not have removed i for j
+            if piece_valid is not None and not piece_valid(i, j):
+                continue
             if mi is None:
                 mi, aj = M(i), int(M(i).sum())
             a_j = int(M(j).sum())
@@ -286,7 +293,7 @@ def containment_extras(kept, cands, box, mask, iou_thr=0.3, inside_thr=0.9, cont
 
 
 @torch.inference_mode()
-def detect_block(model, img, par=None, score_thr=0.05, nms_iou=0.3, max_det=30, stride=None, half=False, contain=None, max_extra=10):
+def detect_block(model, img, par=None, score_thr=0.05, nms_iou=0.3, max_det=30, stride=None, half=False, contain=None, max_extra=10, area_tau=None, area_cut=500.0):
     """All plumes of a block: sliding 512-px tiles -> Mask R-CNN -> suppression across tiles.
     img: uint8 (512, 2048, 3); par: optional extra channels (512, 2048, k) from load_block.
     half=True adds a pass at half resolution (the block at 550 m, zero-padded below, 3 tiles) for plumes longer
@@ -294,6 +301,7 @@ def detect_block(model, img, par=None, score_thr=0.05, nms_iou=0.3, max_det=30, 
     contain=(c, r) adds the containment exception (containment_extras): the proposals it rescues come after the
     others, in score order, with nms='containment' and contains=[ranks of the detections they hold]; those get
     part_of=[ranks].  Without it the output is exactly what it was before the exception existed.
+    area_tau=(small, large) applies those score thresholds below / above area_cut km2 of polygon area before NMS and containment.
     Returns dicts: score, box (x0, y0, x1, y1 at 275 m), verts (n, 2), ys / xs (1.1 km cells)."""
     dev = next(model.parameters()).device
     model.eval()
@@ -301,7 +309,8 @@ def detect_block(model, img, par=None, score_thr=0.05, nms_iou=0.3, max_det=30, 
 
     def run_tile(tile, extra, x0, w, scale):
         out = model([normalize(tile, extra).to(dev)])[0]
-        k = out["scores"] > score_thr
+        score_floor = min(area_tau) if area_tau else score_thr
+        k = out["scores"] > score_floor
         if not k.any():
             return
         b = out["boxes"][k].float().cpu().numpy() * scale; b[:, [0, 2]] += x0
@@ -328,6 +337,7 @@ def detect_block(model, img, par=None, score_thr=0.05, nms_iou=0.3, max_det=30, 
     items.sort(key=lambda t: -t[0])
     boxes, scores = np.stack([t[1] for t in items]), np.array([t[0] for t in items])
     masks = {}
+    polygons = {}
 
     def mask_of(i):
         if i not in masks:
@@ -335,25 +345,43 @@ def detect_block(model, img, par=None, score_thr=0.05, nms_iou=0.3, max_det=30, 
             masks[i] = np.zeros(img.shape[:2], bool); masks[i][:, x0:x0 + w] = q > 0.5
         return masks[i]
 
+    def polygon_of(i):
+        if i not in polygons:
+            polygons[i] = to_polygon(mask_of(i).astype(np.uint8))
+        return polygons[i]
+
     def detection(i, **more):
         m = mask_of(i).astype(np.uint8)
-        v = to_polygon(m)
+        v = polygon_of(i)
         if v is None:
             return None
         g = m.reshape(A.NROW, A.BAND, A.NCOL, A.BAND).max(axis=(1, 3))      # 1.1 km cells (what chain v2 scores on)
         ys, xs = np.where(g > 0)
         return dict(score=items[i][0], box=items[i][1], mask=m, verts=v, ys=ys, xs=xs, **more)
 
+    cands = []
+    for i in range(len(items)):
+        if area_tau is None:
+            cands.append(i)
+            continue
+        v = polygon_of(i)
+        area = abs(cv2.contourArea(v.astype(np.float32))) * 0.075625 if v is not None else 0.0
+        if area_score_ok(items[i][0], area, area_tau, area_cut):
+            cands.append(i)
+    if not cands:
+        return []
     dets, kept = [], []                                     # kept: the item number behind every detection
-    for i in suppress(boxes, scores, nms_iou)[:max_det]:
+    for j in suppress(boxes[cands], scores[cands], nms_iou)[:max_det]:
+        i = cands[j]
         d = detection(i)
         if d is not None:
             dets.append(d); kept.append(i)
     if contain:
         rank_of = {j: n + 1 for n, j in enumerate(kept)}
-        for i, hits in containment_extras(kept, [k for k in range(len(items)) if k not in rank_of], lambda k: boxes[k], mask_of, nms_iou,
+        for i, hits in containment_extras(kept, [k for k in cands if k not in rank_of], lambda k: boxes[k], mask_of, nms_iou,
                                           contain=float(contain[0]), ratio=float(contain[1]), max_extra=max_extra,
-                                          valid=lambda k: to_polygon(mask_of(k).astype(np.uint8)) is not None):
+                                          valid=lambda k: polygon_of(k) is not None,
+                                          piece_valid=(lambda i, j: items[i][0] <= area_tau[1] or items[j][0] > area_tau[1]) if area_tau else None):
             d = detection(i, nms="containment", contains=[rank_of[j] for j in hits])
             for r in d["contains"]:
                 dets[r - 1].setdefault("part_of", []).append(len(dets) + 1)

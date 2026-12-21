@@ -1,0 +1,2132 @@
+{
+  "audit_date": "2026-12-21",
+  "baseline_version": "SPIRE 1.1 (detector v2, score 0.3 below 500 km2 and 0.5 above, contain=0.8/1.5, gate>=3, fire selection without the 3-degree prefilter; release code v1.1)",
+  "bootstrap_seed": 20261214,
+  "bootstrap_resamples": 2000,
+  "splits": {
+    "test": {
+      "blocks": 365,
+      "orbits": 110,
+      "plumes_in_blocks_jsonl": 1214
+    },
+    "train": {
+      "blocks": 14713,
+      "orbits": 5105,
+      "plumes_in_blocks_jsonl": 38331
+    },
+    "val": {
+      "blocks": 1337,
+      "orbits": 464,
+      "plumes_in_blocks_jsonl": 3336
+    }
+  },
+  "split_orbit_overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "ledger_rows": 42877,
+  "ledger_by_split": {
+    "train": 38327,
+    "val": 3336,
+    "test": 1214
+  },
+  "ledger_train_share_pct": 89.4,
+  "fourgroup": {
+    "n_candidates": 22522,
+    "n_orbits_candidates": 4754,
+    "pass_by_config": {
+      "OO": 20416,
+      "MM": 20696,
+      "AM": 20869,
+      "MA": 20586,
+      "AA": 20799
+    },
+    "fail_by_config": {
+      "OO": 2106,
+      "MM": 1826,
+      "AM": 1653,
+      "MA": 1936,
+      "AA": 1723
+    },
+    "n_common_all5": 18961,
+    "common_share_pct": 84.2,
+    "n_orbits_common": 4388,
+    "cluster_unit": "orbit",
+    "stereo_reversals_MA": 430,
+    "stereo_reversals_AA": 561,
+    "daz_A_bin_counts": {
+      "le5": 10570,
+      "5_15": 6223,
+      "15_30": 1405,
+      "gt30": 763
+    },
+    "metrics_with_ci95": {
+      "OO_minus_off_med": {
+        "point": 26.16,
+        "ci95": [
+          23.79,
+          28.39
+        ]
+      },
+      "OO_minus_off_MAD": {
+        "point": 73.2,
+        "ci95": [
+          71.16,
+          75.12
+        ]
+      },
+      "OO_minus_off_MedAE": {
+        "point": 74.66,
+        "ci95": [
+          72.75,
+          76.54
+        ]
+      },
+      "MM_minus_off_med": {
+        "point": 24.46,
+        "ci95": [
+          22.21,
+          26.86
+        ]
+      },
+      "MM_minus_off_MAD": {
+        "point": 68.3,
+        "ci95": [
+          66.7,
+          69.89
+        ]
+      },
+      "AM_minus_MM_MAD": {
+        "point": 11.46,
+        "ci95": [
+          10.79,
+          12.1
+        ]
+      },
+      "AM_minus_MM_MedAE": {
+        "point": 11.48,
+        "ci95": [
+          10.81,
+          12.1
+        ]
+      },
+      "MA_minus_MM_MAD": {
+        "point": 32.24,
+        "ci95": [
+          31.24,
+          33.22
+        ]
+      },
+      "MA_minus_MM_MedAE": {
+        "point": 32.24,
+        "ci95": [
+          31.24,
+          33.22
+        ]
+      },
+      "AA_minus_MM_med": {
+        "point": 2.31,
+        "ci95": [
+          1.09,
+          3.55
+        ]
+      },
+      "AA_minus_MM_MAD": {
+        "point": 53.45,
+        "ci95": [
+          52.15,
+          54.78
+        ]
+      },
+      "AA_minus_MM_MedAE": {
+        "point": 53.56,
+        "ci95": [
+          52.06,
+          55.02
+        ]
+      },
+      "MA_MM_MAD_le5": {
+        "point": 25.26,
+        "ci95": [
+          24.31,
+          26.1
+        ]
+      },
+      "MA_MM_MedAE_le5": {
+        "point": 25.26,
+        "ci95": [
+          24.31,
+          26.1
+        ]
+      },
+      "AA_MM_MAD_le5": {
+        "point": 32.02,
+        "ci95": [
+          30.99,
+          33.03
+        ]
+      },
+      "AA_MM_MedAE_le5": {
+        "point": 32.17,
+        "ci95": [
+          31.16,
+          33.02
+        ]
+      },
+      "MA_MM_MAD_5_15": {
+        "point": 38.17,
+        "ci95": [
+          36.55,
+          39.95
+        ]
+      },
+      "MA_MM_MedAE_5_15": {
+        "point": 38.17,
+        "ci95": [
+          36.55,
+          39.95
+        ]
+      },
+      "AA_MM_MAD_5_15": {
+        "point": 83.67,
+        "ci95": [
+          81.49,
+          86.26
+        ]
+      },
+      "AA_MM_MedAE_5_15": {
+        "point": 83.84,
+        "ci95": [
+          81.83,
+          86.11
+        ]
+      },
+      "MA_MM_MAD_15_30": {
+        "point": 62.65,
+        "ci95": [
+          56.95,
+          66.93
+        ]
+      },
+      "MA_MM_MedAE_15_30": {
+        "point": 61.92,
+        "ci95": [
+          56.67,
+          67.43
+        ]
+      },
+      "AA_MM_MAD_15_30": {
+        "point": 155.98,
+        "ci95": [
+          146.84,
+          165.57
+        ]
+      },
+      "AA_MM_MedAE_15_30": {
+        "point": 157.55,
+        "ci95": [
+          146.15,
+          167.1
+        ]
+      },
+      "MA_MM_MAD_gt30": {
+        "point": 119.74,
+        "ci95": [
+          100.64,
+          137.9
+        ]
+      },
+      "MA_MM_MedAE_gt30": {
+        "point": 117.57,
+        "ci95": [
+          102.15,
+          141.2
+        ]
+      },
+      "AA_MM_MAD_gt30": {
+        "point": 260.79,
+        "ci95": [
+          240.67,
+          286.37
+        ]
+      },
+      "AA_MM_MedAE_gt30": {
+        "point": 265.64,
+        "ci95": [
+          238.56,
+          286.34
+        ]
+      }
+    }
+  },
+  "july_2021": {
+    "n_det": 5659,
+    "n_no_height": 1683,
+    "n_1_to_2_pts": 537,
+    "n_gate_ge3": 3439,
+    "gate_rate_pct": 60.8,
+    "any_height_n": 3976,
+    "any_height_median_m": 742.0,
+    "any_height_iqr_m": [
+      496.0,
+      1190.2
+    ],
+    "gate_height_n": 3439,
+    "gate_height_median_m": 789.0,
+    "gate_height_iqr_m": [
+      539.0,
+      1234.5
+    ],
+    "by_origin_fire": {
+      "inside": {
+        "n_det": 3095,
+        "share_det_pct": 54.7,
+        "n_gate": 2478,
+        "gate_rate_pct": 80.1,
+        "median_gate_m": 753.5
+      },
+      "near": {
+        "n_det": 421,
+        "share_det_pct": 7.4,
+        "n_gate": 352,
+        "gate_rate_pct": 83.6,
+        "median_gate_m": 798.5
+      },
+      "none": {
+        "n_det": 2143,
+        "share_det_pct": 37.9,
+        "n_gate": 609,
+        "gate_rate_pct": 28.4,
+        "median_gate_m": 1157.0
+      }
+    },
+    "by_score_band": {
+      "ge05": {
+        "n_det": 3238,
+        "n_gate": 2337,
+        "gate_rate_pct": 72.2,
+        "median_gate_m": 800.0
+      },
+      "added": {
+        "n_det": 2421,
+        "n_gate": 1102,
+        "gate_rate_pct": 45.5,
+        "median_gate_m": 753.0
+      }
+    },
+    "run": {
+      "blocks_expected": 4404,
+      "blocks_with_row": 4404,
+      "blocks_run": 4404,
+      "block_errors": 0,
+      "detection_errors": 0,
+      "score_boundary": {
+        "fixed_product": [
+          "/mnt/nas/16T/jupyter/MISR_smoke_high/PlumeHeightProject/results/pilot_2021_07_global/batch_v2_firefix/product_v2_firefix.jsonl"
+        ],
+        "reads_0p500": 8,
+        "reads_0p500_added": 6
+      }
+    },
+    "candidates": {
+      "blocks": 4415,
+      "orbits": 401,
+      "executable_blocks": 4404,
+      "executable_orbits": 400,
+      "source": "download_manifest.json of the pilot (the values the ledger row P07-1 cites)"
+    }
+  },
+  "july_2021_v1_0_pilot": {
+    "n_det": 3238,
+    "n_no_height": 672,
+    "n_1_to_2_pts": 230,
+    "n_gate_ge3": 2336,
+    "gate_rate_pct": 72.1,
+    "any_height_n": 2566,
+    "any_height_median_m": 769.0,
+    "any_height_iqr_m": [
+      535.0,
+      1185.0
+    ],
+    "gate_height_n": 2336,
+    "gate_height_median_m": 800.0,
+    "gate_height_iqr_m": [
+      561.0,
+      1200.2
+    ],
+    "by_origin_fire": {
+      "inside": {
+        "n_det": 2119,
+        "share_det_pct": 65.4,
+        "n_gate": 1808,
+        "gate_rate_pct": 85.3,
+        "median_gate_m": 789.5
+      },
+      "near": {
+        "n_det": 275,
+        "share_det_pct": 8.5,
+        "n_gate": 242,
+        "gate_rate_pct": 88.0,
+        "median_gate_m": 796.5
+      },
+      "none": {
+        "n_det": 844,
+        "share_det_pct": 26.1,
+        "n_gate": 286,
+        "gate_rate_pct": 33.9,
+        "median_gate_m": 1019.0
+      }
+    }
+  },
+  "july_2021_against_the_pilot": {
+    "pilot detections": 3238,
+    "found again with the same score and outline": 3238,
+    "with no point in the pilot and at least one now": 15,
+    "of these passing the gate now": 1,
+    "with the opposite transport direction (azimuth + 180 deg)": 2,
+    "gated in the pilot": 2336,
+    "gated now": 2337,
+    "blocks": {
+      "expected": 4404,
+      "with_a_row": 4404,
+      "missing": 0,
+      "unexpected": 0
+    }
+  },
+  "caliop": {
+    "tolerance_km": 0.05,
+    "dist_km_range": "(0, 5]",
+    "rule": "dominant",
+    "automatic_all_available": {
+      "n_events": 6,
+      "events": [
+        "E06",
+        "E17",
+        "E18",
+        "E20",
+        "E24",
+        "E25"
+      ],
+      "pooled_inside": 94,
+      "pooled_n": 139,
+      "pooled_pct": 67.6,
+      "per_event_eq_pct": 76.7,
+      "per_event": {
+        "E06": {
+          "inside": 16,
+          "n": 39,
+          "pct": 41.0
+        },
+        "E17": {
+          "inside": 13,
+          "n": 14,
+          "pct": 92.9
+        },
+        "E18": {
+          "inside": 8,
+          "n": 9,
+          "pct": 88.9
+        },
+        "E20": {
+          "inside": 13,
+          "n": 13,
+          "pct": 100.0
+        },
+        "E24": {
+          "inside": 21,
+          "n": 32,
+          "pct": 65.6
+        },
+        "E25": {
+          "inside": 23,
+          "n": 32,
+          "pct": 71.9
+        }
+      }
+    },
+    "official_all_available": {
+      "n_events": 6,
+      "events": [
+        "E11",
+        "E17",
+        "E18",
+        "E20",
+        "E24",
+        "E25"
+      ],
+      "pooled_inside": 212,
+      "pooled_n": 233,
+      "pooled_pct": 91.0,
+      "per_event_eq_pct": 91.0,
+      "per_event": {
+        "E11": {
+          "inside": 56,
+          "n": 65,
+          "pct": 86.2
+        },
+        "E17": {
+          "inside": 32,
+          "n": 36,
+          "pct": 88.9
+        },
+        "E18": {
+          "inside": 15,
+          "n": 17,
+          "pct": 88.2
+        },
+        "E20": {
+          "inside": 44,
+          "n": 44,
+          "pct": 100.0
+        },
+        "E24": {
+          "inside": 29,
+          "n": 32,
+          "pct": 90.6
+        },
+        "E25": {
+          "inside": 36,
+          "n": 39,
+          "pct": 92.3
+        }
+      }
+    },
+    "shared_events": [
+      "E17",
+      "E18",
+      "E20",
+      "E24",
+      "E25"
+    ],
+    "automatic_shared_5": {
+      "n_events": 5,
+      "pooled_inside": 78,
+      "pooled_n": 100,
+      "pooled_pct": 78.0,
+      "per_event_eq_pct": 83.8
+    },
+    "official_shared_5": {
+      "n_events": 5,
+      "pooled_inside": 156,
+      "pooled_n": 168,
+      "pooled_pct": 92.9,
+      "per_event_eq_pct": 92.0
+    },
+    "track_digitised_22_blocks": {
+      "v1_0": {
+        "profiles": 715,
+        "blocks": 22,
+        "profiles_inside_a_detection": 33,
+        "blocks_with_a_detection_on_the_track": 7,
+        "by_class": {
+          "smoke": {
+            "n": 70,
+            "inside_chain": 9,
+            "inside_gated": 8,
+            "inside_official": 4
+          },
+          "other aerosol": {
+            "n": 50,
+            "inside_chain": 12,
+            "inside_gated": 12,
+            "inside_official": 0
+          },
+          "thin aerosol": {
+            "n": 371,
+            "inside_chain": 8,
+            "inside_gated": 5,
+            "inside_official": 3
+          },
+          "cloud only": {
+            "n": 88,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          },
+          "clear": {
+            "n": 136,
+            "inside_chain": 4,
+            "inside_gated": 4,
+            "inside_official": 2
+          }
+        },
+        "smoke_profiles_by_overpass": {
+          "overpasses": 10,
+          "chain_pct": 12.9,
+          "chain_ci95_overpass_boot": [
+            3.3,
+            28.6
+          ],
+          "official_pct": 5.7,
+          "official_ci95_overpass_boot": [
+            0.0,
+            15.5
+          ]
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "thin aerosol": 24.2,
+          "smoke": 27.3,
+          "clear": 12.1,
+          "other aerosol": 36.4
+        },
+        "points": {
+          "automatic": {
+            "n_within_5km": 119,
+            "lidar_class_of_the_nearest_profile": {
+              "smoke": 29,
+              "thin aerosol": 17,
+              "clear": 3,
+              "other aerosol": 70
+            },
+            "over_smoke_n": 29,
+            "over_smoke_inside_the_layer_pct": 62.1
+          },
+          "official": {
+            "n_within_5km": 121,
+            "lidar_class_of_the_nearest_profile": {
+              "clear": 17,
+              "thin aerosol": 31,
+              "smoke": 49,
+              "other aerosol": 24
+            },
+            "over_smoke_n": 49,
+            "over_smoke_inside_the_layer_pct": 91.8
+          }
+        }
+      },
+      "v1_0_buffer_10px": {
+        "profiles": 715,
+        "blocks": 22,
+        "profiles_inside_a_detection": 47,
+        "blocks_with_a_detection_on_the_track": 9,
+        "by_class": {
+          "smoke": {
+            "n": 70,
+            "inside_chain": 13,
+            "inside_gated": 12,
+            "inside_official": 8
+          },
+          "other aerosol": {
+            "n": 50,
+            "inside_chain": 15,
+            "inside_gated": 15,
+            "inside_official": 0
+          },
+          "thin aerosol": {
+            "n": 371,
+            "inside_chain": 13,
+            "inside_gated": 10,
+            "inside_official": 4
+          },
+          "cloud only": {
+            "n": 88,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          },
+          "clear": {
+            "n": 136,
+            "inside_chain": 6,
+            "inside_gated": 6,
+            "inside_official": 2
+          }
+        },
+        "smoke_profiles_by_overpass": {
+          "overpasses": 10,
+          "chain_pct": 18.6,
+          "chain_ci95_overpass_boot": [
+            6.9,
+            38.6
+          ],
+          "official_pct": 11.4,
+          "official_ci95_overpass_boot": [
+            2.2,
+            27.5
+          ]
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "thin aerosol": 27.7,
+          "smoke": 27.7,
+          "clear": 12.8,
+          "other aerosol": 31.9
+        }
+      },
+      "v1_1": {
+        "profiles": 715,
+        "blocks": 22,
+        "profiles_inside_a_detection": 39,
+        "blocks_with_a_detection_on_the_track": 9,
+        "by_class": {
+          "smoke": {
+            "n": 70,
+            "inside_chain": 11,
+            "inside_gated": 8,
+            "inside_official": 4
+          },
+          "other aerosol": {
+            "n": 50,
+            "inside_chain": 15,
+            "inside_gated": 14,
+            "inside_official": 0
+          },
+          "thin aerosol": {
+            "n": 371,
+            "inside_chain": 9,
+            "inside_gated": 5,
+            "inside_official": 3
+          },
+          "cloud only": {
+            "n": 88,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          },
+          "clear": {
+            "n": 136,
+            "inside_chain": 4,
+            "inside_gated": 4,
+            "inside_official": 2
+          }
+        },
+        "smoke_profiles_by_overpass": {
+          "overpasses": 10,
+          "chain_pct": 15.7,
+          "chain_ci95_overpass_boot": [
+            6.1,
+            31.0
+          ],
+          "official_pct": 5.7,
+          "official_ci95_overpass_boot": [
+            0.0,
+            15.5
+          ]
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "thin aerosol": 23.1,
+          "smoke": 28.2,
+          "clear": 10.3,
+          "other aerosol": 38.5
+        },
+        "points": {
+          "automatic": {
+            "n_within_5km": 121,
+            "lidar_class_of_the_nearest_profile": {
+              "smoke": 30,
+              "thin aerosol": 17,
+              "clear": 3,
+              "other aerosol": 71
+            },
+            "over_smoke_n": 30,
+            "over_smoke_inside_the_layer_pct": 60.0
+          },
+          "official": {
+            "n_within_5km": 121,
+            "lidar_class_of_the_nearest_profile": {
+              "clear": 17,
+              "thin aerosol": 31,
+              "smoke": 49,
+              "other aerosol": 24
+            },
+            "over_smoke_n": 49,
+            "over_smoke_inside_the_layer_pct": 91.8
+          }
+        }
+      },
+      "v1_1_buffer_10px": {
+        "profiles": 715,
+        "blocks": 22,
+        "profiles_inside_a_detection": 60,
+        "blocks_with_a_detection_on_the_track": 10,
+        "by_class": {
+          "smoke": {
+            "n": 70,
+            "inside_chain": 19,
+            "inside_gated": 13,
+            "inside_official": 8
+          },
+          "other aerosol": {
+            "n": 50,
+            "inside_chain": 19,
+            "inside_gated": 17,
+            "inside_official": 0
+          },
+          "thin aerosol": {
+            "n": 371,
+            "inside_chain": 16,
+            "inside_gated": 10,
+            "inside_official": 4
+          },
+          "cloud only": {
+            "n": 88,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          },
+          "clear": {
+            "n": 136,
+            "inside_chain": 6,
+            "inside_gated": 6,
+            "inside_official": 2
+          }
+        },
+        "smoke_profiles_by_overpass": {
+          "overpasses": 10,
+          "chain_pct": 27.1,
+          "chain_ci95_overpass_boot": [
+            10.9,
+            50.0
+          ],
+          "official_pct": 11.4,
+          "official_ci95_overpass_boot": [
+            2.2,
+            27.5
+          ]
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "thin aerosol": 26.7,
+          "smoke": 31.7,
+          "clear": 10.0,
+          "other aerosol": 31.7
+        }
+      }
+    },
+    "track_undigitised_277_blocks": {
+      "v1_0": {
+        "profiles": 9564,
+        "blocks": 277,
+        "profiles_inside_a_detection": 7,
+        "blocks_with_a_detection_on_the_track": 4,
+        "by_class": {
+          "smoke": {
+            "n": 968,
+            "inside_chain": 2,
+            "inside_gated": 2,
+            "inside_official": 0
+          },
+          "other aerosol": {
+            "n": 350,
+            "inside_chain": 1,
+            "inside_gated": 1,
+            "inside_official": 0
+          },
+          "thin aerosol": {
+            "n": 3994,
+            "inside_chain": 3,
+            "inside_gated": 0,
+            "inside_official": 0
+          },
+          "cloud only": {
+            "n": 3501,
+            "inside_chain": 1,
+            "inside_gated": 1,
+            "inside_official": 0
+          },
+          "clear": {
+            "n": 750,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          },
+          "blind": {
+            "n": 1,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          }
+        },
+        "smoke_profiles_by_overpass": {
+          "overpasses": 88,
+          "chain_pct": 0.2,
+          "chain_ci95_overpass_boot": [
+            0.0,
+            0.7
+          ],
+          "official_pct": 0.0,
+          "official_ci95_overpass_boot": [
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "other aerosol": 14.3,
+          "cloud only": 14.3,
+          "smoke": 28.6,
+          "thin aerosol": 42.9
+        },
+        "points": {
+          "automatic": {
+            "n_within_5km": 30,
+            "lidar_class_of_the_nearest_profile": {
+              "other aerosol": 17,
+              "smoke": 13
+            },
+            "over_smoke_n": 13,
+            "over_smoke_inside_the_layer_pct": 84.6
+          }
+        }
+      },
+      "v1_1": {
+        "profiles": 9564,
+        "blocks": 277,
+        "profiles_inside_a_detection": 14,
+        "blocks_with_a_detection_on_the_track": 8,
+        "by_class": {
+          "smoke": {
+            "n": 968,
+            "inside_chain": 4,
+            "inside_gated": 2,
+            "inside_official": 0
+          },
+          "other aerosol": {
+            "n": 350,
+            "inside_chain": 2,
+            "inside_gated": 1,
+            "inside_official": 0
+          },
+          "thin aerosol": {
+            "n": 3994,
+            "inside_chain": 7,
+            "inside_gated": 1,
+            "inside_official": 0
+          },
+          "cloud only": {
+            "n": 3501,
+            "inside_chain": 1,
+            "inside_gated": 1,
+            "inside_official": 0
+          },
+          "clear": {
+            "n": 750,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          },
+          "blind": {
+            "n": 1,
+            "inside_chain": 0,
+            "inside_gated": 0,
+            "inside_official": 0
+          }
+        },
+        "smoke_profiles_by_overpass": {
+          "overpasses": 88,
+          "chain_pct": 0.4,
+          "chain_ci95_overpass_boot": [
+            0.0,
+            1.1
+          ],
+          "official_pct": 0.0,
+          "official_ci95_overpass_boot": [
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "thin aerosol": 50.0,
+          "smoke": 28.6,
+          "other aerosol": 14.3,
+          "cloud only": 7.1
+        },
+        "points": {
+          "automatic": {
+            "n_within_5km": 30,
+            "lidar_class_of_the_nearest_profile": {
+              "other aerosol": 17,
+              "smoke": 13
+            },
+            "over_smoke_n": 13,
+            "over_smoke_inside_the_layer_pct": 84.6
+          }
+        }
+      }
+    }
+  },
+  "gate_audit_v11": {
+    "note": "",
+    "generated": "2026-12-21 07:18",
+    "seed": 20261130,
+    "resamples": 2000,
+    "reproduces_archive_v1": {
+      "all_equal": true,
+      "items": {
+        "recall, no gate: all official plumes": true,
+        "recall, no gate: never-trained blocks": true,
+        "recall, no gate: >= 1000 km2": true,
+        "recall, no gate: inside one block": true,
+        "recall, no gate: crossing a block edge": true,
+        "recall, gate >= 3: all official plumes": true,
+        "recall, gate >= 3: >= 1000 km2": true,
+        "precision, no gate": true,
+        "precision, gate >= 3": true,
+        "precision, no gate, never-trained blocks": true,
+        "F1, no gate": true,
+        "F1, gate >= 3": true,
+        "heights | all matched pairs | bias_m": true,
+        "heights | all matched pairs | mad_m": true,
+        "heights | all matched pairs | within_250m_pct": true,
+        "heights | all matched pairs | dir_within_15_pct": true,
+        "heights | all matched pairs | dir_within_30_pct": true,
+        "heights | one per official plume | bias_m": true,
+        "heights | one per official plume | mad_m": true,
+        "heights | one per official plume | within_250m_pct": true,
+        "heights | one per official plume | dir_within_15_pct": true,
+        "heights | one per official plume | dir_within_30_pct": true
+      }
+    },
+    "detection": {
+      "SPIRE 1.0 (v2,nb,v2c,nbc, 0.5)": {
+        "recall, no gate: all official plumes": {
+          "point": 58.7,
+          "lo": 57.5,
+          "hi": 59.9,
+          "n": 42881,
+          "clusters": 1541
+        },
+        "recall, no gate: never-trained blocks": {
+          "point": 64.6,
+          "lo": 57.6,
+          "hi": 71.8,
+          "n": 1214,
+          "clusters": 96
+        },
+        "recall, no gate: >= 1000 km2": {
+          "point": 62.2,
+          "lo": 58.8,
+          "hi": 65.5,
+          "n": 1347,
+          "clusters": 562
+        },
+        "recall, no gate: inside one block": {
+          "point": 60.7,
+          "lo": 59.5,
+          "hi": 62.0,
+          "n": 37992,
+          "clusters": 1530
+        },
+        "recall, no gate: crossing a block edge": {
+          "point": 42.5,
+          "lo": 40.9,
+          "hi": 44.2,
+          "n": 4889,
+          "clusters": 1232
+        },
+        "recall, gate >= 3: all official plumes": {
+          "point": 54.1,
+          "lo": 52.9,
+          "hi": 55.3,
+          "n": 42881,
+          "clusters": 1541
+        },
+        "recall, gate >= 3: >= 1000 km2": {
+          "point": 59.5,
+          "lo": 56.3,
+          "hi": 62.8,
+          "n": 1347,
+          "clusters": 562
+        },
+        "precision, no gate": {
+          "point": 57.7,
+          "lo": 56.7,
+          "hi": 58.7,
+          "n": 50896,
+          "clusters": 1540
+        },
+        "precision, gate >= 3": {
+          "point": 63.9,
+          "lo": 62.8,
+          "hi": 65.0,
+          "n": 42418,
+          "clusters": 1536
+        },
+        "precision, no gate, never-trained blocks": {
+          "point": 51.9,
+          "lo": 47.5,
+          "hi": 56.7,
+          "n": 1758,
+          "clusters": 96
+        },
+        "F1, no gate": {
+          "point": 58.2,
+          "lo": 57.5,
+          "hi": 58.9,
+          "n": null,
+          "clusters": null
+        },
+        "F1, gate >= 3": {
+          "point": 58.6,
+          "lo": 57.9,
+          "hi": 59.3,
+          "n": null,
+          "clusters": null
+        },
+        "_meta": {
+          "plumes": 42881,
+          "detections": 50896,
+          "clusters": 1541,
+          "missing_run_plumes": 4
+        }
+      },
+      "areav1 above 0.5 only (product_areav1+areav1nb+v11fx+v11fxnb_strip_ge0p5.csv)": {
+        "recall, no gate: all official plumes": {
+          "point": 59.0,
+          "lo": 57.8,
+          "hi": 60.2,
+          "n": 42881,
+          "clusters": 1541
+        },
+        "recall, no gate: never-trained blocks": {
+          "point": 65.0,
+          "lo": 58.0,
+          "hi": 72.1,
+          "n": 1214,
+          "clusters": 96
+        },
+        "recall, no gate: >= 1000 km2": {
+          "point": 62.2,
+          "lo": 58.8,
+          "hi": 65.5,
+          "n": 1347,
+          "clusters": 562
+        },
+        "recall, no gate: inside one block": {
+          "point": 60.8,
+          "lo": 59.6,
+          "hi": 62.0,
+          "n": 37992,
+          "clusters": 1530
+        },
+        "recall, no gate: crossing a block edge": {
+          "point": 45.1,
+          "lo": 43.4,
+          "hi": 46.8,
+          "n": 4889,
+          "clusters": 1232
+        },
+        "recall, gate >= 3: all official plumes": {
+          "point": 54.1,
+          "lo": 52.9,
+          "hi": 55.3,
+          "n": 42881,
+          "clusters": 1541
+        },
+        "recall, gate >= 3: >= 1000 km2": {
+          "point": 59.5,
+          "lo": 56.3,
+          "hi": 62.8,
+          "n": 1347,
+          "clusters": 562
+        },
+        "precision, no gate": {
+          "point": 57.6,
+          "lo": 56.6,
+          "hi": 58.6,
+          "n": 51303,
+          "clusters": 1540
+        },
+        "precision, gate >= 3": {
+          "point": 63.9,
+          "lo": 62.8,
+          "hi": 65.0,
+          "n": 42435,
+          "clusters": 1536
+        },
+        "precision, no gate, never-trained blocks": {
+          "point": 51.8,
+          "lo": 47.3,
+          "hi": 56.6,
+          "n": 1773,
+          "clusters": 96
+        },
+        "F1, no gate": {
+          "point": 58.3,
+          "lo": 57.6,
+          "hi": 59.0,
+          "n": null,
+          "clusters": null
+        },
+        "F1, gate >= 3": {
+          "point": 58.6,
+          "lo": 57.9,
+          "hi": 59.3,
+          "n": null,
+          "clusters": null
+        },
+        "_meta": {
+          "plumes": 42881,
+          "detections": 51303,
+          "clusters": 1541,
+          "missing_run_plumes": 4
+        }
+      },
+      "areav1 all production detections (product_areav1+areav1nb+v11fx+v11fxnb_strip.csv)": {
+        "recall, no gate: all official plumes": {
+          "point": 69.3,
+          "lo": 68.2,
+          "hi": 70.3,
+          "n": 42881,
+          "clusters": 1541
+        },
+        "recall, no gate: never-trained blocks": {
+          "point": 72.7,
+          "lo": 66.2,
+          "hi": 79.5,
+          "n": 1214,
+          "clusters": 96
+        },
+        "recall, no gate: >= 1000 km2": {
+          "point": 63.5,
+          "lo": 60.1,
+          "hi": 66.9,
+          "n": 1347,
+          "clusters": 562
+        },
+        "recall, no gate: inside one block": {
+          "point": 71.0,
+          "lo": 69.9,
+          "hi": 72.2,
+          "n": 37992,
+          "clusters": 1530
+        },
+        "recall, no gate: crossing a block edge": {
+          "point": 55.8,
+          "lo": 54.0,
+          "hi": 57.5,
+          "n": 4889,
+          "clusters": 1232
+        },
+        "recall, gate >= 3: all official plumes": {
+          "point": 62.4,
+          "lo": 61.3,
+          "hi": 63.5,
+          "n": 42881,
+          "clusters": 1541
+        },
+        "recall, gate >= 3: >= 1000 km2": {
+          "point": 60.7,
+          "lo": 57.5,
+          "hi": 63.9,
+          "n": 1347,
+          "clusters": 562
+        },
+        "precision, no gate": {
+          "point": 46.8,
+          "lo": 45.9,
+          "hi": 47.7,
+          "n": 83890,
+          "clusters": 1540
+        },
+        "precision, gate >= 3": {
+          "point": 56.4,
+          "lo": 55.4,
+          "hi": 57.5,
+          "n": 62337,
+          "clusters": 1539
+        },
+        "precision, no gate, never-trained blocks": {
+          "point": 41.6,
+          "lo": 37.5,
+          "hi": 46.1,
+          "n": 2735,
+          "clusters": 96
+        },
+        "F1, no gate": {
+          "point": 55.9,
+          "lo": 55.2,
+          "hi": 56.5,
+          "n": null,
+          "clusters": null
+        },
+        "F1, gate >= 3": {
+          "point": 59.3,
+          "lo": 58.6,
+          "hi": 59.9,
+          "n": null,
+          "clusters": null
+        },
+        "_meta": {
+          "plumes": 42881,
+          "detections": 83890,
+          "clusters": 1541,
+          "missing_run_plumes": 4
+        }
+      }
+    },
+    "per_plume": {
+      "plumes": 42881,
+      "above 0.5 against SPIRE 1.0: plumes with a different outcome": 139,
+      "cross table SPIRE 1.0 (rows) x new point (columns)": {
+        "found": {
+          "found": 25157,
+          "missed": 0
+        },
+        "missed": {
+          "found": 4553,
+          "missed": 13171
+        }
+      },
+      "all": {
+        "all": {
+          "n": 42881,
+          "v1_found": 25157,
+          "new_found": 29710,
+          "gained": 4553,
+          "lost": 0,
+          "v1_pct": 58.7,
+          "new_pct": 69.3
+        }
+      },
+      "crossing a block edge": {
+        "False": {
+          "n": 37992,
+          "v1_found": 23078,
+          "new_found": 26984,
+          "gained": 3906,
+          "lost": 0,
+          "v1_pct": 60.7,
+          "new_pct": 71.0
+        },
+        "True": {
+          "n": 4889,
+          "v1_found": 2079,
+          "new_found": 2726,
+          "gained": 647,
+          "lost": 0,
+          "v1_pct": 42.5,
+          "new_pct": 55.8
+        }
+      },
+      "official area, km2": {
+        "<50": {
+          "n": 12197,
+          "v1_found": 4804,
+          "new_found": 6582,
+          "gained": 1778,
+          "lost": 0,
+          "v1_pct": 39.4,
+          "new_pct": 54.0
+        },
+        "50-100": {
+          "n": 10892,
+          "v1_found": 6513,
+          "new_found": 7764,
+          "gained": 1251,
+          "lost": 0,
+          "v1_pct": 59.8,
+          "new_pct": 71.3
+        },
+        "100-200": {
+          "n": 9620,
+          "v1_found": 6595,
+          "new_found": 7494,
+          "gained": 899,
+          "lost": 0,
+          "v1_pct": 68.6,
+          "new_pct": 77.9
+        },
+        "200-500": {
+          "n": 6666,
+          "v1_found": 4870,
+          "new_found": 5355,
+          "gained": 485,
+          "lost": 0,
+          "v1_pct": 73.1,
+          "new_pct": 80.3
+        },
+        "500-1k": {
+          "n": 2160,
+          "v1_found": 1538,
+          "new_found": 1660,
+          "gained": 122,
+          "lost": 0,
+          "v1_pct": 71.2,
+          "new_pct": 76.9
+        },
+        "1-2k": {
+          "n": 849,
+          "v1_found": 604,
+          "new_found": 622,
+          "gained": 18,
+          "lost": 0,
+          "v1_pct": 71.1,
+          "new_pct": 73.3
+        },
+        ">2k": {
+          "n": 497,
+          "v1_found": 233,
+          "new_found": 233,
+          "gained": 0,
+          "lost": 0,
+          "v1_pct": 46.9,
+          "new_pct": 46.9
+        }
+      },
+      "block split": {
+        "train": {
+          "n": 38331,
+          "v1_found": 22400,
+          "new_found": 26503,
+          "gained": 4103,
+          "lost": 0,
+          "v1_pct": 58.4,
+          "new_pct": 69.1
+        },
+        "val": {
+          "n": 3336,
+          "v1_found": 1973,
+          "new_found": 2325,
+          "gained": 352,
+          "lost": 0,
+          "v1_pct": 59.1,
+          "new_pct": 69.7
+        },
+        "test": {
+          "n": 1214,
+          "v1_found": 784,
+          "new_found": 882,
+          "gained": 98,
+          "lost": 0,
+          "v1_pct": 64.6,
+          "new_pct": 72.7
+        }
+      },
+      "plumes missing from a table (merge is inner)": 0,
+      "gated (>= 3 heights), all plumes": {
+        "v1_found": 23201,
+        "new_found": 26750,
+        "v1_pct": 54.1,
+        "new_pct": 62.4
+      }
+    },
+    "paired_gain": {
+      "all official plumes": {
+        "n": 42881,
+        "old": 25157,
+        "new": 29710,
+        "old_pct": 58.7,
+        "new_pct": 69.3,
+        "gained": 4553,
+        "lost": 0,
+        "gain_pct": 10.6,
+        "gain_lo": 10.2,
+        "gain_hi": 11.0,
+        "new_gated_pct": 62.4
+      },
+      "inside one block": {
+        "n": 37992,
+        "old": 23078,
+        "new": 26984,
+        "old_pct": 60.7,
+        "new_pct": 71.0,
+        "gained": 3906,
+        "lost": 0,
+        "gain_pct": 10.3,
+        "gain_lo": 9.9,
+        "gain_hi": 10.7,
+        "new_gated_pct": 64.6
+      },
+      "crossing a block edge": {
+        "n": 4889,
+        "old": 2079,
+        "new": 2726,
+        "old_pct": 42.5,
+        "new_pct": 55.8,
+        "gained": 647,
+        "lost": 0,
+        "gain_pct": 13.2,
+        "gain_lo": 12.3,
+        "gain_hi": 14.3,
+        "new_gated_pct": 44.9
+      },
+      "<50 km2": {
+        "n": 12197,
+        "old": 4804,
+        "new": 6582,
+        "old_pct": 39.4,
+        "new_pct": 54.0,
+        "gained": 1778,
+        "lost": 0,
+        "gain_pct": 14.6,
+        "gain_lo": 13.9,
+        "gain_hi": 15.3,
+        "new_gated_pct": 45.4
+      },
+      "50-100 km2": {
+        "n": 10892,
+        "old": 6513,
+        "new": 7764,
+        "old_pct": 59.8,
+        "new_pct": 71.3,
+        "gained": 1251,
+        "lost": 0,
+        "gain_pct": 11.5,
+        "gain_lo": 10.8,
+        "gain_hi": 12.1,
+        "new_gated_pct": 63.0
+      },
+      "100-200 km2": {
+        "n": 9620,
+        "old": 6595,
+        "new": 7494,
+        "old_pct": 68.6,
+        "new_pct": 77.9,
+        "gained": 899,
+        "lost": 0,
+        "gain_pct": 9.3,
+        "gain_lo": 8.7,
+        "gain_hi": 10.0,
+        "new_gated_pct": 71.4
+      },
+      "200-500 km2": {
+        "n": 6666,
+        "old": 4870,
+        "new": 5355,
+        "old_pct": 73.1,
+        "new_pct": 80.3,
+        "gained": 485,
+        "lost": 0,
+        "gain_pct": 7.3,
+        "gain_lo": 6.6,
+        "gain_hi": 7.9,
+        "new_gated_pct": 76.3
+      },
+      "500-1k km2": {
+        "n": 2160,
+        "old": 1538,
+        "new": 1660,
+        "old_pct": 71.2,
+        "new_pct": 76.9,
+        "gained": 122,
+        "lost": 0,
+        "gain_pct": 5.6,
+        "gain_lo": 4.7,
+        "gain_hi": 6.6,
+        "new_gated_pct": 73.3
+      },
+      "1-2k km2": {
+        "n": 849,
+        "old": 604,
+        "new": 622,
+        "old_pct": 71.1,
+        "new_pct": 73.3,
+        "gained": 18,
+        "lost": 0,
+        "gain_pct": 2.1,
+        "gain_lo": 1.2,
+        "gain_hi": 3.1,
+        "new_gated_pct": 70.2
+      },
+      ">2k km2": {
+        "n": 497,
+        "old": 233,
+        "new": 233,
+        "old_pct": 46.9,
+        "new_pct": 46.9,
+        "gained": 0,
+        "lost": 0,
+        "gain_pct": 0.0,
+        "gain_lo": 0.0,
+        "gain_hi": 0.0,
+        "new_gated_pct": 44.3
+      },
+      "split train": {
+        "n": 38331,
+        "old": 22400,
+        "new": 26503,
+        "old_pct": 58.4,
+        "new_pct": 69.1,
+        "gained": 4103,
+        "lost": 0,
+        "gain_pct": 10.7,
+        "gain_lo": 10.3,
+        "gain_hi": 11.1,
+        "new_gated_pct": 62.1
+      },
+      "split val": {
+        "n": 3336,
+        "old": 1973,
+        "new": 2325,
+        "old_pct": 59.1,
+        "new_pct": 69.7,
+        "gained": 352,
+        "lost": 0,
+        "gain_pct": 10.6,
+        "gain_lo": 9.3,
+        "gain_hi": 11.8,
+        "new_gated_pct": 63.3
+      },
+      "split test": {
+        "n": 1214,
+        "old": 784,
+        "new": 882,
+        "old_pct": 64.6,
+        "new_pct": 72.7,
+        "gained": 98,
+        "lost": 0,
+        "gain_pct": 8.1,
+        "gain_lo": 6.1,
+        "gain_hi": 10.0,
+        "new_gated_pct": 69.9
+      }
+    },
+    "heights": {
+      "SPIRE 1.0 (plumes_v2v2c.csv)": {
+        "all matched pairs": {
+          "bias_m": {
+            "point": 27.8925,
+            "lo": 24.8499,
+            "hi": 31.255
+          },
+          "mad_m": {
+            "point": 98.4102,
+            "lo": 96.0595,
+            "hi": 100.6116
+          },
+          "within_250m_pct": {
+            "point": 81.374,
+            "lo": 80.6849,
+            "hi": 82.0637
+          },
+          "dir_within_15_pct": {
+            "point": 84.5123,
+            "lo": 83.8597,
+            "hi": 85.104
+          },
+          "dir_within_30_pct": {
+            "point": 93.3787,
+            "lo": 92.9692,
+            "hi": 93.7699
+          },
+          "n_height": 27918,
+          "n_dir": 28952,
+          "clusters": 1530
+        },
+        "one per official plume": {
+          "bias_m": {
+            "point": 28.8881,
+            "lo": 25.241,
+            "hi": 32.0337
+          },
+          "mad_m": {
+            "point": 97.7271,
+            "lo": 95.3549,
+            "hi": 100.0935
+          },
+          "within_250m_pct": {
+            "point": 81.4601,
+            "lo": 80.742,
+            "hi": 82.1766
+          },
+          "dir_within_15_pct": {
+            "point": 84.7252,
+            "lo": 84.1312,
+            "hi": 85.3311
+          },
+          "dir_within_30_pct": {
+            "point": 93.4253,
+            "lo": 93.0025,
+            "hi": 93.8211
+          },
+          "n_height": 23738,
+          "n_dir": 24655,
+          "clusters": 1530
+        }
+      },
+      "areav1, all production detections": {
+        "all matched pairs": {
+          "bias_m": {
+            "point": 26.6525,
+            "lo": 23.5377,
+            "hi": 29.5238
+          },
+          "mad_m": {
+            "point": 101.8471,
+            "lo": 99.6011,
+            "hi": 104.2172
+          },
+          "within_250m_pct": {
+            "point": 80.384,
+            "lo": 79.7479,
+            "hi": 81.0455
+          },
+          "dir_within_15_pct": {
+            "point": 82.2554,
+            "lo": 81.6197,
+            "hi": 82.8441
+          },
+          "dir_within_30_pct": {
+            "point": 92.1775,
+            "lo": 91.7668,
+            "hi": 92.5848
+          },
+          "n_height": 36567,
+          "n_dir": 38530,
+          "clusters": 1533
+        },
+        "one per official plume": {
+          "bias_m": {
+            "point": 27.9996,
+            "lo": 24.9197,
+            "hi": 31.0058
+          },
+          "mad_m": {
+            "point": 100.0437,
+            "lo": 97.9535,
+            "hi": 102.3501
+          },
+          "within_250m_pct": {
+            "point": 80.5889,
+            "lo": 79.9064,
+            "hi": 81.2227
+          },
+          "dir_within_15_pct": {
+            "point": 82.822,
+            "lo": 82.1993,
+            "hi": 83.4356
+          },
+          "dir_within_30_pct": {
+            "point": 92.4382,
+            "lo": 92.0184,
+            "hi": 92.8518
+          },
+          "n_height": 27541,
+          "n_dir": 29107,
+          "clusters": 1533
+        }
+      },
+      "areav1, pairs of the detections above 0.5": {
+        "n": 29191,
+        "n_height": 27972,
+        "n_dir": 29182,
+        "bias_m": {
+          "point": 27.8087,
+          "lo": 24.8279,
+          "hi": 30.9679
+        },
+        "mad_m": {
+          "point": 98.3469,
+          "lo": 96.0097,
+          "hi": 100.538
+        },
+        "medae_m": {
+          "point": 100.1527,
+          "lo": 98.1668,
+          "hi": 102.4781
+        },
+        "within_250m_pct": {
+          "point": 81.3742,
+          "lo": 80.6754,
+          "hi": 82.0542
+        },
+        "dir_within_15_pct": {
+          "point": 84.4904,
+          "lo": 83.8613,
+          "hi": 85.0929
+        },
+        "dir_within_30_pct": {
+          "point": 93.448,
+          "lo": 93.0543,
+          "hi": 93.8399
+        }
+      },
+      "areav1, pairs of the added detections (0.3-0.5)": {
+        "n": 9350,
+        "n_height": 8595,
+        "n_dir": 9348,
+        "bias_m": {
+          "point": 21.8982,
+          "lo": 17.2095,
+          "hi": 26.7242
+        },
+        "mad_m": {
+          "point": 114.7789,
+          "lo": 111.1737,
+          "hi": 118.7569
+        },
+        "medae_m": {
+          "point": 114.7427,
+          "lo": 111.5836,
+          "hi": 119.3824
+        },
+        "within_250m_pct": {
+          "point": 77.1611,
+          "lo": 76.1394,
+          "hi": 78.0939
+        },
+        "dir_within_15_pct": {
+          "point": 75.2781,
+          "lo": 74.2261,
+          "hi": 76.3016
+        },
+        "dir_within_30_pct": {
+          "point": 88.2114,
+          "lo": 87.4452,
+          "hi": 88.968
+        }
+      },
+      "areav1, added detections that pass the height gate": {
+        "n": 7683,
+        "n_height": 7678,
+        "n_dir": 7682,
+        "bias_m": {
+          "point": 23.6217,
+          "lo": 18.9898,
+          "hi": 28.4871
+        },
+        "mad_m": {
+          "point": 110.5706,
+          "lo": 107.269,
+          "hi": 114.7916
+        },
+        "medae_m": {
+          "point": 111.4835,
+          "lo": 107.9232,
+          "hi": 114.8068
+        },
+        "within_250m_pct": {
+          "point": 78.6142,
+          "lo": 77.5464,
+          "hi": 79.6299
+        },
+        "dir_within_15_pct": {
+          "point": 78.391,
+          "lo": 77.2487,
+          "hi": 79.5752
+        },
+        "dir_within_30_pct": {
+          "point": 90.5103,
+          "lo": 89.7151,
+          "hi": 91.2515
+        }
+      },
+      "pairs above 0.5: SPIRE 1.0 against areav1": {
+        "n_v1": 28961,
+        "n_areav1_ge05": 29191,
+        "n_areav1_ge05_not_in_v1": 3206,
+        "n_v1_not_in_areav1_ge05": 2976
+      }
+    },
+    "census": {
+      "library | >= 0.5": {
+        "n": 50191,
+        "gate": 41696,
+        "gate_pct": 83.1,
+        "gate_ci95": [
+          82.7,
+          83.4
+        ],
+        "status": {
+          "ok": 41696,
+          "below_gate": 8207,
+          "no_grid_points": 188,
+          "no_retrieved_points": 100
+        },
+        "by_size": {
+          "<50": {
+            "n": 8041,
+            "gate": 5662,
+            "gate_pct": 70.4,
+            "gate_ci95": [
+              69.4,
+              71.4
+            ],
+            "matched": 3582,
+            "gate_matched": 2958
+          },
+          "50-100": {
+            "n": 15850,
+            "gate": 12702,
+            "gate_pct": 80.1,
+            "gate_ci95": [
+              79.5,
+              80.8
+            ],
+            "matched": 8542,
+            "gate_matched": 7654
+          },
+          "100-500": {
+            "n": 22831,
+            "gate": 20133,
+            "gate_pct": 88.2,
+            "gate_ci95": [
+              87.8,
+              88.6
+            ],
+            "matched": 14605,
+            "gate_matched": 13837
+          },
+          ">=500": {
+            "n": 3469,
+            "gate": 3199,
+            "gate_pct": 92.2,
+            "gate_ci95": [
+              91.3,
+              93.1
+            ],
+            "matched": 2279,
+            "gate_matched": 2195
+          }
+        },
+        "matched": 29008,
+        "matched_pct": 57.8,
+        "unmatched": 21183,
+        "gate_matched": 26644,
+        "gate_unmatched": 15052,
+        "estimated_smoke_pct": 90.7
+      },
+      "library | 0.3-0.5": {
+        "n": 31315,
+        "gate": 19343,
+        "gate_pct": 61.8,
+        "gate_ci95": [
+          61.2,
+          62.3
+        ],
+        "status": {
+          "ok": 19343,
+          "below_gate": 11520,
+          "no_grid_points": 308,
+          "no_retrieved_points": 144
+        },
+        "by_size": {
+          "<50": {
+            "n": 9291,
+            "gate": 4421,
+            "gate_pct": 47.6,
+            "gate_ci95": [
+              46.6,
+              48.6
+            ],
+            "matched": 1895,
+            "gate_matched": 1303
+          },
+          "50-100": {
+            "n": 10168,
+            "gate": 6139,
+            "gate_pct": 60.4,
+            "gate_ci95": [
+              59.4,
+              61.3
+            ],
+            "matched": 2963,
+            "gate_matched": 2426
+          },
+          "100-500": {
+            "n": 11856,
+            "gate": 8783,
+            "gate_pct": 74.1,
+            "gate_ci95": [
+              73.3,
+              74.9
+            ],
+            "matched": 4518,
+            "gate_matched": 4089
+          }
+        },
+        "matched": 9376,
+        "matched_pct": 29.9,
+        "unmatched": 21939,
+        "gate_matched": 7818,
+        "gate_unmatched": 11525,
+        "estimated_smoke_pct": 92.9
+      },
+      "neighbour | >= 0.5": {
+        "n": 9320,
+        "gate": 5316,
+        "gate_pct": 57.0,
+        "gate_ci95": [
+          56.0,
+          58.0
+        ],
+        "status": {
+          "below_gate": 3900,
+          "no_retrieved_points": 48,
+          "ok": 5316,
+          "no_grid_points": 56
+        },
+        "by_size": {
+          "<50": {
+            "n": 1987,
+            "gate": 1005,
+            "gate_pct": 50.6,
+            "gate_ci95": [
+              48.4,
+              52.8
+            ]
+          },
+          "50-100": {
+            "n": 3302,
+            "gate": 1882,
+            "gate_pct": 57.0,
+            "gate_ci95": [
+              55.3,
+              58.7
+            ]
+          },
+          "100-500": {
+            "n": 3498,
+            "gate": 2078,
+            "gate_pct": 59.4,
+            "gate_ci95": [
+              57.8,
+              61.0
+            ]
+          },
+          ">=500": {
+            "n": 533,
+            "gate": 351,
+            "gate_pct": 65.9,
+            "gate_ci95": [
+              61.7,
+              69.8
+            ]
+          }
+        }
+      },
+      "neighbour | 0.3-0.5": {
+        "n": 10806,
+        "gate": 3990,
+        "gate_pct": 36.9,
+        "gate_ci95": [
+          36.0,
+          37.8
+        ],
+        "status": {
+          "below_gate": 6576,
+          "ok": 3990,
+          "no_retrieved_points": 107,
+          "no_grid_points": 133
+        },
+        "by_size": {
+          "<50": {
+            "n": 3763,
+            "gate": 1126,
+            "gate_pct": 29.9,
+            "gate_ci95": [
+              28.5,
+              31.4
+            ]
+          },
+          "50-100": {
+            "n": 3578,
+            "gate": 1345,
+            "gate_pct": 37.6,
+            "gate_ci95": [
+              36.0,
+              39.2
+            ]
+          },
+          "100-500": {
+            "n": 3465,
+            "gate": 1519,
+            "gate_pct": 43.8,
+            "gate_ci95": [
+              42.2,
+              45.5
+            ]
+          }
+        }
+      },
+      "library | all": {
+        "n": 81506,
+        "matched": 38384,
+        "estimated_smoke_pct": 91.5
+      },
+      "library | stored score 0.500": {
+        "added": 51,
+        "spire_1_0": 58
+      },
+      "neighbour | stored score 0.500": {
+        "added": 23,
+        "spire_1_0": 24
+      }
+    },
+    "columns": [
+      "SPIRE 1.0 (v2,nb,v2c,nbc, 0.5)",
+      "areav1 above 0.5 only (product_areav1+areav1nb+v11fx+v11fxnb_strip_ge0p5.csv)",
+      "areav1 all production detections (product_areav1+areav1nb+v11fx+v11fxnb_strip.csv)"
+    ]
+  },
+  "fire_rule_change_v11": [
+    "fire rule change (areav1,areav1nb -> v11fx,v11fxnb): blocks compared 4852 (without an archived row: 0)",
+    "fires: 165,534 -> 233,262; blocks whose fire list changed 4831; blocks without any fire before 454",
+    "detections: 16,115 -> 16,115; same outline 10101 above 0.5 and 6014 below; added 0 above 0.5 and 0 below; removed 0 above 0.5 and 0 below",
+    "status of the same outlines, old -> new: ok | ok: 11688; below_gate | below_gate: 4275; no_grid_points | no_grid_points: 80; no_retrieved_points | below_gate: 27; below_gate | ok: 24; ok | below_gate: 17; no_retrieved_points | ok: 4",
+    "height gate of the same outlines: kept 11688, gained 28, lost 17",
+    "source fire moved by more than 1 km: 763 of 16115; polygon axis turned by more than 15 deg: 139 of 16115",
+    "wind-corrected median height of the same outlines ok on both sides: 11688; median absolute change 0.0 m; within 100 m 99.6 %"
+  ],
+  "readme_extras": {
+    "library_blocks_run_again_seconds": {
+      "n": 2703,
+      "p10": 8,
+      "median": 19,
+      "p90": 42,
+      "max": 158,
+      "note": "four to six shard processes on the shared GPU; the field secs of the product rows of v11fx"
+    },
+    "lidar_selected_277_blocks": {
+      "blocks": 277,
+      "v1_0_detections": 34,
+      "v1_1_detections": 91,
+      "v1_1_detections_that_are_spire_1_0": 34,
+      "v1_1_detections_added": 57,
+      "v1_1_added_gated": 17,
+      "note": "a detection of 1.1 is one of SPIRE 1.0 when its score and outline are among the rows of the 1.0 products of the same block"
+    },
+    "fire_rules_over_every_block": [
+      "Fire selection: archived rule (3-degree prefilter) vs v1.1 rule (precise block test), all library and neighbour blocks of the",
+      "areav1 products (2026-12-21).  Source: fire_rule_diff.py -> fire_rule_diff_s*.jsonl; the transcription of the archived rule was",
+      "checked against candgen.block_fires(prefilter_deg=3.0).",
+      "library blocks (areav1): 16,415; the fire list differs in 2,703 (16.5%)",
+      "   of these, 2,514 have detections (13,729 detections, 10,556 of them with height status ok)",
+      "   fire list empty before, not after: 63 blocks; strongest fire changes: 797",
+      "   satellite changes (Terra <-> Aqua): 70",
+      "   fires: +49,452 in all differing blocks; 49,474 added, 22 dropped; net per block: median 7, max 370",
+      "   where the added fires are, across the track (km from the block's centre line; the block is 282 km half-wide): p10 183, median 237, p90 280; within 200 km of the centre line: 19.4%",
+      "   by abs(latitude), blocks differing: 0-32: 79 of 11,931 (1%); 32-45: 231 of 1,012 (23%); 45-55: 1,027 of 1,630 (63%); 55-65: 1,210 of 1,620 (75%); 65-90: 156 of 222 (70%)",
+      "   by year: 2008: 897, 2009: 331, 2010: 393, 2011: 584, 2017: 280, 2018: 218",
+      "neighbour blocks (areav1nb): 16,440; the fire list differs in 2,149 (13.1%)",
+      "   of these, 1,046 have detections (2,386 detections, 1,149 of them with height status ok)",
+      "   fire list empty before, not after: 391 blocks; strongest fire changes: 1,200",
+      "   satellite changes (Terra <-> Aqua): 407",
+      "   fires: +18,276 in all differing blocks; 18,514 added, 238 dropped; net per block: median 3, max 280",
+      "   where the added fires are, across the track (km from the block's centre line; the block is 282 km half-wide): p10 197, median 249, p90 285; within 200 km of the centre line: 11.3%",
+      "   by abs(latitude), blocks differing: 0-32: 61 of 11,265 (1%); 32-45: 270 of 1,461 (18%); 45-55: 938 of 1,891 (50%); 55-65: 759 of 1,510 (50%); 65-90: 121 of 313 (39%)",
+      "   by year: 2008: 690, 2009: 302, 2010: 364, 2011: 427, 2017: 200, 2018: 166",
+      "blocks to run again: 2,703 library + 2,149 neighbour = 4,852"
+    ]
+  },
+  "detection_census_1_0_against_1_1": {
+    "library": {
+      "spire_1_0_detections_including_exceptions": 50191,
+      "spire_1_0_detections_that_raised_an_exception": 388,
+      "spire_1_0_detections_without_an_exception": 49803,
+      "of_which_in_the_1_1_rows_with_the_same_score_and_outline": 49803,
+      "v1_1_detections": 81506,
+      "v1_1_added_detections": 31315,
+      "v1_1_detections_reading_0p500": 109
+    },
+    "neighbour": {
+      "spire_1_0_detections_including_exceptions": 9320,
+      "spire_1_0_detections_that_raised_an_exception": 107,
+      "spire_1_0_detections_without_an_exception": 9213,
+      "of_which_in_the_1_1_rows_with_the_same_score_and_outline": 9213,
+      "v1_1_detections": 20126,
+      "v1_1_added_detections": 10806,
+      "v1_1_detections_reading_0p500": 47
+    },
+    "all": {
+      "spire_1_0_detections_including_exceptions": 59511,
+      "v1_1_added_detections": 42121
+    }
+  },
+  "unchanged_since_1_0": {
+    "splits": true,
+    "split_orbit_overlaps": true,
+    "ledger_rows": true,
+    "ledger_by_split": true,
+    "ledger_train_share_pct": true,
+    "fourgroup": true
+  }
+}

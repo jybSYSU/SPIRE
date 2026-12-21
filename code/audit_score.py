@@ -10,19 +10,18 @@ operator saw the scene and did not digitise this: likely a false alarm or a frag
 library holds nothing there: likely a plume nobody digitised).  The product's precision is then re-estimated by
 counting every unmatched detection as smoke with the share its group got; the intervals are binomial (Wilson).
 """
-
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import paths as P  # noqa: E402
+import paths as PATHS  # noqa: E402
 import argparse
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-A = P.OUT
+A = PATHS.OUT
 LABELS = ["clear smoke plume", "thin or diffuse smoke", "partly smoke (too large, or mixed with other things)", "not smoke (cloud, shadow, surface)", "cannot tell"]
 GROUPS = ("unmatched, library block", "unmatched, neighbour block", "matched")
 
