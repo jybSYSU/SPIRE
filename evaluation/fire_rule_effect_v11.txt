@@ -1,0 +1,742 @@
+What the fire-selection correction of 2026-12-21 changed in the numbers of the v1.1 audit
+
+Before: the area-adaptive products as they were before the correction (tags areav1,areav1nb of 2026-12-20), evaluated with the release code of v1.1:
+whole-plume tables (product_validate_strip.py, --min-score 0.299 and 0.5), pairs table (product_validate.py --tag areav1 --min-score 0.299 --procs 8 --by-size) and the gate audit (areav1_gate_audit.py, label v11, --product-tags areav1,areav1nb).
+After: the corrected products (areav1,areav1nb,v11fx,v11fxnb), evaluated with the same code, seed 20261130 and arguments from the archived tables of results_auto; this audit equals the archived v11_gate_audit.json in every leaf but the time stamp and the run time (checked below).
+The leaf-by-leaf comparison follows; paths of the leaves are those of v11_gate_audit.json, the three columns of the detection section being named by position. Made 2026-12-21 09:13.
+
+audit of the corrected products computed here against the archived final audit: 749 leaves; differing outside the time stamp and the run time: 0
+
+leaves compared (before against after): 749; numeric leaves: 710; leaves that differ: 130 (numeric: 130)
+
+before = products of 2026-12-20 (tags areav1,areav1nb); after = corrected products (areav1,areav1nb,v11fx,v11fxnb); release code, seed 20261130
+
+leaves that differ:
+   census.library | 0.3-0.5.by_size.100-500.gate_matched: 4087 -> 4089   (after - before: +2)
+   census.library | 0.3-0.5.by_size.50-100.gate: 6135 -> 6139   (after - before: +4)
+   census.library | 0.3-0.5.by_size.50-100.gate_matched: 2425 -> 2426   (after - before: +1)
+   census.library | 0.3-0.5.by_size.50-100.gate_pct: 60.3 -> 60.4   (after - before: +0.1)
+   census.library | 0.3-0.5.by_size.<50.gate: 4422 -> 4421   (after - before: -1)
+   census.library | 0.3-0.5.gate: 19340 -> 19343   (after - before: +3)
+   census.library | 0.3-0.5.gate_matched: 7815 -> 7818   (after - before: +3)
+   census.library | 0.3-0.5.status.below_gate: 11510 -> 11520   (after - before: +10)
+   census.library | 0.3-0.5.status.no_retrieved_points: 157 -> 144   (after - before: -13)
+   census.library | 0.3-0.5.status.ok: 19340 -> 19343   (after - before: +3)
+   census.library | >= 0.5.by_size.100-500.gate_matched: 13834 -> 13837   (after - before: +3)
+   census.library | >= 0.5.by_size.50-100.gate: 12698 -> 12702   (after - before: +4)
+   census.library | >= 0.5.by_size.50-100.gate_ci95[1]: 80.7 -> 80.8   (after - before: +0.1)
+   census.library | >= 0.5.by_size.50-100.gate_matched: 7653 -> 7654   (after - before: +1)
+   census.library | >= 0.5.by_size.>=500.gate: 3198 -> 3199   (after - before: +1)
+   census.library | >= 0.5.by_size.>=500.gate_ci95[0]: 91.2 -> 91.3   (after - before: +0.1)
+   census.library | >= 0.5.by_size.>=500.gate_ci95[1]: 93.0 -> 93.1   (after - before: +0.1)
+   census.library | >= 0.5.by_size.>=500.gate_matched: 2196 -> 2195   (after - before: -1)
+   census.library | >= 0.5.gate: 41691 -> 41696   (after - before: +5)
+   census.library | >= 0.5.gate_matched: 26641 -> 26644   (after - before: +3)
+   census.library | >= 0.5.gate_unmatched: 15050 -> 15052   (after - before: +2)
+   census.library | >= 0.5.status.below_gate: 8202 -> 8207   (after - before: +5)
+   census.library | >= 0.5.status.no_retrieved_points: 110 -> 100   (after - before: -10)
+   census.library | >= 0.5.status.ok: 41691 -> 41696   (after - before: +5)
+   census.neighbour | 0.3-0.5.by_size.50-100.gate: 1344 -> 1345   (after - before: +1)
+   census.neighbour | 0.3-0.5.gate: 3989 -> 3990   (after - before: +1)
+   census.neighbour | 0.3-0.5.status.below_gate: 6572 -> 6576   (after - before: +4)
+   census.neighbour | 0.3-0.5.status.no_retrieved_points: 112 -> 107   (after - before: -5)
+   census.neighbour | 0.3-0.5.status.ok: 3989 -> 3990   (after - before: +1)
+   census.neighbour | >= 0.5.by_size.50-100.gate: 1880 -> 1882   (after - before: +2)
+   census.neighbour | >= 0.5.by_size.50-100.gate_ci95[0]: 55.2 -> 55.3   (after - before: +0.1)
+   census.neighbour | >= 0.5.by_size.50-100.gate_ci95[1]: 58.6 -> 58.7   (after - before: +0.1)
+   census.neighbour | >= 0.5.by_size.50-100.gate_pct: 56.9 -> 57.0   (after - before: +0.1)
+   census.neighbour | >= 0.5.gate: 5314 -> 5316   (after - before: +2)
+   census.neighbour | >= 0.5.status.below_gate: 3899 -> 3900   (after - before: +1)
+   census.neighbour | >= 0.5.status.no_retrieved_points: 51 -> 48   (after - before: -3)
+   census.neighbour | >= 0.5.status.ok: 5314 -> 5316   (after - before: +2)
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, gate >= 3.n: 42430 -> 42435   (after - before: +5)
+   detection.column 3 (SPIRE 1.1).precision, gate >= 3.n: 62328 -> 62337   (after - before: +9)
+   heights.areav1, added detections that pass the height gate.bias_m.hi: 28.5093 -> 28.4871   (after - before: -0.0222)
+   heights.areav1, added detections that pass the height gate.bias_m.lo: 18.9517 -> 18.9898   (after - before: +0.0381)
+   heights.areav1, added detections that pass the height gate.bias_m.point: 23.5875 -> 23.6217   (after - before: +0.0342)
+   heights.areav1, added detections that pass the height gate.dir_within_15_pct.hi: 79.5433 -> 79.5752   (after - before: +0.0319)
+   heights.areav1, added detections that pass the height gate.dir_within_15_pct.lo: 77.2171 -> 77.2487   (after - before: +0.0316)
+   heights.areav1, added detections that pass the height gate.dir_within_15_pct.point: 78.3668 -> 78.391   (after - before: +0.0242)
+   heights.areav1, added detections that pass the height gate.dir_within_30_pct.hi: 91.2129 -> 91.2515   (after - before: +0.0386)
+   heights.areav1, added detections that pass the height gate.dir_within_30_pct.lo: 89.6698 -> 89.7151   (after - before: +0.0453)
+   heights.areav1, added detections that pass the height gate.dir_within_30_pct.point: 90.4663 -> 90.5103   (after - before: +0.044)
+   heights.areav1, added detections that pass the height gate.mad_m.hi: 114.8624 -> 114.7916   (after - before: -0.0708)
+   heights.areav1, added detections that pass the height gate.mad_m.lo: 107.2841 -> 107.269   (after - before: -0.0151)
+   heights.areav1, added detections that pass the height gate.mad_m.point: 110.67 -> 110.5706   (after - before: -0.0994)
+   heights.areav1, added detections that pass the height gate.medae_m.hi: 114.7915 -> 114.8068   (after - before: +0.0153)
+   heights.areav1, added detections that pass the height gate.medae_m.lo: 107.9399 -> 107.9232   (after - before: -0.0167)
+   heights.areav1, added detections that pass the height gate.n: 7679 -> 7683   (after - before: +4)
+   heights.areav1, added detections that pass the height gate.n_dir: 7678 -> 7682   (after - before: +4)
+   heights.areav1, added detections that pass the height gate.n_height: 7674 -> 7678   (after - before: +4)
+   heights.areav1, added detections that pass the height gate.within_250m_pct.hi: 79.5822 -> 79.6299   (after - before: +0.0477)
+   heights.areav1, added detections that pass the height gate.within_250m_pct.lo: 77.5036 -> 77.5464   (after - before: +0.0428)
+   heights.areav1, added detections that pass the height gate.within_250m_pct.point: 78.577 -> 78.6142   (after - before: +0.0372)
+   heights.areav1, all production detections.all matched pairs.bias_m.hi: 29.5241 -> 29.5238   (after - before: -0.0003)
+   heights.areav1, all production detections.all matched pairs.bias_m.lo: 23.5243 -> 23.5377   (after - before: +0.0134)
+   heights.areav1, all production detections.all matched pairs.bias_m.point: 26.6462 -> 26.6525   (after - before: +0.0063)
+   heights.areav1, all production detections.all matched pairs.dir_within_15_pct.hi: 82.7886 -> 82.8441   (after - before: +0.0555)
+   heights.areav1, all production detections.all matched pairs.dir_within_15_pct.lo: 81.5524 -> 81.6197   (after - before: +0.0673)
+   heights.areav1, all production detections.all matched pairs.dir_within_15_pct.point: 82.1775 -> 82.2554   (after - before: +0.0779)
+   heights.areav1, all production detections.all matched pairs.dir_within_30_pct.hi: 92.4974 -> 92.5848   (after - before: +0.0874)
+   heights.areav1, all production detections.all matched pairs.dir_within_30_pct.lo: 91.6721 -> 91.7668   (after - before: +0.0947)
+   heights.areav1, all production detections.all matched pairs.dir_within_30_pct.point: 92.0867 -> 92.1775   (after - before: +0.0908)
+   heights.areav1, all production detections.all matched pairs.mad_m.hi: 104.2332 -> 104.2172   (after - before: -0.016)
+   heights.areav1, all production detections.all matched pairs.mad_m.lo: 99.659 -> 99.6011   (after - before: -0.0579)
+   heights.areav1, all production detections.all matched pairs.mad_m.point: 101.8719 -> 101.8471   (after - before: -0.0248)
+   heights.areav1, all production detections.all matched pairs.n_height: 36555 -> 36567   (after - before: +12)
+   heights.areav1, all production detections.all matched pairs.within_250m_pct.hi: 81.0367 -> 81.0455   (after - before: +0.0088)
+   heights.areav1, all production detections.all matched pairs.within_250m_pct.lo: 79.7363 -> 79.7479   (after - before: +0.0116)
+   heights.areav1, all production detections.all matched pairs.within_250m_pct.point: 80.3748 -> 80.384   (after - before: +0.0092)
+   heights.areav1, all production detections.one per official plume.bias_m.hi: 31.0033 -> 31.0058   (after - before: +0.0025)
+   heights.areav1, all production detections.one per official plume.bias_m.lo: 24.9894 -> 24.9197   (after - before: -0.0697)
+   heights.areav1, all production detections.one per official plume.bias_m.point: 28.0436 -> 27.9996   (after - before: -0.044)
+   heights.areav1, all production detections.one per official plume.dir_within_15_pct.hi: 83.3521 -> 83.4356   (after - before: +0.0835)
+   heights.areav1, all production detections.one per official plume.dir_within_15_pct.lo: 82.078 -> 82.1993   (after - before: +0.1213)
+   heights.areav1, all production detections.one per official plume.dir_within_15_pct.point: 82.7327 -> 82.822   (after - before: +0.0893)
+   heights.areav1, all production detections.one per official plume.dir_within_30_pct.hi: 92.7585 -> 92.8518   (after - before: +0.0933)
+   heights.areav1, all production detections.one per official plume.dir_within_30_pct.lo: 91.9007 -> 92.0184   (after - before: +0.1177)
+   heights.areav1, all production detections.one per official plume.dir_within_30_pct.point: 92.3283 -> 92.4382   (after - before: +0.1099)
+   heights.areav1, all production detections.one per official plume.mad_m.hi: 102.2937 -> 102.3501   (after - before: +0.0564)
+   heights.areav1, all production detections.one per official plume.mad_m.lo: 97.9078 -> 97.9535   (after - before: +0.0457)
+   heights.areav1, all production detections.one per official plume.mad_m.point: 100.0744 -> 100.0437   (after - before: -0.0307)
+   heights.areav1, all production detections.one per official plume.n_height: 27530 -> 27541   (after - before: +11)
+   heights.areav1, all production detections.one per official plume.within_250m_pct.hi: 81.2363 -> 81.2227   (after - before: -0.0136)
+   heights.areav1, all production detections.one per official plume.within_250m_pct.lo: 79.8986 -> 79.9064   (after - before: +0.0078)
+   heights.areav1, all production detections.one per official plume.within_250m_pct.point: 80.5848 -> 80.5889   (after - before: +0.0041)
+   heights.areav1, pairs of the added detections (0.3-0.5).bias_m.hi: 26.6501 -> 26.7242   (after - before: +0.0741)
+   heights.areav1, pairs of the added detections (0.3-0.5).bias_m.lo: 17.1577 -> 17.2095   (after - before: +0.0518)
+   heights.areav1, pairs of the added detections (0.3-0.5).bias_m.point: 21.8622 -> 21.8982   (after - before: +0.036)
+   heights.areav1, pairs of the added detections (0.3-0.5).dir_within_15_pct.hi: 76.1949 -> 76.3016   (after - before: +0.1067)
+   heights.areav1, pairs of the added detections (0.3-0.5).dir_within_15_pct.lo: 74.1239 -> 74.2261   (after - before: +0.1022)
+   heights.areav1, pairs of the added detections (0.3-0.5).dir_within_15_pct.point: 75.1819 -> 75.2781   (after - before: +0.0962)
+   heights.areav1, pairs of the added detections (0.3-0.5).dir_within_30_pct.hi: 88.8535 -> 88.968   (after - before: +0.1145)
+   heights.areav1, pairs of the added detections (0.3-0.5).dir_within_30_pct.lo: 87.3172 -> 87.4452   (after - before: +0.128)
+   heights.areav1, pairs of the added detections (0.3-0.5).dir_within_30_pct.point: 88.0937 -> 88.2114   (after - before: +0.1177)
+   heights.areav1, pairs of the added detections (0.3-0.5).mad_m.hi: 118.6428 -> 118.7569   (after - before: +0.1141)
+   heights.areav1, pairs of the added detections (0.3-0.5).mad_m.lo: 111.0919 -> 111.1737   (after - before: +0.0818)
+   heights.areav1, pairs of the added detections (0.3-0.5).mad_m.point: 114.5991 -> 114.7789   (after - before: +0.1798)
+   heights.areav1, pairs of the added detections (0.3-0.5).medae_m.hi: 119.2992 -> 119.3824   (after - before: +0.0832)
+   heights.areav1, pairs of the added detections (0.3-0.5).medae_m.lo: 111.5122 -> 111.5836   (after - before: +0.0714)
+   heights.areav1, pairs of the added detections (0.3-0.5).medae_m.point: 114.6239 -> 114.7427   (after - before: +0.1188)
+   heights.areav1, pairs of the added detections (0.3-0.5).n_height: 8591 -> 8595   (after - before: +4)
+   heights.areav1, pairs of the added detections (0.3-0.5).within_250m_pct.hi: 78.0949 -> 78.0939   (after - before: -0.001)
+   heights.areav1, pairs of the added detections (0.3-0.5).within_250m_pct.lo: 76.1602 -> 76.1394   (after - before: -0.0208)
+   heights.areav1, pairs of the added detections (0.3-0.5).within_250m_pct.point: 77.1621 -> 77.1611   (after - before: -0.001)
+   heights.areav1, pairs of the detections above 0.5.bias_m.hi: 30.9449 -> 30.9679   (after - before: +0.023)
+   heights.areav1, pairs of the detections above 0.5.bias_m.lo: 24.8522 -> 24.8279   (after - before: -0.0243)
+   heights.areav1, pairs of the detections above 0.5.dir_within_15_pct.hi: 85.0246 -> 85.0929   (after - before: +0.0683)
+   heights.areav1, pairs of the detections above 0.5.dir_within_15_pct.lo: 83.7835 -> 83.8613   (after - before: +0.0778)
+   heights.areav1, pairs of the detections above 0.5.dir_within_15_pct.point: 84.4185 -> 84.4904   (after - before: +0.0719)
+   heights.areav1, pairs of the detections above 0.5.dir_within_30_pct.hi: 93.7641 -> 93.8399   (after - before: +0.0758)
+   heights.areav1, pairs of the detections above 0.5.dir_within_30_pct.lo: 92.9671 -> 93.0543   (after - before: +0.0872)
+   heights.areav1, pairs of the detections above 0.5.dir_within_30_pct.point: 93.3658 -> 93.448   (after - before: +0.0822)
+   heights.areav1, pairs of the detections above 0.5.mad_m.hi: 100.6031 -> 100.538   (after - before: -0.0651)
+   heights.areav1, pairs of the detections above 0.5.mad_m.lo: 96.0735 -> 96.0097   (after - before: -0.0638)
+   heights.areav1, pairs of the detections above 0.5.mad_m.point: 98.3884 -> 98.3469   (after - before: -0.0415)
+   heights.areav1, pairs of the detections above 0.5.medae_m.hi: 102.4799 -> 102.4781   (after - before: -0.0018)
+   heights.areav1, pairs of the detections above 0.5.medae_m.lo: 98.1458 -> 98.1668   (after - before: +0.021)
+   heights.areav1, pairs of the detections above 0.5.medae_m.point: 100.1522 -> 100.1527   (after - before: +0.0005)
+   heights.areav1, pairs of the detections above 0.5.n_height: 27964 -> 27972   (after - before: +8)
+   heights.areav1, pairs of the detections above 0.5.within_250m_pct.hi: 82.0485 -> 82.0542   (after - before: +0.0057)
+   heights.areav1, pairs of the detections above 0.5.within_250m_pct.lo: 80.6609 -> 80.6754   (after - before: +0.0145)
+   heights.areav1, pairs of the detections above 0.5.within_250m_pct.point: 81.3618 -> 81.3742   (after - before: +0.0124)
+   paired_gain.crossing a block edge.new_gated_pct: 44.8 -> 44.9   (after - before: +0.1)
+   per_plume.gated (>= 3 heights), all plumes.new_found: 26747 -> 26750   (after - before: +3)
+
+summary
+   numeric leaves equal: 580 of 710
+   detection section: recall, catalogue-match precision and F1, with their intervals, are equal in all three columns; only the number of gated detections changes (column 2: 42,430 -> 42,435; column 3: 62,328 -> 62,337)
+   paired gain: equal in every leaf except the gated recall of the plumes crossing a block edge, 44.8 % -> 44.9 %
+   digitised plumes found with the height gate: 26,747 -> 26,750
+   census, library | >= 0.5: detections 50,191; passing the height gate 41,691 (83.1 %) -> 41,696 (83.1 %); status ok 41,691 -> 41,696, below_gate 8,202 -> 8,207, no_grid_points 188 -> 188, no_retrieved_points 110 -> 100
+   census, library | 0.3-0.5: detections 31,315; passing the height gate 19,340 (61.8 %) -> 19,343 (61.8 %); status ok 19,340 -> 19,343, below_gate 11,510 -> 11,520, no_grid_points 308 -> 308, no_retrieved_points 157 -> 144
+   census, neighbour | >= 0.5: detections 9,320; passing the height gate 5,314 (57.0 %) -> 5,316 (57.0 %); status ok 5,314 -> 5,316, below_gate 3,899 -> 3,900, no_grid_points 56 -> 56, no_retrieved_points 51 -> 48
+   census, neighbour | 0.3-0.5: detections 10,806; passing the height gate 3,989 (36.9 %) -> 3,990 (36.9 %); status ok 3,989 -> 3,990, below_gate 6,572 -> 6,576, no_grid_points 133 -> 133, no_retrieved_points 112 -> 107
+   heights, all production detections: n_height 36,555 -> 36,567; bias 26.65 -> 26.65 m; MAD 101.87 -> 101.85 m; within 250 m 80.37 -> 80.38 %; direction within 15 deg 82.18 -> 82.26 %
+   heights, pairs of the detections above 0.5: n_height 27,964 -> 27,972; bias 27.81 -> 27.81 m; MAD 98.39 -> 98.35 m; within 250 m 81.36 -> 81.37 %; direction within 15 deg 84.42 -> 84.49 %
+   heights, pairs of the added detections (0.3-0.5): n_height 8,591 -> 8,595; bias 21.86 -> 21.90 m; MAD 114.60 -> 114.78 m; within 250 m 77.16 -> 77.16 %; direction within 15 deg 75.18 -> 75.28 %
+   heights, added detections that pass the height gate: n_height 7,674 -> 7,678; bias 23.59 -> 23.62 m; MAD 110.67 -> 110.57 m; within 250 m 78.58 -> 78.61 %; direction within 15 deg 78.37 -> 78.39 %
+   largest change of a numeric leaf: 13 (census.library | 0.3-0.5.status.no_retrieved_points); of a point estimate: 0.18 (heights.areav1, pairs of the added detections (0.3-0.5).mad_m.point)
+   the detection rows of v11_gate_audit.md are therefore the same to the printed digit; in section 8 of the release README the numbers of matched pairs and the direction shares move by one unit of their last digit
+
+leaves that are equal (numeric):
+   census.library | 0.3-0.5.by_size.100-500.gate: 8783
+   census.library | 0.3-0.5.by_size.100-500.gate_ci95[0]: 73.3
+   census.library | 0.3-0.5.by_size.100-500.gate_ci95[1]: 74.9
+   census.library | 0.3-0.5.by_size.100-500.gate_pct: 74.1
+   census.library | 0.3-0.5.by_size.100-500.matched: 4518
+   census.library | 0.3-0.5.by_size.100-500.n: 11856
+   census.library | 0.3-0.5.by_size.50-100.gate_ci95[0]: 59.4
+   census.library | 0.3-0.5.by_size.50-100.gate_ci95[1]: 61.3
+   census.library | 0.3-0.5.by_size.50-100.matched: 2963
+   census.library | 0.3-0.5.by_size.50-100.n: 10168
+   census.library | 0.3-0.5.by_size.<50.gate_ci95[0]: 46.6
+   census.library | 0.3-0.5.by_size.<50.gate_ci95[1]: 48.6
+   census.library | 0.3-0.5.by_size.<50.gate_matched: 1303
+   census.library | 0.3-0.5.by_size.<50.gate_pct: 47.6
+   census.library | 0.3-0.5.by_size.<50.matched: 1895
+   census.library | 0.3-0.5.by_size.<50.n: 9291
+   census.library | 0.3-0.5.estimated_smoke_pct: 92.9
+   census.library | 0.3-0.5.gate_ci95[0]: 61.2
+   census.library | 0.3-0.5.gate_ci95[1]: 62.3
+   census.library | 0.3-0.5.gate_pct: 61.8
+   census.library | 0.3-0.5.gate_unmatched: 11525
+   census.library | 0.3-0.5.matched: 9376
+   census.library | 0.3-0.5.matched_pct: 29.9
+   census.library | 0.3-0.5.n: 31315
+   census.library | 0.3-0.5.status.no_grid_points: 308
+   census.library | 0.3-0.5.unmatched: 21939
+   census.library | >= 0.5.by_size.100-500.gate: 20133
+   census.library | >= 0.5.by_size.100-500.gate_ci95[0]: 87.8
+   census.library | >= 0.5.by_size.100-500.gate_ci95[1]: 88.6
+   census.library | >= 0.5.by_size.100-500.gate_pct: 88.2
+   census.library | >= 0.5.by_size.100-500.matched: 14605
+   census.library | >= 0.5.by_size.100-500.n: 22831
+   census.library | >= 0.5.by_size.50-100.gate_ci95[0]: 79.5
+   census.library | >= 0.5.by_size.50-100.gate_pct: 80.1
+   census.library | >= 0.5.by_size.50-100.matched: 8542
+   census.library | >= 0.5.by_size.50-100.n: 15850
+   census.library | >= 0.5.by_size.<50.gate: 5662
+   census.library | >= 0.5.by_size.<50.gate_ci95[0]: 69.4
+   census.library | >= 0.5.by_size.<50.gate_ci95[1]: 71.4
+   census.library | >= 0.5.by_size.<50.gate_matched: 2958
+   census.library | >= 0.5.by_size.<50.gate_pct: 70.4
+   census.library | >= 0.5.by_size.<50.matched: 3582
+   census.library | >= 0.5.by_size.<50.n: 8041
+   census.library | >= 0.5.by_size.>=500.gate_pct: 92.2
+   census.library | >= 0.5.by_size.>=500.matched: 2279
+   census.library | >= 0.5.by_size.>=500.n: 3469
+   census.library | >= 0.5.estimated_smoke_pct: 90.7
+   census.library | >= 0.5.gate_ci95[0]: 82.7
+   census.library | >= 0.5.gate_ci95[1]: 83.4
+   census.library | >= 0.5.gate_pct: 83.1
+   census.library | >= 0.5.matched: 29008
+   census.library | >= 0.5.matched_pct: 57.8
+   census.library | >= 0.5.n: 50191
+   census.library | >= 0.5.status.no_grid_points: 188
+   census.library | >= 0.5.unmatched: 21183
+   census.library | all.estimated_smoke_pct: 91.5
+   census.library | all.matched: 38384
+   census.library | all.n: 81506
+   census.library | stored score 0.500.added: 51
+   census.library | stored score 0.500.spire_1_0: 58
+   census.neighbour | 0.3-0.5.by_size.100-500.gate: 1519
+   census.neighbour | 0.3-0.5.by_size.100-500.gate_ci95[0]: 42.2
+   census.neighbour | 0.3-0.5.by_size.100-500.gate_ci95[1]: 45.5
+   census.neighbour | 0.3-0.5.by_size.100-500.gate_pct: 43.8
+   census.neighbour | 0.3-0.5.by_size.100-500.n: 3465
+   census.neighbour | 0.3-0.5.by_size.50-100.gate_ci95[0]: 36.0
+   census.neighbour | 0.3-0.5.by_size.50-100.gate_ci95[1]: 39.2
+   census.neighbour | 0.3-0.5.by_size.50-100.gate_pct: 37.6
+   census.neighbour | 0.3-0.5.by_size.50-100.n: 3578
+   census.neighbour | 0.3-0.5.by_size.<50.gate: 1126
+   census.neighbour | 0.3-0.5.by_size.<50.gate_ci95[0]: 28.5
+   census.neighbour | 0.3-0.5.by_size.<50.gate_ci95[1]: 31.4
+   census.neighbour | 0.3-0.5.by_size.<50.gate_pct: 29.9
+   census.neighbour | 0.3-0.5.by_size.<50.n: 3763
+   census.neighbour | 0.3-0.5.gate_ci95[0]: 36.0
+   census.neighbour | 0.3-0.5.gate_ci95[1]: 37.8
+   census.neighbour | 0.3-0.5.gate_pct: 36.9
+   census.neighbour | 0.3-0.5.n: 10806
+   census.neighbour | 0.3-0.5.status.no_grid_points: 133
+   census.neighbour | >= 0.5.by_size.100-500.gate: 2078
+   census.neighbour | >= 0.5.by_size.100-500.gate_ci95[0]: 57.8
+   census.neighbour | >= 0.5.by_size.100-500.gate_ci95[1]: 61.0
+   census.neighbour | >= 0.5.by_size.100-500.gate_pct: 59.4
+   census.neighbour | >= 0.5.by_size.100-500.n: 3498
+   census.neighbour | >= 0.5.by_size.50-100.n: 3302
+   census.neighbour | >= 0.5.by_size.<50.gate: 1005
+   census.neighbour | >= 0.5.by_size.<50.gate_ci95[0]: 48.4
+   census.neighbour | >= 0.5.by_size.<50.gate_ci95[1]: 52.8
+   census.neighbour | >= 0.5.by_size.<50.gate_pct: 50.6
+   census.neighbour | >= 0.5.by_size.<50.n: 1987
+   census.neighbour | >= 0.5.by_size.>=500.gate: 351
+   census.neighbour | >= 0.5.by_size.>=500.gate_ci95[0]: 61.7
+   census.neighbour | >= 0.5.by_size.>=500.gate_ci95[1]: 69.8
+   census.neighbour | >= 0.5.by_size.>=500.gate_pct: 65.9
+   census.neighbour | >= 0.5.by_size.>=500.n: 533
+   census.neighbour | >= 0.5.gate_ci95[0]: 56.0
+   census.neighbour | >= 0.5.gate_ci95[1]: 58.0
+   census.neighbour | >= 0.5.gate_pct: 57.0
+   census.neighbour | >= 0.5.n: 9320
+   census.neighbour | >= 0.5.status.no_grid_points: 56
+   census.neighbour | stored score 0.500.added: 23
+   census.neighbour | stored score 0.500.spire_1_0: 24
+   detection.column 1 (SPIRE 1.0).F1, gate >= 3.hi: 59.3
+   detection.column 1 (SPIRE 1.0).F1, gate >= 3.lo: 57.9
+   detection.column 1 (SPIRE 1.0).F1, gate >= 3.point: 58.6
+   detection.column 1 (SPIRE 1.0).F1, no gate.hi: 58.9
+   detection.column 1 (SPIRE 1.0).F1, no gate.lo: 57.5
+   detection.column 1 (SPIRE 1.0).F1, no gate.point: 58.2
+   detection.column 1 (SPIRE 1.0)._meta.clusters: 1541
+   detection.column 1 (SPIRE 1.0)._meta.detections: 50896
+   detection.column 1 (SPIRE 1.0)._meta.missing_run_plumes: 4
+   detection.column 1 (SPIRE 1.0)._meta.plumes: 42881
+   detection.column 1 (SPIRE 1.0).precision, gate >= 3.clusters: 1536
+   detection.column 1 (SPIRE 1.0).precision, gate >= 3.hi: 65.0
+   detection.column 1 (SPIRE 1.0).precision, gate >= 3.lo: 62.8
+   detection.column 1 (SPIRE 1.0).precision, gate >= 3.n: 42418
+   detection.column 1 (SPIRE 1.0).precision, gate >= 3.point: 63.9
+   detection.column 1 (SPIRE 1.0).precision, no gate, never-trained blocks.clusters: 96
+   detection.column 1 (SPIRE 1.0).precision, no gate, never-trained blocks.hi: 56.7
+   detection.column 1 (SPIRE 1.0).precision, no gate, never-trained blocks.lo: 47.5
+   detection.column 1 (SPIRE 1.0).precision, no gate, never-trained blocks.n: 1758
+   detection.column 1 (SPIRE 1.0).precision, no gate, never-trained blocks.point: 51.9
+   detection.column 1 (SPIRE 1.0).precision, no gate.clusters: 1540
+   detection.column 1 (SPIRE 1.0).precision, no gate.hi: 58.7
+   detection.column 1 (SPIRE 1.0).precision, no gate.lo: 56.7
+   detection.column 1 (SPIRE 1.0).precision, no gate.n: 50896
+   detection.column 1 (SPIRE 1.0).precision, no gate.point: 57.7
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: >= 1000 km2.clusters: 562
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: >= 1000 km2.hi: 62.8
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: >= 1000 km2.lo: 56.3
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: >= 1000 km2.n: 1347
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: >= 1000 km2.point: 59.5
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: all official plumes.clusters: 1541
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: all official plumes.hi: 55.3
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: all official plumes.lo: 52.9
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: all official plumes.n: 42881
+   detection.column 1 (SPIRE 1.0).recall, gate >= 3: all official plumes.point: 54.1
+   detection.column 1 (SPIRE 1.0).recall, no gate: >= 1000 km2.clusters: 562
+   detection.column 1 (SPIRE 1.0).recall, no gate: >= 1000 km2.hi: 65.5
+   detection.column 1 (SPIRE 1.0).recall, no gate: >= 1000 km2.lo: 58.8
+   detection.column 1 (SPIRE 1.0).recall, no gate: >= 1000 km2.n: 1347
+   detection.column 1 (SPIRE 1.0).recall, no gate: >= 1000 km2.point: 62.2
+   detection.column 1 (SPIRE 1.0).recall, no gate: all official plumes.clusters: 1541
+   detection.column 1 (SPIRE 1.0).recall, no gate: all official plumes.hi: 59.9
+   detection.column 1 (SPIRE 1.0).recall, no gate: all official plumes.lo: 57.5
+   detection.column 1 (SPIRE 1.0).recall, no gate: all official plumes.n: 42881
+   detection.column 1 (SPIRE 1.0).recall, no gate: all official plumes.point: 58.7
+   detection.column 1 (SPIRE 1.0).recall, no gate: crossing a block edge.clusters: 1232
+   detection.column 1 (SPIRE 1.0).recall, no gate: crossing a block edge.hi: 44.2
+   detection.column 1 (SPIRE 1.0).recall, no gate: crossing a block edge.lo: 40.9
+   detection.column 1 (SPIRE 1.0).recall, no gate: crossing a block edge.n: 4889
+   detection.column 1 (SPIRE 1.0).recall, no gate: crossing a block edge.point: 42.5
+   detection.column 1 (SPIRE 1.0).recall, no gate: inside one block.clusters: 1530
+   detection.column 1 (SPIRE 1.0).recall, no gate: inside one block.hi: 62.0
+   detection.column 1 (SPIRE 1.0).recall, no gate: inside one block.lo: 59.5
+   detection.column 1 (SPIRE 1.0).recall, no gate: inside one block.n: 37992
+   detection.column 1 (SPIRE 1.0).recall, no gate: inside one block.point: 60.7
+   detection.column 1 (SPIRE 1.0).recall, no gate: never-trained blocks.clusters: 96
+   detection.column 1 (SPIRE 1.0).recall, no gate: never-trained blocks.hi: 71.8
+   detection.column 1 (SPIRE 1.0).recall, no gate: never-trained blocks.lo: 57.6
+   detection.column 1 (SPIRE 1.0).recall, no gate: never-trained blocks.n: 1214
+   detection.column 1 (SPIRE 1.0).recall, no gate: never-trained blocks.point: 64.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).F1, gate >= 3.hi: 59.3
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).F1, gate >= 3.lo: 57.9
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).F1, gate >= 3.point: 58.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).F1, no gate.hi: 59.0
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).F1, no gate.lo: 57.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).F1, no gate.point: 58.3
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5)._meta.clusters: 1541
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5)._meta.detections: 51303
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5)._meta.missing_run_plumes: 4
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5)._meta.plumes: 42881
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, gate >= 3.clusters: 1536
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, gate >= 3.hi: 65.0
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, gate >= 3.lo: 62.8
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, gate >= 3.point: 63.9
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate, never-trained blocks.clusters: 96
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate, never-trained blocks.hi: 56.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate, never-trained blocks.lo: 47.3
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate, never-trained blocks.n: 1773
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate, never-trained blocks.point: 51.8
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate.clusters: 1540
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate.hi: 58.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate.lo: 56.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate.n: 51303
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).precision, no gate.point: 57.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: >= 1000 km2.clusters: 562
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: >= 1000 km2.hi: 62.8
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: >= 1000 km2.lo: 56.3
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: >= 1000 km2.n: 1347
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: >= 1000 km2.point: 59.5
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: all official plumes.clusters: 1541
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: all official plumes.hi: 55.3
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: all official plumes.lo: 52.9
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: all official plumes.n: 42881
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, gate >= 3: all official plumes.point: 54.1
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: >= 1000 km2.clusters: 562
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: >= 1000 km2.hi: 65.5
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: >= 1000 km2.lo: 58.8
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: >= 1000 km2.n: 1347
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: >= 1000 km2.point: 62.2
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: all official plumes.clusters: 1541
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: all official plumes.hi: 60.2
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: all official plumes.lo: 57.8
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: all official plumes.n: 42881
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: all official plumes.point: 59.0
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: crossing a block edge.clusters: 1232
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: crossing a block edge.hi: 46.8
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: crossing a block edge.lo: 43.4
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: crossing a block edge.n: 4889
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: crossing a block edge.point: 45.1
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: inside one block.clusters: 1530
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: inside one block.hi: 62.0
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: inside one block.lo: 59.6
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: inside one block.n: 37992
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: inside one block.point: 60.8
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: never-trained blocks.clusters: 96
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: never-trained blocks.hi: 72.1
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: never-trained blocks.lo: 58.0
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: never-trained blocks.n: 1214
+   detection.column 2 (SPIRE 1.1 code, detections above 0.5).recall, no gate: never-trained blocks.point: 65.0
+   detection.column 3 (SPIRE 1.1).F1, gate >= 3.hi: 59.9
+   detection.column 3 (SPIRE 1.1).F1, gate >= 3.lo: 58.6
+   detection.column 3 (SPIRE 1.1).F1, gate >= 3.point: 59.3
+   detection.column 3 (SPIRE 1.1).F1, no gate.hi: 56.5
+   detection.column 3 (SPIRE 1.1).F1, no gate.lo: 55.2
+   detection.column 3 (SPIRE 1.1).F1, no gate.point: 55.9
+   detection.column 3 (SPIRE 1.1)._meta.clusters: 1541
+   detection.column 3 (SPIRE 1.1)._meta.detections: 83890
+   detection.column 3 (SPIRE 1.1)._meta.missing_run_plumes: 4
+   detection.column 3 (SPIRE 1.1)._meta.plumes: 42881
+   detection.column 3 (SPIRE 1.1).precision, gate >= 3.clusters: 1539
+   detection.column 3 (SPIRE 1.1).precision, gate >= 3.hi: 57.5
+   detection.column 3 (SPIRE 1.1).precision, gate >= 3.lo: 55.4
+   detection.column 3 (SPIRE 1.1).precision, gate >= 3.point: 56.4
+   detection.column 3 (SPIRE 1.1).precision, no gate, never-trained blocks.clusters: 96
+   detection.column 3 (SPIRE 1.1).precision, no gate, never-trained blocks.hi: 46.1
+   detection.column 3 (SPIRE 1.1).precision, no gate, never-trained blocks.lo: 37.5
+   detection.column 3 (SPIRE 1.1).precision, no gate, never-trained blocks.n: 2735
+   detection.column 3 (SPIRE 1.1).precision, no gate, never-trained blocks.point: 41.6
+   detection.column 3 (SPIRE 1.1).precision, no gate.clusters: 1540
+   detection.column 3 (SPIRE 1.1).precision, no gate.hi: 47.7
+   detection.column 3 (SPIRE 1.1).precision, no gate.lo: 45.9
+   detection.column 3 (SPIRE 1.1).precision, no gate.n: 83890
+   detection.column 3 (SPIRE 1.1).precision, no gate.point: 46.8
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: >= 1000 km2.clusters: 562
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: >= 1000 km2.hi: 63.9
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: >= 1000 km2.lo: 57.5
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: >= 1000 km2.n: 1347
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: >= 1000 km2.point: 60.7
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: all official plumes.clusters: 1541
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: all official plumes.hi: 63.5
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: all official plumes.lo: 61.3
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: all official plumes.n: 42881
+   detection.column 3 (SPIRE 1.1).recall, gate >= 3: all official plumes.point: 62.4
+   detection.column 3 (SPIRE 1.1).recall, no gate: >= 1000 km2.clusters: 562
+   detection.column 3 (SPIRE 1.1).recall, no gate: >= 1000 km2.hi: 66.9
+   detection.column 3 (SPIRE 1.1).recall, no gate: >= 1000 km2.lo: 60.1
+   detection.column 3 (SPIRE 1.1).recall, no gate: >= 1000 km2.n: 1347
+   detection.column 3 (SPIRE 1.1).recall, no gate: >= 1000 km2.point: 63.5
+   detection.column 3 (SPIRE 1.1).recall, no gate: all official plumes.clusters: 1541
+   detection.column 3 (SPIRE 1.1).recall, no gate: all official plumes.hi: 70.3
+   detection.column 3 (SPIRE 1.1).recall, no gate: all official plumes.lo: 68.2
+   detection.column 3 (SPIRE 1.1).recall, no gate: all official plumes.n: 42881
+   detection.column 3 (SPIRE 1.1).recall, no gate: all official plumes.point: 69.3
+   detection.column 3 (SPIRE 1.1).recall, no gate: crossing a block edge.clusters: 1232
+   detection.column 3 (SPIRE 1.1).recall, no gate: crossing a block edge.hi: 57.5
+   detection.column 3 (SPIRE 1.1).recall, no gate: crossing a block edge.lo: 54.0
+   detection.column 3 (SPIRE 1.1).recall, no gate: crossing a block edge.n: 4889
+   detection.column 3 (SPIRE 1.1).recall, no gate: crossing a block edge.point: 55.8
+   detection.column 3 (SPIRE 1.1).recall, no gate: inside one block.clusters: 1530
+   detection.column 3 (SPIRE 1.1).recall, no gate: inside one block.hi: 72.2
+   detection.column 3 (SPIRE 1.1).recall, no gate: inside one block.lo: 69.9
+   detection.column 3 (SPIRE 1.1).recall, no gate: inside one block.n: 37992
+   detection.column 3 (SPIRE 1.1).recall, no gate: inside one block.point: 71.0
+   detection.column 3 (SPIRE 1.1).recall, no gate: never-trained blocks.clusters: 96
+   detection.column 3 (SPIRE 1.1).recall, no gate: never-trained blocks.hi: 79.5
+   detection.column 3 (SPIRE 1.1).recall, no gate: never-trained blocks.lo: 66.2
+   detection.column 3 (SPIRE 1.1).recall, no gate: never-trained blocks.n: 1214
+   detection.column 3 (SPIRE 1.1).recall, no gate: never-trained blocks.point: 72.7
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.bias_m.hi: 31.255
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.bias_m.lo: 24.8499
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.bias_m.point: 27.8925
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.clusters: 1530
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.dir_within_15_pct.hi: 85.104
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.dir_within_15_pct.lo: 83.8597
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.dir_within_15_pct.point: 84.5123
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.dir_within_30_pct.hi: 93.7699
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.dir_within_30_pct.lo: 92.9692
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.dir_within_30_pct.point: 93.3787
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.mad_m.hi: 100.6116
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.mad_m.lo: 96.0595
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.mad_m.point: 98.4102
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.n_dir: 28952
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.n_height: 27918
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.within_250m_pct.hi: 82.0637
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.within_250m_pct.lo: 80.6849
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).all matched pairs.within_250m_pct.point: 81.374
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.bias_m.hi: 32.0337
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.bias_m.lo: 25.241
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.bias_m.point: 28.8881
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.clusters: 1530
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.dir_within_15_pct.hi: 85.3311
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.dir_within_15_pct.lo: 84.1312
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.dir_within_15_pct.point: 84.7252
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.dir_within_30_pct.hi: 93.8211
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.dir_within_30_pct.lo: 93.0025
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.dir_within_30_pct.point: 93.4253
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.mad_m.hi: 100.0935
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.mad_m.lo: 95.3549
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.mad_m.point: 97.7271
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.n_dir: 24655
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.n_height: 23738
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.within_250m_pct.hi: 82.1766
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.within_250m_pct.lo: 80.742
+   heights.SPIRE 1.0 (plumes_v2v2c.csv).one per official plume.within_250m_pct.point: 81.4601
+   heights.areav1, added detections that pass the height gate.medae_m.point: 111.4835
+   heights.areav1, all production detections.all matched pairs.clusters: 1533
+   heights.areav1, all production detections.all matched pairs.n_dir: 38530
+   heights.areav1, all production detections.one per official plume.clusters: 1533
+   heights.areav1, all production detections.one per official plume.n_dir: 29107
+   heights.areav1, pairs of the added detections (0.3-0.5).n: 9350
+   heights.areav1, pairs of the added detections (0.3-0.5).n_dir: 9348
+   heights.areav1, pairs of the detections above 0.5.bias_m.point: 27.8087
+   heights.areav1, pairs of the detections above 0.5.n: 29191
+   heights.areav1, pairs of the detections above 0.5.n_dir: 29182
+   heights.pairs above 0.5: SPIRE 1.0 against areav1.n_areav1_ge05: 29191
+   heights.pairs above 0.5: SPIRE 1.0 against areav1.n_areav1_ge05_not_in_v1: 3206
+   heights.pairs above 0.5: SPIRE 1.0 against areav1.n_v1: 28961
+   heights.pairs above 0.5: SPIRE 1.0 against areav1.n_v1_not_in_areav1_ge05: 2976
+   paired_gain.1-2k km2.gain_hi: 3.1
+   paired_gain.1-2k km2.gain_lo: 1.2
+   paired_gain.1-2k km2.gain_pct: 2.1
+   paired_gain.1-2k km2.gained: 18
+   paired_gain.1-2k km2.lost: 0
+   paired_gain.1-2k km2.n: 849
+   paired_gain.1-2k km2.new: 622
+   paired_gain.1-2k km2.new_gated_pct: 70.2
+   paired_gain.1-2k km2.new_pct: 73.3
+   paired_gain.1-2k km2.old: 604
+   paired_gain.1-2k km2.old_pct: 71.1
+   paired_gain.100-200 km2.gain_hi: 10.0
+   paired_gain.100-200 km2.gain_lo: 8.7
+   paired_gain.100-200 km2.gain_pct: 9.3
+   paired_gain.100-200 km2.gained: 899
+   paired_gain.100-200 km2.lost: 0
+   paired_gain.100-200 km2.n: 9620
+   paired_gain.100-200 km2.new: 7494
+   paired_gain.100-200 km2.new_gated_pct: 71.4
+   paired_gain.100-200 km2.new_pct: 77.9
+   paired_gain.100-200 km2.old: 6595
+   paired_gain.100-200 km2.old_pct: 68.6
+   paired_gain.200-500 km2.gain_hi: 7.9
+   paired_gain.200-500 km2.gain_lo: 6.6
+   paired_gain.200-500 km2.gain_pct: 7.3
+   paired_gain.200-500 km2.gained: 485
+   paired_gain.200-500 km2.lost: 0
+   paired_gain.200-500 km2.n: 6666
+   paired_gain.200-500 km2.new: 5355
+   paired_gain.200-500 km2.new_gated_pct: 76.3
+   paired_gain.200-500 km2.new_pct: 80.3
+   paired_gain.200-500 km2.old: 4870
+   paired_gain.200-500 km2.old_pct: 73.1
+   paired_gain.50-100 km2.gain_hi: 12.1
+   paired_gain.50-100 km2.gain_lo: 10.8
+   paired_gain.50-100 km2.gain_pct: 11.5
+   paired_gain.50-100 km2.gained: 1251
+   paired_gain.50-100 km2.lost: 0
+   paired_gain.50-100 km2.n: 10892
+   paired_gain.50-100 km2.new: 7764
+   paired_gain.50-100 km2.new_gated_pct: 63.0
+   paired_gain.50-100 km2.new_pct: 71.3
+   paired_gain.50-100 km2.old: 6513
+   paired_gain.50-100 km2.old_pct: 59.8
+   paired_gain.500-1k km2.gain_hi: 6.6
+   paired_gain.500-1k km2.gain_lo: 4.7
+   paired_gain.500-1k km2.gain_pct: 5.6
+   paired_gain.500-1k km2.gained: 122
+   paired_gain.500-1k km2.lost: 0
+   paired_gain.500-1k km2.n: 2160
+   paired_gain.500-1k km2.new: 1660
+   paired_gain.500-1k km2.new_gated_pct: 73.3
+   paired_gain.500-1k km2.new_pct: 76.9
+   paired_gain.500-1k km2.old: 1538
+   paired_gain.500-1k km2.old_pct: 71.2
+   paired_gain.<50 km2.gain_hi: 15.3
+   paired_gain.<50 km2.gain_lo: 13.9
+   paired_gain.<50 km2.gain_pct: 14.6
+   paired_gain.<50 km2.gained: 1778
+   paired_gain.<50 km2.lost: 0
+   paired_gain.<50 km2.n: 12197
+   paired_gain.<50 km2.new: 6582
+   paired_gain.<50 km2.new_gated_pct: 45.4
+   paired_gain.<50 km2.new_pct: 54.0
+   paired_gain.<50 km2.old: 4804
+   paired_gain.<50 km2.old_pct: 39.4
+   paired_gain.>2k km2.gain_hi: 0.0
+   paired_gain.>2k km2.gain_lo: 0.0
+   paired_gain.>2k km2.gain_pct: 0.0
+   paired_gain.>2k km2.gained: 0
+   paired_gain.>2k km2.lost: 0
+   paired_gain.>2k km2.n: 497
+   paired_gain.>2k km2.new: 233
+   paired_gain.>2k km2.new_gated_pct: 44.3
+   paired_gain.>2k km2.new_pct: 46.9
+   paired_gain.>2k km2.old: 233
+   paired_gain.>2k km2.old_pct: 46.9
+   paired_gain.all official plumes.gain_hi: 11.0
+   paired_gain.all official plumes.gain_lo: 10.2
+   paired_gain.all official plumes.gain_pct: 10.6
+   paired_gain.all official plumes.gained: 4553
+   paired_gain.all official plumes.lost: 0
+   paired_gain.all official plumes.n: 42881
+   paired_gain.all official plumes.new: 29710
+   paired_gain.all official plumes.new_gated_pct: 62.4
+   paired_gain.all official plumes.new_pct: 69.3
+   paired_gain.all official plumes.old: 25157
+   paired_gain.all official plumes.old_pct: 58.7
+   paired_gain.crossing a block edge.gain_hi: 14.3
+   paired_gain.crossing a block edge.gain_lo: 12.3
+   paired_gain.crossing a block edge.gain_pct: 13.2
+   paired_gain.crossing a block edge.gained: 647
+   paired_gain.crossing a block edge.lost: 0
+   paired_gain.crossing a block edge.n: 4889
+   paired_gain.crossing a block edge.new: 2726
+   paired_gain.crossing a block edge.new_pct: 55.8
+   paired_gain.crossing a block edge.old: 2079
+   paired_gain.crossing a block edge.old_pct: 42.5
+   paired_gain.inside one block.gain_hi: 10.7
+   paired_gain.inside one block.gain_lo: 9.9
+   paired_gain.inside one block.gain_pct: 10.3
+   paired_gain.inside one block.gained: 3906
+   paired_gain.inside one block.lost: 0
+   paired_gain.inside one block.n: 37992
+   paired_gain.inside one block.new: 26984
+   paired_gain.inside one block.new_gated_pct: 64.6
+   paired_gain.inside one block.new_pct: 71.0
+   paired_gain.inside one block.old: 23078
+   paired_gain.inside one block.old_pct: 60.7
+   paired_gain.split test.gain_hi: 10.0
+   paired_gain.split test.gain_lo: 6.1
+   paired_gain.split test.gain_pct: 8.1
+   paired_gain.split test.gained: 98
+   paired_gain.split test.lost: 0
+   paired_gain.split test.n: 1214
+   paired_gain.split test.new: 882
+   paired_gain.split test.new_gated_pct: 69.9
+   paired_gain.split test.new_pct: 72.7
+   paired_gain.split test.old: 784
+   paired_gain.split test.old_pct: 64.6
+   paired_gain.split train.gain_hi: 11.1
+   paired_gain.split train.gain_lo: 10.3
+   paired_gain.split train.gain_pct: 10.7
+   paired_gain.split train.gained: 4103
+   paired_gain.split train.lost: 0
+   paired_gain.split train.n: 38331
+   paired_gain.split train.new: 26503
+   paired_gain.split train.new_gated_pct: 62.1
+   paired_gain.split train.new_pct: 69.1
+   paired_gain.split train.old: 22400
+   paired_gain.split train.old_pct: 58.4
+   paired_gain.split val.gain_hi: 11.8
+   paired_gain.split val.gain_lo: 9.3
+   paired_gain.split val.gain_pct: 10.6
+   paired_gain.split val.gained: 352
+   paired_gain.split val.lost: 0
+   paired_gain.split val.n: 3336
+   paired_gain.split val.new: 2325
+   paired_gain.split val.new_gated_pct: 63.3
+   paired_gain.split val.new_pct: 69.7
+   paired_gain.split val.old: 1973
+   paired_gain.split val.old_pct: 59.1
+   per_plume.above 0.5 against SPIRE 1.0: plumes with a different outcome: 139
+   per_plume.all.all.gained: 4553
+   per_plume.all.all.lost: 0
+   per_plume.all.all.n: 42881
+   per_plume.all.all.new_found: 29710
+   per_plume.all.all.new_pct: 69.3
+   per_plume.all.all.v1_found: 25157
+   per_plume.all.all.v1_pct: 58.7
+   per_plume.block split.test.gained: 98
+   per_plume.block split.test.lost: 0
+   per_plume.block split.test.n: 1214
+   per_plume.block split.test.new_found: 882
+   per_plume.block split.test.new_pct: 72.7
+   per_plume.block split.test.v1_found: 784
+   per_plume.block split.test.v1_pct: 64.6
+   per_plume.block split.train.gained: 4103
+   per_plume.block split.train.lost: 0
+   per_plume.block split.train.n: 38331
+   per_plume.block split.train.new_found: 26503
+   per_plume.block split.train.new_pct: 69.1
+   per_plume.block split.train.v1_found: 22400
+   per_plume.block split.train.v1_pct: 58.4
+   per_plume.block split.val.gained: 352
+   per_plume.block split.val.lost: 0
+   per_plume.block split.val.n: 3336
+   per_plume.block split.val.new_found: 2325
+   per_plume.block split.val.new_pct: 69.7
+   per_plume.block split.val.v1_found: 1973
+   per_plume.block split.val.v1_pct: 59.1
+   per_plume.cross table SPIRE 1.0 (rows) x new point (columns).found.found: 25157
+   per_plume.cross table SPIRE 1.0 (rows) x new point (columns).found.missed: 0
+   per_plume.cross table SPIRE 1.0 (rows) x new point (columns).missed.found: 4553
+   per_plume.cross table SPIRE 1.0 (rows) x new point (columns).missed.missed: 13171
+   per_plume.crossing a block edge.False.gained: 3906
+   per_plume.crossing a block edge.False.lost: 0
+   per_plume.crossing a block edge.False.n: 37992
+   per_plume.crossing a block edge.False.new_found: 26984
+   per_plume.crossing a block edge.False.new_pct: 71.0
+   per_plume.crossing a block edge.False.v1_found: 23078
+   per_plume.crossing a block edge.False.v1_pct: 60.7
+   per_plume.crossing a block edge.True.gained: 647
+   per_plume.crossing a block edge.True.lost: 0
+   per_plume.crossing a block edge.True.n: 4889
+   per_plume.crossing a block edge.True.new_found: 2726
+   per_plume.crossing a block edge.True.new_pct: 55.8
+   per_plume.crossing a block edge.True.v1_found: 2079
+   per_plume.crossing a block edge.True.v1_pct: 42.5
+   per_plume.gated (>= 3 heights), all plumes.new_pct: 62.4
+   per_plume.gated (>= 3 heights), all plumes.v1_found: 23201
+   per_plume.gated (>= 3 heights), all plumes.v1_pct: 54.1
+   per_plume.official area, km2.1-2k.gained: 18
+   per_plume.official area, km2.1-2k.lost: 0
+   per_plume.official area, km2.1-2k.n: 849
+   per_plume.official area, km2.1-2k.new_found: 622
+   per_plume.official area, km2.1-2k.new_pct: 73.3
+   per_plume.official area, km2.1-2k.v1_found: 604
+   per_plume.official area, km2.1-2k.v1_pct: 71.1
+   per_plume.official area, km2.100-200.gained: 899
+   per_plume.official area, km2.100-200.lost: 0
+   per_plume.official area, km2.100-200.n: 9620
+   per_plume.official area, km2.100-200.new_found: 7494
+   per_plume.official area, km2.100-200.new_pct: 77.9
+   per_plume.official area, km2.100-200.v1_found: 6595
+   per_plume.official area, km2.100-200.v1_pct: 68.6
+   per_plume.official area, km2.200-500.gained: 485
+   per_plume.official area, km2.200-500.lost: 0
+   per_plume.official area, km2.200-500.n: 6666
+   per_plume.official area, km2.200-500.new_found: 5355
+   per_plume.official area, km2.200-500.new_pct: 80.3
+   per_plume.official area, km2.200-500.v1_found: 4870
+   per_plume.official area, km2.200-500.v1_pct: 73.1
+   per_plume.official area, km2.50-100.gained: 1251
+   per_plume.official area, km2.50-100.lost: 0
+   per_plume.official area, km2.50-100.n: 10892
+   per_plume.official area, km2.50-100.new_found: 7764
+   per_plume.official area, km2.50-100.new_pct: 71.3
+   per_plume.official area, km2.50-100.v1_found: 6513
+   per_plume.official area, km2.50-100.v1_pct: 59.8
+   per_plume.official area, km2.500-1k.gained: 122
+   per_plume.official area, km2.500-1k.lost: 0
+   per_plume.official area, km2.500-1k.n: 2160
+   per_plume.official area, km2.500-1k.new_found: 1660
+   per_plume.official area, km2.500-1k.new_pct: 76.9
+   per_plume.official area, km2.500-1k.v1_found: 1538
+   per_plume.official area, km2.500-1k.v1_pct: 71.2
+   per_plume.official area, km2.<50.gained: 1778
+   per_plume.official area, km2.<50.lost: 0
+   per_plume.official area, km2.<50.n: 12197
+   per_plume.official area, km2.<50.new_found: 6582
+   per_plume.official area, km2.<50.new_pct: 54.0
+   per_plume.official area, km2.<50.v1_found: 4804
+   per_plume.official area, km2.<50.v1_pct: 39.4
+   per_plume.official area, km2.>2k.gained: 0
+   per_plume.official area, km2.>2k.lost: 0
+   per_plume.official area, km2.>2k.n: 497
+   per_plume.official area, km2.>2k.new_found: 233
+   per_plume.official area, km2.>2k.new_pct: 46.9
+   per_plume.official area, km2.>2k.v1_found: 233
+   per_plume.official area, km2.>2k.v1_pct: 46.9
+   per_plume.plumes: 42881
+   per_plume.plumes missing from a table (merge is inner): 0
+   resamples: 2000
+   score_boundary.added: 74
+   score_boundary.of_which_spire_1_0: 82
+   score_boundary.pairs_moved_to_added: 20
+   score_boundary.stored_score_0p500: 156
+   seconds: 27.7
+   seed: 20261130

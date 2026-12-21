@@ -1,0 +1,25 @@
+Clean-room checks of the release code of v1.1 (2026-12-21)
+
+The release code was run from an empty working directory (PYTHONPATH = the code directory of the package, nothing else)
+on blocks whose archived product rows exist, and its output was compared with the archive.  Comparison script:
+cleanroom2/compare_files.py and cleanroom/compare_rows.py of the authors' log directory (filecmp, not shallow).
+
+1. Every output file.  20 library blocks whose list of fires is the same under both fire rules, run with the archived rule
+   (auto_rcnn.py --product --tau 0.3 --area-tau 0.3/0.5 --area-cut 500 --gate 3 --fire-prefilter 3.0), 08:50-08:53:
+      blocks: 20; detections (p folders): 180
+      files: 580; byte-identical: 580; different: 0
+      summary.json: 20 of 20 identical once the tag in the stored output paths is replaced and the key fire_prefilter_deg is removed
+   The 580 files are 540 per-detection files (three per detection), 20 block maps and 20 summaries.  The first 560 are
+   byte-identical.  A summary differs only in the output directory stored in its file paths and in one key,
+   fire_prefilter_deg, that the code writes since the fire rule became a parameter.
+      rows: 20 of 20 identical in every field except the output directory and the run time
+2. Sixteen of the blocks that were run again for the fire-selection correction (10 library, 6 neighbouring; tags v11fx,
+   v11fxnb), run from the package with the corrected rule, 06:46-06:51:
+      16 of 16 rows identical in every field except the output directory and the run time (107 detections)
+3. verify_release.sh (07:56), step 7, on another sample of 20 blocks with at least three detections whose fire list does
+   not change (seed 20261221):
+      OK   rows identical to the archive in every field except the output directory and the run time: 20 of 20
+      OK   per-detection output files byte-identical to the archive: 170 of 170
+   Step 7 compares, per detection, the MINX input file Plumes_<block>.txt with the archive; check 1 compares every file.
+
+The outputs of the check runs were removed after the comparisons.
