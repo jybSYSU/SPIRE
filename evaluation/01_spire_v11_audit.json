@@ -398,120 +398,280 @@
     "tolerance_km": 0.05,
     "dist_km_range": "(0, 5]",
     "rule": "dominant",
+    "unit": "block",
     "automatic_all_available": {
-      "n_events": 6,
-      "events": [
-        "E06",
-        "E17",
-        "E18",
-        "E20",
-        "E24",
-        "E25"
+      "n_blocks": 5,
+      "blocks": [
+        "O098629-B036",
+        "O099109-B034",
+        "O099124-B035",
+        "O099182-B034",
+        "O099342-B034"
       ],
       "pooled_inside": 94,
       "pooled_n": 139,
       "pooled_pct": 67.6,
-      "per_event_eq_pct": 76.7,
-      "per_event": {
-        "E06": {
+      "per_block_eq_pct": 78.3,
+      "per_block": {
+        "O098629-B036": {
           "inside": 16,
           "n": 39,
-          "pct": 41.0
+          "pct": 41.0,
+          "events": [
+            "E06"
+          ]
         },
-        "E17": {
+        "O099109-B034": {
           "inside": 13,
           "n": 14,
-          "pct": 92.9
+          "pct": 92.9,
+          "events": [
+            "E17"
+          ]
         },
-        "E18": {
+        "O099124-B035": {
           "inside": 8,
           "n": 9,
-          "pct": 88.9
+          "pct": 88.9,
+          "events": [
+            "E18"
+          ]
         },
-        "E20": {
+        "O099182-B034": {
           "inside": 13,
           "n": 13,
-          "pct": 100.0
+          "pct": 100.0,
+          "events": [
+            "E20"
+          ]
         },
-        "E24": {
-          "inside": 21,
-          "n": 32,
-          "pct": 65.6
-        },
-        "E25": {
-          "inside": 23,
-          "n": 32,
-          "pct": 71.9
+        "O099342-B034": {
+          "inside": 44,
+          "n": 64,
+          "pct": 68.8,
+          "events": [
+            "E24",
+            "E25"
+          ]
         }
       }
     },
     "official_all_available": {
-      "n_events": 6,
-      "events": [
-        "E11",
-        "E17",
-        "E18",
-        "E20",
-        "E24",
-        "E25"
+      "n_blocks": 5,
+      "blocks": [
+        "O098851-B035",
+        "O099109-B034",
+        "O099124-B035",
+        "O099182-B034",
+        "O099342-B034"
       ],
       "pooled_inside": 212,
       "pooled_n": 233,
       "pooled_pct": 91.0,
-      "per_event_eq_pct": 91.0,
-      "per_event": {
-        "E11": {
+      "per_block_eq_pct": 91.0,
+      "per_block": {
+        "O098851-B035": {
           "inside": 56,
           "n": 65,
-          "pct": 86.2
+          "pct": 86.2,
+          "events": [
+            "E11"
+          ]
         },
-        "E17": {
+        "O099109-B034": {
           "inside": 32,
           "n": 36,
-          "pct": 88.9
+          "pct": 88.9,
+          "events": [
+            "E17"
+          ]
         },
-        "E18": {
+        "O099124-B035": {
           "inside": 15,
           "n": 17,
-          "pct": 88.2
+          "pct": 88.2,
+          "events": [
+            "E18"
+          ]
         },
-        "E20": {
+        "O099182-B034": {
           "inside": 44,
           "n": 44,
-          "pct": 100.0
+          "pct": 100.0,
+          "events": [
+            "E20"
+          ]
         },
-        "E24": {
-          "inside": 29,
-          "n": 32,
-          "pct": 90.6
-        },
-        "E25": {
-          "inside": 36,
-          "n": 39,
-          "pct": 92.3
+        "O099342-B034": {
+          "inside": 65,
+          "n": 71,
+          "pct": 91.5,
+          "events": [
+            "E24",
+            "E25"
+          ]
         }
       }
     },
-    "shared_events": [
-      "E17",
-      "E18",
-      "E20",
-      "E24",
-      "E25"
+    "shared_blocks": [
+      "O099109-B034",
+      "O099124-B035",
+      "O099182-B034",
+      "O099342-B034"
     ],
-    "automatic_shared_5": {
-      "n_events": 5,
+    "automatic_shared": {
+      "n_blocks": 4,
       "pooled_inside": 78,
       "pooled_n": 100,
       "pooled_pct": 78.0,
-      "per_event_eq_pct": 83.8
+      "per_block_eq_pct": 87.6
     },
-    "official_shared_5": {
-      "n_events": 5,
+    "official_shared": {
+      "n_blocks": 4,
       "pooled_inside": 156,
       "pooled_n": 168,
       "pooled_pct": 92.9,
-      "per_event_eq_pct": 92.0
+      "per_block_eq_pct": 92.2
+    },
+    "fixed_threshold": {
+      "tolerance_km": 0.05,
+      "dist_km_range": "(0, 5]",
+      "rule": "dominant",
+      "unit": "block",
+      "automatic_all_available": {
+        "n_blocks": 5,
+        "blocks": [
+          "O098629-B036",
+          "O099109-B034",
+          "O099124-B035",
+          "O099182-B034",
+          "O099342-B034"
+        ],
+        "pooled_inside": 93,
+        "pooled_n": 138,
+        "pooled_pct": 67.4,
+        "per_block_eq_pct": 78.0,
+        "per_block": {
+          "O098629-B036": {
+            "inside": 16,
+            "n": 39,
+            "pct": 41.0,
+            "events": [
+              "E06"
+            ]
+          },
+          "O099109-B034": {
+            "inside": 13,
+            "n": 14,
+            "pct": 92.9,
+            "events": [
+              "E17"
+            ]
+          },
+          "O099124-B035": {
+            "inside": 7,
+            "n": 8,
+            "pct": 87.5,
+            "events": [
+              "E18"
+            ]
+          },
+          "O099182-B034": {
+            "inside": 13,
+            "n": 13,
+            "pct": 100.0,
+            "events": [
+              "E20"
+            ]
+          },
+          "O099342-B034": {
+            "inside": 44,
+            "n": 64,
+            "pct": 68.8,
+            "events": [
+              "E24",
+              "E25"
+            ]
+          }
+        }
+      },
+      "official_all_available": {
+        "n_blocks": 5,
+        "blocks": [
+          "O098851-B035",
+          "O099109-B034",
+          "O099124-B035",
+          "O099182-B034",
+          "O099342-B034"
+        ],
+        "pooled_inside": 212,
+        "pooled_n": 233,
+        "pooled_pct": 91.0,
+        "per_block_eq_pct": 91.0,
+        "per_block": {
+          "O098851-B035": {
+            "inside": 56,
+            "n": 65,
+            "pct": 86.2,
+            "events": [
+              "E11"
+            ]
+          },
+          "O099109-B034": {
+            "inside": 32,
+            "n": 36,
+            "pct": 88.9,
+            "events": [
+              "E17"
+            ]
+          },
+          "O099124-B035": {
+            "inside": 15,
+            "n": 17,
+            "pct": 88.2,
+            "events": [
+              "E18"
+            ]
+          },
+          "O099182-B034": {
+            "inside": 44,
+            "n": 44,
+            "pct": 100.0,
+            "events": [
+              "E20"
+            ]
+          },
+          "O099342-B034": {
+            "inside": 65,
+            "n": 71,
+            "pct": 91.5,
+            "events": [
+              "E24",
+              "E25"
+            ]
+          }
+        }
+      },
+      "shared_blocks": [
+        "O099109-B034",
+        "O099124-B035",
+        "O099182-B034",
+        "O099342-B034"
+      ],
+      "automatic_shared": {
+        "n_blocks": 4,
+        "pooled_inside": 77,
+        "pooled_n": 99,
+        "pooled_pct": 77.8,
+        "per_block_eq_pct": 87.3
+      },
+      "official_shared": {
+        "n_blocks": 4,
+        "pooled_inside": 156,
+        "pooled_n": 168,
+        "pooled_pct": 92.9,
+        "per_block_eq_pct": 92.2
+      }
     },
     "track_digitised_22_blocks": {
       "v1_0": {

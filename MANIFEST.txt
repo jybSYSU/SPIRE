@@ -2,7 +2,7 @@ sha256  path  size
 c089a07bdd340a77ac5759ab1814b2bc10c11d8992542251fc74956020f83f49  .gitignore  308 bytes
 742fe97764a0def270aba46453b87a087ec85543c86ca02da481981bd0ec16a7  LICENSE  1,631 bytes
 727bce0c4387e187b378645f84e4946b4c8deaac9f11ec9a21ece2003886ce0c  NOTICE.md  270 bytes
-43b548f76da7772a8697e4c10a083fc3942ef9ce30f60fade207f27a78bc6363  README.md  27,100 bytes
+61bb5e4b1d8aff7ad454c46ff2ae5b701663bce115ca46ef572d062929254324  README.md  27,264 bytes
 9e3a6a40c33d6a34cd24e54e6c49ff10429ad5dd5691be1c64f73cb4a0e8e1ee  code/area_threshold_check.py  4,202 bytes
 4632a3925b9cd70e8c5f62d11cceb395c6d83d37cf4682c4e1e1598ccc5128d6  code/areav1_gate_audit.py  35,674 bytes
 03544d4057d5432e2b4313f53962062fbd932198c61a049dc80d76f082398067  code/audit_gallery.py  11,372 bytes
@@ -84,7 +84,7 @@ ab3ee314a3e8e22646b4470269772074f42ea4829312d8731a162d1ecc90a189  code/product_v
 1fa7a350bc9487cead6f19237bbe19de935de73a71fda6bc23aad3c88f71ea71  code/terra_blocks.py  18,840 bytes
 be44d705ddc7f8bb5646aaff2cc6e5fe473b4c3c87774f35c8aa449e4562d9ec  code/test_minx_file_writer.py  2,891 bytes
 f5f4f3d407680637f39d886e4dc885aa87337ab13856b42a22d0180f10389e6b  code/verifier.py  4,283 bytes
-00a611a1f3f5b0d39cd50ff01c822964b5e7503ff48a9f2e9f10bf8c4a02b57f  evaluation/01_spire_v11_audit.json  53,378 bytes
+f4753b71e29da3e84050c03607a747f50745cc131248d923d0c94c24581484ef  evaluation/01_spire_v11_audit.json  57,071 bytes
 d6a89d2c05c2a6c23b01343c96d8a362d36fc70ed79abfb23ebc31811d38529e  evaluation/01_spire_v1_audit.json  7,953 bytes
 ece5e75086392ea3854e2d80067792b5b68dbd995cb0de7e5bd951d389bc2aeb  evaluation/README.md  12,429 bytes
 02aa640a317dff415550c1994cf4b5ee770cd3af51bde9a345e96e1b3a70eb04  evaluation/answers_user_score.txt  1,144 bytes
