@@ -2288,5 +2288,1540 @@
     "ledger_by_split": true,
     "ledger_train_share_pct": true,
     "fourgroup": true
+  },
+  "caliop_all_crossed_blocks": {
+    "lib1718": {
+      "events": "calipso_crossings_lib1718_complete.csv",
+      "blocks": 1887,
+      "profiles": 58188,
+      "gap_min": {
+        "min": 16.4,
+        "median": 18.1,
+        "max": 19.9
+      },
+      "years": {
+        "2017": 792,
+        "2018": 1095
+      },
+      "blocks_run": {
+        "calx17": 1510
+      },
+      "blocks_run_total": 1510,
+      "along_track": {
+        "buffer_0": {
+          "blocks": 1887,
+          "profiles": 58188,
+          "digitised": {
+            "blocks": 56,
+            "profiles": 1493,
+            "smoke": {
+              "n": 74,
+              "inside_chain": 11,
+              "inside_gated": 8,
+              "n_with_official": 74,
+              "inside_official": 4,
+              "inside_chain_pct": 14.9,
+              "inside_official_pct": 5.4
+            },
+            "other aerosol": {
+              "n": 68,
+              "inside_chain": 16,
+              "inside_gated": 15,
+              "n_with_official": 68,
+              "inside_official": 1
+            },
+            "thin aerosol": {
+              "n": 501,
+              "inside_chain": 9,
+              "inside_gated": 5,
+              "n_with_official": 501,
+              "inside_official": 3
+            },
+            "cloud only": {
+              "n": 384,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 384,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 466,
+              "inside_chain": 5,
+              "inside_gated": 5,
+              "n_with_official": 466,
+              "inside_official": 2
+            }
+          },
+          "other": {
+            "blocks": 1831,
+            "profiles": 56695,
+            "smoke": {
+              "n": 1093,
+              "inside_chain": 4,
+              "inside_gated": 2,
+              "n_with_official": 0,
+              "inside_official": 0,
+              "inside_chain_pct": 0.4
+            },
+            "other aerosol": {
+              "n": 769,
+              "inside_chain": 3,
+              "inside_gated": 1,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 8857,
+              "inside_chain": 11,
+              "inside_gated": 2,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "cloud only": {
+              "n": 34452,
+              "inside_chain": 11,
+              "inside_gated": 4,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 11518,
+              "inside_chain": 11,
+              "inside_gated": 1,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "blind": {
+              "n": 6,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0
+            }
+          },
+          "profiles_inside_a_detection_by_class": {
+            "smoke": 15,
+            "other aerosol": 19,
+            "thin aerosol": 20,
+            "cloud only": 11,
+            "clear": 16,
+            "blind": 0
+          },
+          "profiles_inside_a_detection": 81,
+          "lidar_class_of_the_profiles_inside_a_detection_pct": {
+            "smoke": 18.5,
+            "other aerosol": 23.5,
+            "thin aerosol": 24.7,
+            "cloud only": 13.6,
+            "clear": 19.8,
+            "blind": 0.0
+          }
+        },
+        "buffer_10px": {
+          "blocks": 1887,
+          "profiles": 58188,
+          "digitised": {
+            "blocks": 56,
+            "profiles": 1493,
+            "smoke": {
+              "n": 74,
+              "inside_chain": 19,
+              "inside_gated": 13,
+              "n_with_official": 74,
+              "inside_official": 8,
+              "inside_chain_pct": 25.7,
+              "inside_official_pct": 10.8
+            },
+            "other aerosol": {
+              "n": 68,
+              "inside_chain": 21,
+              "inside_gated": 19,
+              "n_with_official": 68,
+              "inside_official": 2
+            },
+            "thin aerosol": {
+              "n": 501,
+              "inside_chain": 16,
+              "inside_gated": 10,
+              "n_with_official": 501,
+              "inside_official": 4
+            },
+            "cloud only": {
+              "n": 384,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 384,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 466,
+              "inside_chain": 9,
+              "inside_gated": 9,
+              "n_with_official": 466,
+              "inside_official": 2
+            }
+          },
+          "other": {
+            "blocks": 1831,
+            "profiles": 56695,
+            "smoke": {
+              "n": 1093,
+              "inside_chain": 6,
+              "inside_gated": 3,
+              "n_with_official": 0,
+              "inside_official": 0,
+              "inside_chain_pct": 0.5
+            },
+            "other aerosol": {
+              "n": 769,
+              "inside_chain": 6,
+              "inside_gated": 3,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 8857,
+              "inside_chain": 19,
+              "inside_gated": 5,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "cloud only": {
+              "n": 34452,
+              "inside_chain": 26,
+              "inside_gated": 11,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 11518,
+              "inside_chain": 21,
+              "inside_gated": 3,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "blind": {
+              "n": 6,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0
+            }
+          },
+          "profiles_inside_a_detection_by_class": {
+            "smoke": 25,
+            "other aerosol": 27,
+            "thin aerosol": 35,
+            "cloud only": 26,
+            "clear": 30,
+            "blind": 0
+          },
+          "profiles_inside_a_detection": 143,
+          "lidar_class_of_the_profiles_inside_a_detection_pct": {
+            "smoke": 17.5,
+            "other aerosol": 18.9,
+            "thin aerosol": 24.5,
+            "cloud only": 18.2,
+            "clear": 21.0,
+            "blind": 0.0
+          }
+        }
+      },
+      "across_track": {
+        "tolerance_km": 0.05,
+        "dist_km_range": "(0, 5]",
+        "rule": "dominant",
+        "unit": "block",
+        "intersections": {
+          "automatic": 7,
+          "official": 5,
+          "shared": 4
+        },
+        "per_block": {
+          "O098629-B036": {
+            "automatic": {
+              "inside": 16,
+              "n": 39,
+              "pct": 41.0
+            },
+            "class": "digitised"
+          },
+          "O099109-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 14,
+              "pct": 92.9
+            },
+            "official": {
+              "inside": 32,
+              "n": 36,
+              "pct": 88.9
+            },
+            "class": "digitised"
+          },
+          "O099124-B035": {
+            "automatic": {
+              "inside": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "official": {
+              "inside": 15,
+              "n": 17,
+              "pct": 88.2
+            },
+            "class": "digitised"
+          },
+          "O099182-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 13,
+              "pct": 100.0
+            },
+            "official": {
+              "inside": 44,
+              "n": 44,
+              "pct": 100.0
+            },
+            "class": "digitised"
+          },
+          "O099342-B034": {
+            "automatic": {
+              "inside": 44,
+              "n": 64,
+              "pct": 68.8
+            },
+            "official": {
+              "inside": 65,
+              "n": 71,
+              "pct": 91.5
+            },
+            "class": "digitised"
+          },
+          "O098851-B035": {
+            "official": {
+              "inside": 56,
+              "n": 65,
+              "pct": 86.2
+            },
+            "class": "digitised"
+          },
+          "O098324-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 5,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O098404-B034": {
+            "automatic": {
+              "inside": 2,
+              "n": 2,
+              "pct": 100.0
+            },
+            "class": "other"
+          }
+        },
+        "automatic_shared": {
+          "blocks": 4,
+          "pooled_inside": 78,
+          "pooled_n": 100,
+          "pooled_pct": 78.0
+        },
+        "automatic_all": {
+          "blocks": 7,
+          "pooled_inside": 96,
+          "pooled_n": 146,
+          "pooled_pct": 65.8
+        },
+        "official_shared": {
+          "blocks": 4,
+          "pooled_inside": 156,
+          "pooled_n": 168,
+          "pooled_pct": 92.9
+        },
+        "official_all": {
+          "blocks": 5,
+          "pooled_inside": 212,
+          "pooled_n": 233,
+          "pooled_pct": 91.0
+        },
+        "automatic_without_official": {
+          "blocks": 3,
+          "pooled_inside": 18,
+          "pooled_n": 46,
+          "pooled_pct": 39.1
+        },
+        "blocks_of_the_audit": 6,
+        "blocks_added": 2
+      }
+    },
+    "lib0811": {
+      "events": "calipso_crossings_lib0811_complete.csv",
+      "blocks": 5092,
+      "profiles": 148713,
+      "gap_min": {
+        "min": 17.7,
+        "median": 19.3,
+        "max": 20.0
+      },
+      "years": {
+        "2008": 2143,
+        "2010": 963,
+        "2011": 1986
+      },
+      "blocks_run": {
+        "calx08": 5020
+      },
+      "blocks_run_total": 5020,
+      "along_track": {
+        "buffer_0": {
+          "blocks": 5092,
+          "profiles": 148713,
+          "digitised": {
+            "blocks": 29,
+            "profiles": 623,
+            "smoke": {
+              "n": 43,
+              "inside_chain": 1,
+              "inside_gated": 1,
+              "n_with_official": 43,
+              "inside_official": 1,
+              "inside_chain_pct": 2.3,
+              "inside_official_pct": 2.3
+            },
+            "other aerosol": {
+              "n": 3,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 3,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 265,
+              "inside_chain": 2,
+              "inside_gated": 2,
+              "n_with_official": 265,
+              "inside_official": 2
+            },
+            "cloud only": {
+              "n": 158,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 158,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 154,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 154,
+              "inside_official": 0
+            }
+          },
+          "other": {
+            "blocks": 5063,
+            "profiles": 148090,
+            "smoke": {
+              "n": 1381,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0,
+              "inside_chain_pct": 0.0
+            },
+            "other aerosol": {
+              "n": 1657,
+              "inside_chain": 1,
+              "inside_gated": 1,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 24107,
+              "inside_chain": 14,
+              "inside_gated": 3,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "cloud only": {
+              "n": 91476,
+              "inside_chain": 29,
+              "inside_gated": 25,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 29451,
+              "inside_chain": 12,
+              "inside_gated": 3,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "blind": {
+              "n": 18,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0
+            }
+          },
+          "profiles_inside_a_detection_by_class": {
+            "smoke": 1,
+            "other aerosol": 1,
+            "thin aerosol": 16,
+            "cloud only": 29,
+            "clear": 12,
+            "blind": 0
+          },
+          "profiles_inside_a_detection": 59,
+          "lidar_class_of_the_profiles_inside_a_detection_pct": {
+            "smoke": 1.7,
+            "other aerosol": 1.7,
+            "thin aerosol": 27.1,
+            "cloud only": 49.2,
+            "clear": 20.3,
+            "blind": 0.0
+          }
+        },
+        "buffer_10px": {
+          "blocks": 5092,
+          "profiles": 148713,
+          "digitised": {
+            "blocks": 29,
+            "profiles": 623,
+            "smoke": {
+              "n": 43,
+              "inside_chain": 1,
+              "inside_gated": 1,
+              "n_with_official": 43,
+              "inside_official": 1,
+              "inside_chain_pct": 2.3,
+              "inside_official_pct": 2.3
+            },
+            "other aerosol": {
+              "n": 3,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 3,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 265,
+              "inside_chain": 3,
+              "inside_gated": 3,
+              "n_with_official": 265,
+              "inside_official": 3
+            },
+            "cloud only": {
+              "n": 158,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 158,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 154,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 154,
+              "inside_official": 2
+            }
+          },
+          "other": {
+            "blocks": 5063,
+            "profiles": 148090,
+            "smoke": {
+              "n": 1381,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0,
+              "inside_chain_pct": 0.0
+            },
+            "other aerosol": {
+              "n": 1657,
+              "inside_chain": 2,
+              "inside_gated": 2,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 24107,
+              "inside_chain": 33,
+              "inside_gated": 8,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "cloud only": {
+              "n": 91476,
+              "inside_chain": 59,
+              "inside_gated": 46,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 29451,
+              "inside_chain": 40,
+              "inside_gated": 7,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "blind": {
+              "n": 18,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0
+            }
+          },
+          "profiles_inside_a_detection_by_class": {
+            "smoke": 1,
+            "other aerosol": 2,
+            "thin aerosol": 36,
+            "cloud only": 59,
+            "clear": 40,
+            "blind": 0
+          },
+          "profiles_inside_a_detection": 138,
+          "lidar_class_of_the_profiles_inside_a_detection_pct": {
+            "smoke": 0.7,
+            "other aerosol": 1.4,
+            "thin aerosol": 26.1,
+            "cloud only": 42.8,
+            "clear": 29.0,
+            "blind": 0.0
+          }
+        }
+      },
+      "across_track": {
+        "tolerance_km": 0.05,
+        "dist_km_range": "(0, 5]",
+        "rule": "dominant",
+        "unit": "block",
+        "intersections": {
+          "automatic": 10,
+          "official": 6,
+          "shared": 5
+        },
+        "per_block": {
+          "O098629-B036": {
+            "automatic": {
+              "inside": 16,
+              "n": 39,
+              "pct": 41.0
+            },
+            "class": "digitised"
+          },
+          "O099109-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 14,
+              "pct": 92.9
+            },
+            "official": {
+              "inside": 32,
+              "n": 36,
+              "pct": 88.9
+            },
+            "class": "digitised"
+          },
+          "O099124-B035": {
+            "automatic": {
+              "inside": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "official": {
+              "inside": 15,
+              "n": 17,
+              "pct": 88.2
+            },
+            "class": "digitised"
+          },
+          "O099182-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 13,
+              "pct": 100.0
+            },
+            "official": {
+              "inside": 44,
+              "n": 44,
+              "pct": 100.0
+            },
+            "class": "digitised"
+          },
+          "O099342-B034": {
+            "automatic": {
+              "inside": 44,
+              "n": 64,
+              "pct": 68.8
+            },
+            "official": {
+              "inside": 65,
+              "n": 71,
+              "pct": 91.5
+            },
+            "class": "digitised"
+          },
+          "O098851-B035": {
+            "official": {
+              "inside": 56,
+              "n": 65,
+              "pct": 86.2
+            },
+            "class": "digitised"
+          },
+          "O045266-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O046152-B035": {
+            "automatic": {
+              "inside": 1,
+              "n": 2,
+              "pct": 50.0
+            },
+            "class": "other"
+          },
+          "O056353-B036": {
+            "automatic": {
+              "inside": 3,
+              "n": 4,
+              "pct": 75.0
+            },
+            "official": {
+              "inside": 32,
+              "n": 37,
+              "pct": 86.5
+            },
+            "class": "digitised"
+          },
+          "O056828-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 8,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O057347-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          }
+        },
+        "automatic_shared": {
+          "blocks": 5,
+          "pooled_inside": 81,
+          "pooled_n": 104,
+          "pooled_pct": 77.9
+        },
+        "automatic_all": {
+          "blocks": 10,
+          "pooled_inside": 98,
+          "pooled_n": 155,
+          "pooled_pct": 63.2
+        },
+        "official_shared": {
+          "blocks": 5,
+          "pooled_inside": 188,
+          "pooled_n": 205,
+          "pooled_pct": 91.7
+        },
+        "official_all": {
+          "blocks": 6,
+          "pooled_inside": 244,
+          "pooled_n": 270,
+          "pooled_pct": 90.4
+        },
+        "automatic_without_official": {
+          "blocks": 5,
+          "pooled_inside": 17,
+          "pooled_n": 51,
+          "pooled_pct": 33.3
+        },
+        "blocks_of_the_audit": 6,
+        "blocks_added": 5
+      }
+    },
+    "lib0811g25_complete": {
+      "events": "calipso_crossings_lib0811g25_complete.csv",
+      "blocks": 7433,
+      "profiles": 228507,
+      "gap_min": {
+        "min": 17.7,
+        "median": 19.7,
+        "max": 24.6
+      },
+      "years": {
+        "2008": 2451,
+        "2009": 1494,
+        "2010": 1502,
+        "2011": 1986
+      },
+      "blocks_run": {
+        "calx08": 5020,
+        "calx08b": 2341
+      },
+      "blocks_run_total": 7361,
+      "along_track": {
+        "buffer_0": {
+          "blocks": 7433,
+          "profiles": 228507,
+          "digitised": {
+            "blocks": 29,
+            "profiles": 623,
+            "smoke": {
+              "n": 43,
+              "inside_chain": 1,
+              "inside_gated": 1,
+              "n_with_official": 43,
+              "inside_official": 1,
+              "inside_chain_pct": 2.3,
+              "inside_official_pct": 2.3
+            },
+            "other aerosol": {
+              "n": 3,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 3,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 265,
+              "inside_chain": 2,
+              "inside_gated": 2,
+              "n_with_official": 265,
+              "inside_official": 2
+            },
+            "cloud only": {
+              "n": 158,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 158,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 154,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 154,
+              "inside_official": 0
+            }
+          },
+          "other": {
+            "blocks": 7404,
+            "profiles": 227884,
+            "smoke": {
+              "n": 2087,
+              "inside_chain": 1,
+              "inside_gated": 1,
+              "n_with_official": 0,
+              "inside_official": 0,
+              "inside_chain_pct": 0.0
+            },
+            "other aerosol": {
+              "n": 2314,
+              "inside_chain": 1,
+              "inside_gated": 1,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 40884,
+              "inside_chain": 36,
+              "inside_gated": 14,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "cloud only": {
+              "n": 139686,
+              "inside_chain": 49,
+              "inside_gated": 38,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 42890,
+              "inside_chain": 31,
+              "inside_gated": 8,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "blind": {
+              "n": 23,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0
+            }
+          },
+          "profiles_inside_a_detection_by_class": {
+            "smoke": 2,
+            "other aerosol": 1,
+            "thin aerosol": 38,
+            "cloud only": 49,
+            "clear": 31,
+            "blind": 0
+          },
+          "profiles_inside_a_detection": 121,
+          "lidar_class_of_the_profiles_inside_a_detection_pct": {
+            "smoke": 1.7,
+            "other aerosol": 0.8,
+            "thin aerosol": 31.4,
+            "cloud only": 40.5,
+            "clear": 25.6,
+            "blind": 0.0
+          }
+        },
+        "buffer_10px": {
+          "blocks": 7433,
+          "profiles": 228507,
+          "digitised": {
+            "blocks": 29,
+            "profiles": 623,
+            "smoke": {
+              "n": 43,
+              "inside_chain": 1,
+              "inside_gated": 1,
+              "n_with_official": 43,
+              "inside_official": 1,
+              "inside_chain_pct": 2.3,
+              "inside_official_pct": 2.3
+            },
+            "other aerosol": {
+              "n": 3,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 3,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 265,
+              "inside_chain": 3,
+              "inside_gated": 3,
+              "n_with_official": 265,
+              "inside_official": 3
+            },
+            "cloud only": {
+              "n": 158,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 158,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 154,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 154,
+              "inside_official": 2
+            }
+          },
+          "other": {
+            "blocks": 7404,
+            "profiles": 227884,
+            "smoke": {
+              "n": 2087,
+              "inside_chain": 2,
+              "inside_gated": 1,
+              "n_with_official": 0,
+              "inside_official": 0,
+              "inside_chain_pct": 0.1
+            },
+            "other aerosol": {
+              "n": 2314,
+              "inside_chain": 2,
+              "inside_gated": 2,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "thin aerosol": {
+              "n": 40884,
+              "inside_chain": 72,
+              "inside_gated": 23,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "cloud only": {
+              "n": 139686,
+              "inside_chain": 103,
+              "inside_gated": 75,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "clear": {
+              "n": 42890,
+              "inside_chain": 81,
+              "inside_gated": 20,
+              "n_with_official": 0,
+              "inside_official": 0
+            },
+            "blind": {
+              "n": 23,
+              "inside_chain": 0,
+              "inside_gated": 0,
+              "n_with_official": 0,
+              "inside_official": 0
+            }
+          },
+          "profiles_inside_a_detection_by_class": {
+            "smoke": 3,
+            "other aerosol": 2,
+            "thin aerosol": 75,
+            "cloud only": 103,
+            "clear": 81,
+            "blind": 0
+          },
+          "profiles_inside_a_detection": 264,
+          "lidar_class_of_the_profiles_inside_a_detection_pct": {
+            "smoke": 1.1,
+            "other aerosol": 0.8,
+            "thin aerosol": 28.4,
+            "cloud only": 39.0,
+            "clear": 30.7,
+            "blind": 0.0
+          }
+        }
+      },
+      "across_track": {
+        "tolerance_km": 0.05,
+        "dist_km_range": "(0, 5]",
+        "rule": "dominant",
+        "unit": "block",
+        "intersections": {
+          "automatic": 15,
+          "official": 6,
+          "shared": 5
+        },
+        "per_block": {
+          "O098629-B036": {
+            "automatic": {
+              "inside": 16,
+              "n": 39,
+              "pct": 41.0
+            },
+            "class": "digitised"
+          },
+          "O099109-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 14,
+              "pct": 92.9
+            },
+            "official": {
+              "inside": 32,
+              "n": 36,
+              "pct": 88.9
+            },
+            "class": "digitised"
+          },
+          "O099124-B035": {
+            "automatic": {
+              "inside": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "official": {
+              "inside": 15,
+              "n": 17,
+              "pct": 88.2
+            },
+            "class": "digitised"
+          },
+          "O099182-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 13,
+              "pct": 100.0
+            },
+            "official": {
+              "inside": 44,
+              "n": 44,
+              "pct": 100.0
+            },
+            "class": "digitised"
+          },
+          "O099342-B034": {
+            "automatic": {
+              "inside": 44,
+              "n": 64,
+              "pct": 68.8
+            },
+            "official": {
+              "inside": 65,
+              "n": 71,
+              "pct": 91.5
+            },
+            "class": "digitised"
+          },
+          "O098851-B035": {
+            "official": {
+              "inside": 56,
+              "n": 65,
+              "pct": 86.2
+            },
+            "class": "digitised"
+          },
+          "O045266-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O046152-B035": {
+            "automatic": {
+              "inside": 1,
+              "n": 2,
+              "pct": 50.0
+            },
+            "class": "other"
+          },
+          "O046574-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 23,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O049707-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 11,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O051053-B034": {
+            "automatic": {
+              "inside": 4,
+              "n": 5,
+              "pct": 80.0
+            },
+            "class": "other"
+          },
+          "O051514-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O055202-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 7,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O056353-B036": {
+            "automatic": {
+              "inside": 3,
+              "n": 4,
+              "pct": 75.0
+            },
+            "official": {
+              "inside": 32,
+              "n": 37,
+              "pct": 86.5
+            },
+            "class": "digitised"
+          },
+          "O056828-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 8,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O057347-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          }
+        },
+        "automatic_shared": {
+          "blocks": 5,
+          "pooled_inside": 81,
+          "pooled_n": 104,
+          "pooled_pct": 77.9
+        },
+        "automatic_all": {
+          "blocks": 15,
+          "pooled_inside": 102,
+          "pooled_n": 202,
+          "pooled_pct": 50.5
+        },
+        "official_shared": {
+          "blocks": 5,
+          "pooled_inside": 188,
+          "pooled_n": 205,
+          "pooled_pct": 91.7
+        },
+        "official_all": {
+          "blocks": 6,
+          "pooled_inside": 244,
+          "pooled_n": 270,
+          "pooled_pct": 90.4
+        },
+        "automatic_without_official": {
+          "blocks": 10,
+          "pooled_inside": 21,
+          "pooled_n": 98,
+          "pooled_pct": 21.4
+        },
+        "blocks_of_the_audit": 6,
+        "blocks_added": 10
+      }
+    },
+    "all": {
+      "sets": [
+        "lib1718",
+        "lib0811g25_complete"
+      ],
+      "blocks": 9320,
+      "profiles": 286695,
+      "years": {
+        "2008": 2451,
+        "2009": 1494,
+        "2010": 1502,
+        "2011": 1986,
+        "2017": 792,
+        "2018": 1095
+      },
+      "buffer_0": {
+        "profiles": 286695,
+        "smoke": {
+          "n": 3297,
+          "inside_chain": 17,
+          "inside_gated": 12,
+          "inside_chain_pct": 0.5
+        },
+        "digitised_blocks": {
+          "blocks": 85,
+          "smoke": {
+            "n": 117,
+            "inside_chain": 12,
+            "inside_gated": 9,
+            "n_with_official": 117,
+            "inside_official": 5,
+            "inside_chain_pct": 10.3,
+            "inside_official_pct": 4.3
+          }
+        },
+        "other_blocks": {
+          "blocks": 9235,
+          "smoke": {
+            "n": 3180,
+            "inside_chain": 5,
+            "inside_gated": 3,
+            "inside_chain_pct": 0.2
+          }
+        },
+        "profiles_inside_a_detection": 202,
+        "profiles_inside_a_detection_by_class": {
+          "smoke": 17,
+          "other aerosol": 20,
+          "thin aerosol": 58,
+          "cloud only": 60,
+          "clear": 47,
+          "blind": 0
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "smoke": 8.4,
+          "other aerosol": 9.9,
+          "thin aerosol": 28.7,
+          "cloud only": 29.7,
+          "clear": 23.3,
+          "blind": 0.0
+        }
+      },
+      "buffer_10px": {
+        "profiles": 286695,
+        "smoke": {
+          "n": 3297,
+          "inside_chain": 28,
+          "inside_gated": 18,
+          "inside_chain_pct": 0.8
+        },
+        "digitised_blocks": {
+          "blocks": 85,
+          "smoke": {
+            "n": 117,
+            "inside_chain": 20,
+            "inside_gated": 14,
+            "n_with_official": 117,
+            "inside_official": 9,
+            "inside_chain_pct": 17.1,
+            "inside_official_pct": 7.7
+          }
+        },
+        "other_blocks": {
+          "blocks": 9235,
+          "smoke": {
+            "n": 3180,
+            "inside_chain": 8,
+            "inside_gated": 4,
+            "inside_chain_pct": 0.3
+          }
+        },
+        "profiles_inside_a_detection": 407,
+        "profiles_inside_a_detection_by_class": {
+          "smoke": 28,
+          "other aerosol": 29,
+          "thin aerosol": 110,
+          "cloud only": 129,
+          "clear": 111,
+          "blind": 0
+        },
+        "lidar_class_of_the_profiles_inside_a_detection_pct": {
+          "smoke": 6.9,
+          "other aerosol": 7.1,
+          "thin aerosol": 27.0,
+          "cloud only": 31.7,
+          "clear": 27.3,
+          "blind": 0.0
+        }
+      },
+      "across_track": {
+        "tolerance_km": 0.05,
+        "dist_km_range": "(0, 5]",
+        "rule": "dominant",
+        "unit": "block",
+        "intersections": {
+          "automatic": 17,
+          "official": 6,
+          "shared": 5
+        },
+        "per_block": {
+          "O098629-B036": {
+            "automatic": {
+              "inside": 16,
+              "n": 39,
+              "pct": 41.0
+            },
+            "class": "digitised"
+          },
+          "O099109-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 14,
+              "pct": 92.9
+            },
+            "official": {
+              "inside": 32,
+              "n": 36,
+              "pct": 88.9
+            },
+            "class": "digitised"
+          },
+          "O099124-B035": {
+            "automatic": {
+              "inside": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "official": {
+              "inside": 15,
+              "n": 17,
+              "pct": 88.2
+            },
+            "class": "digitised"
+          },
+          "O099182-B034": {
+            "automatic": {
+              "inside": 13,
+              "n": 13,
+              "pct": 100.0
+            },
+            "official": {
+              "inside": 44,
+              "n": 44,
+              "pct": 100.0
+            },
+            "class": "digitised"
+          },
+          "O099342-B034": {
+            "automatic": {
+              "inside": 44,
+              "n": 64,
+              "pct": 68.8
+            },
+            "official": {
+              "inside": 65,
+              "n": 71,
+              "pct": 91.5
+            },
+            "class": "digitised"
+          },
+          "O098851-B035": {
+            "official": {
+              "inside": 56,
+              "n": 65,
+              "pct": 86.2
+            },
+            "class": "digitised"
+          },
+          "O098324-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 5,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O098404-B034": {
+            "automatic": {
+              "inside": 2,
+              "n": 2,
+              "pct": 100.0
+            },
+            "class": "other"
+          },
+          "O045266-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O046152-B035": {
+            "automatic": {
+              "inside": 1,
+              "n": 2,
+              "pct": 50.0
+            },
+            "class": "other"
+          },
+          "O046574-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 23,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O049707-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 11,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O051053-B034": {
+            "automatic": {
+              "inside": 4,
+              "n": 5,
+              "pct": 80.0
+            },
+            "class": "other"
+          },
+          "O051514-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O055202-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 7,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O056353-B036": {
+            "automatic": {
+              "inside": 3,
+              "n": 4,
+              "pct": 75.0
+            },
+            "official": {
+              "inside": 32,
+              "n": 37,
+              "pct": 86.5
+            },
+            "class": "digitised"
+          },
+          "O056828-B035": {
+            "automatic": {
+              "inside": 0,
+              "n": 8,
+              "pct": 0.0
+            },
+            "class": "other"
+          },
+          "O057347-B034": {
+            "automatic": {
+              "inside": 0,
+              "n": 1,
+              "pct": 0.0
+            },
+            "class": "other"
+          }
+        },
+        "automatic_shared": {
+          "blocks": 5,
+          "pooled_inside": 81,
+          "pooled_n": 104,
+          "pooled_pct": 77.9
+        },
+        "automatic_all": {
+          "blocks": 17,
+          "pooled_inside": 104,
+          "pooled_n": 209,
+          "pooled_pct": 49.8
+        },
+        "official_shared": {
+          "blocks": 5,
+          "pooled_inside": 188,
+          "pooled_n": 205,
+          "pooled_pct": 91.7
+        },
+        "official_all": {
+          "blocks": 6,
+          "pooled_inside": 244,
+          "pooled_n": 270,
+          "pooled_pct": 90.4
+        },
+        "automatic_without_official": {
+          "blocks": 12,
+          "pooled_inside": 23,
+          "pooled_n": 105,
+          "pooled_pct": 21.9
+        },
+        "blocks_of_the_audit": 6,
+        "blocks_added": 12
+      },
+      "blocks_run": {
+        "calx17": 1510,
+        "calx08": 5020,
+        "calx08b": 2341
+      },
+      "blocks_run_total": 8871
+    }
   }
 }

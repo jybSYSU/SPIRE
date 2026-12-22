@@ -1,0 +1,444 @@
+== CALIPSO crossings: 61 profiles in 60 overpasses | product areav1,areav1nb,v11fx,v11fxnb,calx08 | events file calipso_crossings_lib0811_prefilter.csv
+   per event: CALIOP aerosol layers at the candidate profile(s); then the MISR points by distance from the track
+E00 044099 B035 profile 3448  dt +18.3 min, off-track 58.7 km | surface 2.64 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E01 044158 B035 profile 3410  dt +18.4 min, off-track 59.5 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    4: no aerosol layer where they cross the track
+E02 044225 B036 profile 3340  dt +17.9 min, off-track 156.6 km | surface 0.07 km | aer 2.44-2.08 km dust (max ext 0.20); aer 1.90-1.42 km polluted dust (max ext 0.12)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E03 044290 B034 profile 3367  dt +19.3 min, off-track 105.6 km | surface 0.01 km | aer 6.10-5.86 km dust (max ext 0.20); strat 10.06-9.52 km dust (max ext 0.09)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E04 044356 B035 profile 3289  dt +18.6 min, off-track 58.3 km | surface 0.10 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    5: no aerosol layer where they cross the track
+E05 044431 B034 profile 3287  dt +19.4 min, off-track 105.1 km | surface 0.28 km | aer 6.34-5.26 km elevated smoke (max ext 0.21)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E06 044586 B034 profile 3210  dt +19.5 min, off-track 106.1 km | surface 0.01 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E07 044604 B034 profile 3202  dt +19.5 min, off-track 106.0 km | surface 0.01 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E08 044887 B035 profile 3062  dt +18.8 min, off-track 59.1 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E09 044892 B036 profile 3033  dt +18.2 min, off-track 157.4 km | surface 0.11 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    6: no aerosol layer where they cross the track
+E10 044979 B034 profile 3082  dt +19.6 min, off-track 105.6 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E11 045266 B034 profile 3052  dt +19.7 min, off-track 78.8 km | surface 0.15 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n    1 (100% where the lidar saw a layer): median W  0.95 km | inside the layer   0% | W - top  +493 m | W - centroid  +670 m | inside any lidar feature   0%
+      automatic within   10 km: n    1 (100% where the lidar saw a layer): median W  0.95 km | inside the layer   0% | W - top  +493 m | W - centroid  +670 m | inside any lidar feature   0%
+      automatic within   20 km: n    8 ( 12% where the lidar saw a layer): median W  0.95 km | inside the layer   0% | W - top  +493 m | W - centroid  +670 m | inside any lidar feature  50%
+E12 045281 B034 profile 3054  dt +19.7 min, off-track 76.9 km | surface 0.01 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n   40: no aerosol layer where they cross the track
+      automatic within   10 km: n   87: no aerosol layer where they cross the track
+      automatic within   20 km: n  180: no aerosol layer where they cross the track
+E13 045368 B034 profile 3056  dt +19.8 min, off-track 65.1 km | surface 0.11 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n   76: no aerosol layer where they cross the track
+      automatic within   10 km: n  109 (  1% where the lidar saw a layer): median W  0.55 km | inside the layer 100% | W - top  -574 m | W - centroid   -65 m | inside any lidar feature  10%
+      automatic within   20 km: n  274 (  9% where the lidar saw a layer): median W  1.72 km | inside the layer  15% | W - top  +598 m | W - centroid +1107 m | inside any lidar feature   7%
+E14 045435 B036 profile 3008  dt +18.7 min, off-track 155.9 km | surface 0.04 km | aer 6.52-6.04 km dust (max ext 0.10)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E15 045580 B034 profile 3086  dt +19.9 min, off-track 39.1 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E16 045587 B035 profile 3066  dt +19.5 min, off-track 56.4 km | surface 0.03 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: n    1 (100% where the lidar saw a layer): median W  5.54 km | inside the layer   0% | W - top  +880 m | W - centroid +1127 m | inside any lidar feature   0%
+      automatic within   20 km: n    2 (100% where the lidar saw a layer): median W  2.93 km | inside the layer   0% | W - top -1734 m | W - centroid -1487 m | inside any lidar feature   0%
+E17 045621 B036 profile 3032  dt +18.9 min, off-track 154.8 km | surface 0.34 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E18 045813 B035 profile 3132  dt +19.7 min, off-track 69.4 km | surface 0.30 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E19 045883 B036 profile 3120  dt +19.2 min, off-track 153.5 km | surface 0.28 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E20 046152 B035 profile 3276  dt +19.8 min, off-track 96.1 km | surface 0.70 km | aer 2.74-2.62 km dust (max ext 1.89); aer 2.44-1.18 km dust (max ext 13.65)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n    3 ( 67% where the lidar saw a layer): median W  0.77 km | inside the layer  50% | W - top  -773 m | W - centroid  -349 m | inside any lidar feature  67%
+      automatic within   10 km: n    6 ( 50% where the lidar saw a layer): median W  1.04 km | inside the layer  67% | W - top  -501 m | W - centroid   -77 m | inside any lidar feature  50%
+      automatic within   20 km: n   10 ( 40% where the lidar saw a layer): median W  1.13 km | inside the layer  50% | W - top  -408 m | W - centroid   +17 m | inside any lidar feature  60%
+E21 046368 B035 profile 3394  dt +19.9 min, off-track 108.0 km | surface 0.21 km | strat 10.66-9.40 km clean continental (max ext 0.06)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: n    1 (100% where the lidar saw a layer): median W  3.23 km | inside the layer   0% | W - top -7435 m | W - centroid -6785 m | inside any lidar feature   0%
+      automatic within   20 km: n    1 (100% where the lidar saw a layer): median W  3.23 km | inside the layer   0% | W - top -7435 m | W - centroid -6785 m | inside any lidar feature   0%
+E22 046406 B035 profile 3416  dt +19.9 min, off-track 108.9 km | surface 0.55 km | strat 11.50-10.30 km clean continental (max ext 0.12)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E23 046473 B035 profile 3456  dt +19.9 min, off-track 110.8 km | surface 1.40 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E24 046566 B036 profile 3502  dt +19.7 min, off-track 155.7 km | surface 0.47 km | strat 10.96-9.64 km clean continental (max ext 0.11)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E25 046618 B035 profile 3548  dt +19.9 min, off-track 117.4 km | surface 0.00 km | strat 9.10-8.26 km clean continental (max ext 0.08)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E26 055152 B036 profile 3172  dt +19.9 min, off-track 173.4 km | surface 2.39 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E27 055839 B035 profile 3004  dt +19.8 min, off-track 115.3 km | surface 0.09 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E28 055883 B035 profile 3005  dt +19.8 min, off-track 112.2 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n    1: no aerosol layer where they cross the track
+      automatic within   10 km: n    6: no aerosol layer where they cross the track
+      automatic within   20 km: n   46: no aerosol layer where they cross the track
+E29 055943 B036 profile 2995  dt +19.5 min, off-track 161.1 km | surface 0.82 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E30 055993 B035 profile 3012  dt +19.8 min, off-track 108.1 km | surface 0.00 km | aer 1.48-0.04 km clean marine (max ext 0.19)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    1 (100% where the lidar saw a layer): median W  5.76 km | inside the layer   0% | W - top +4277 m | W - centroid +4923 m | inside any lidar feature   0%
+E31 056011 B035 profile 3013  dt +19.8 min, off-track 109.2 km | surface 2.71 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    3: no aerosol layer where they cross the track
+E32 056106 B035 profile 3010  dt +19.8 min, off-track 110.3 km | surface 0.25 km | aer 3.28-2.74 km polluted dust (max ext 0.04)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E33 056147 B035 profile 3036  dt +19.8 min, off-track 111.5 km | surface 0.54 km | aer 10.60-10.30 km dust (max ext 0.02); aer 1.72-0.58 km polluted continental/smoke (max ext 0.34)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: n   42 (100% where the lidar saw a layer): median W  0.98 km | inside the layer 100% | W - top  -377 m | W - centroid  +167 m | inside any lidar feature 100%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n   22 (100% where the lidar saw a layer): median W  0.96 km | inside the layer 100% | W - top  -403 m | W - centroid  +141 m | inside any lidar feature 100%
+E34 056249 B035 profile 3058  dt +19.8 min, off-track 111.3 km | surface 0.84 km | aer 1.54-1.12 km polluted continental/smoke (max ext 0.35)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E35 056342 B035 profile 3084  dt +19.8 min, off-track 111.4 km | surface 0.04 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E36 056353 B036 profile 3074  dt +19.6 min, off-track 159.9 km | surface 0.51 km | aer 2.68-2.26 km polluted dust (max ext 0.04)
+      official  within    5 km: n   37 (100% where the lidar saw a layer): median W  1.28 km | inside the layer  86% | W - top  -282 m | W - centroid  +230 m | inside any lidar feature  86%
+      official  within   10 km: n   58 (100% where the lidar saw a layer): median W  1.35 km | inside the layer  84% | W - top  -227 m | W - centroid  +335 m | inside any lidar feature  84%
+      official  within   20 km: n   68 (100% where the lidar saw a layer): median W  1.30 km | inside the layer  87% | W - top  -243 m | W - centroid  +269 m | inside any lidar feature  87%
+      automatic within    5 km: n    4 (100% where the lidar saw a layer): median W  1.53 km | inside the layer  75% | W - top   -11 m | W - centroid  +500 m | inside any lidar feature  75%
+      automatic within   10 km: n    8 (100% where the lidar saw a layer): median W  1.49 km | inside the layer  88% | W - top   -49 m | W - centroid  +462 m | inside any lidar feature  88%
+      automatic within   20 km: n    9 (100% where the lidar saw a layer): median W  1.48 km | inside the layer  89% | W - top   -57 m | W - centroid  +454 m | inside any lidar feature  89%
+E37 056353 B035 profile 3088  dt +19.8 min, off-track 110.6 km | surface 0.51 km | aer 1.36-0.64 km polluted continental/smoke (max ext 0.31)
+      official  within    5 km: no point
+      official  within   10 km: n    5 (100% where the lidar saw a layer): median W  1.55 km | inside the layer  80% | W - top  -113 m | W - centroid  +411 m | inside any lidar feature  80%
+      official  within   20 km: n   82 (100% where the lidar saw a layer): median W  1.27 km | inside the layer  93% | W - top  -287 m | W - centroid  +172 m | inside any lidar feature  93%
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n   11 (100% where the lidar saw a layer): median W  1.46 km | inside the layer 100% | W - top  -177 m | W - centroid  +323 m | inside any lidar feature 100%
+E38 056382 B036 profile 3084  dt +19.6 min, off-track 158.4 km | surface 0.02 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E39 056404 B035 profile 3106  dt +19.8 min, off-track 109.2 km | surface 0.56 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n    2: no aerosol layer where they cross the track
+      automatic within   10 km: n    7: no aerosol layer where they cross the track
+      automatic within   20 km: n   20: no aerosol layer where they cross the track
+E40 056411 B036 profile 3095  dt +19.6 min, off-track 158.3 km | surface 0.23 km | aer 1.90-1.18 km polluted continental/smoke (max ext 0.16); aer 0.52-0.28 km polluted continental/smoke (max ext 0.15)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E41 056483 B035 profile 3134  dt +19.8 min, off-track 108.0 km | surface 0.41 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E42 056828 B035 profile 3300  dt +19.7 min, off-track 90.0 km | surface 0.00 km | aer 6.16-4.60 km elevated smoke (max ext 0.15)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n    8 (100% where the lidar saw a layer): median W  3.41 km | inside the layer   0% | W - top -2745 m | W - centroid -1916 m | inside any lidar feature  75%
+      automatic within   10 km: n   30 (100% where the lidar saw a layer): median W  3.35 km | inside the layer   0% | W - top -2808 m | W - centroid -1978 m | inside any lidar feature  50%
+      automatic within   20 km: n  100 (100% where the lidar saw a layer): median W  3.17 km | inside the layer   0% | W - top -2994 m | W - centroid -2164 m | inside any lidar feature  22%
+E43 057122 B036 profile 3452  dt +19.0 min, off-track 160.1 km | surface 0.23 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E44 057347 B034 profile 3648  dt +19.9 min, off-track 31.2 km | surface 0.00 km | aer 2.26-1.78 km clean marine (max ext 0.08)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n    1 (100% where the lidar saw a layer): median W  1.12 km | inside the layer   0% | W - top  +120 m | W - centroid  +580 m | inside any lidar feature   0%
+      automatic within   10 km: n   15 ( 87% where the lidar saw a layer): median W  1.22 km | inside the layer   8% | W - top  +222 m | W - centroid  +682 m | inside any lidar feature  80%
+      automatic within   20 km: n   17 ( 76% where the lidar saw a layer): median W  1.22 km | inside the layer   8% | W - top  +222 m | W - centroid  +682 m | inside any lidar feature  82%
+E45 060159 B036 profile 3354  dt +18.8 min, off-track 159.5 km | surface 0.46 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E46 060221 B035 profile 3341  dt +19.2 min, off-track 69.6 km | surface 0.00 km | aer 2.92-2.44 km dusty marine (max ext 0.09)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    5 (100% where the lidar saw a layer): median W  0.33 km | inside the layer   0% | W - top -2585 m | W - centroid -2359 m | inside any lidar feature   0%
+E47 060402 B034 profile 3268  dt +19.8 min, off-track 54.5 km | surface 0.65 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E48 060532 B034 profile 3202  dt +19.8 min, off-track 57.8 km | surface 0.02 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n   14: no aerosol layer where they cross the track
+E49 060619 B034 profile 3166  dt +19.8 min, off-track 63.3 km | surface 0.03 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E50 060681 B034 profile 3143  dt +19.7 min, off-track 67.2 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E51 060973 B036 profile 3009  dt +18.5 min, off-track 159.9 km | surface 0.12 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E52 061197 B034 profile 3054  dt +19.7 min, off-track 75.1 km | surface 0.15 km | aer 2.02-1.60 km polluted continental/smoke (max ext 0.13)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E53 061202 B035 profile 3019  dt +19.0 min, off-track 66.5 km | surface 0.03 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E54 061271 B035 profile 3022  dt +19.0 min, off-track 66.3 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: n    1: no aerosol layer where they cross the track
+      automatic within   20 km: n    4: no aerosol layer where they cross the track
+E55 061301 B035 profile 3024  dt +18.9 min, off-track 67.4 km | surface 0.27 km | strat 10.90-10.24 km polluted dust (max ext 0.05)
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E56 061561 B034 profile 3109  dt +19.6 min, off-track 94.5 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E57 061687 B036 profile 3082  dt +18.3 min, off-track 159.7 km | surface 0.00 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: no point
+E58 061963 B035 profile 3216  dt +18.8 min, off-track 67.1 km | surface 0.12 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: no point
+      automatic within   20 km: n    1: no aerosol layer where they cross the track
+E59 062454 B035 profile 3488  dt +18.8 min, off-track 64.2 km | surface 0.24 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: no point
+      automatic within   10 km: n    1: no aerosol layer where they cross the track
+      automatic within   20 km: n    1: no aerosol layer where they cross the track
+E60 062564 B036 profile 3532  dt +18.2 min, off-track 158.3 km | surface 0.68 km | none
+      official  within    5 km: no point
+      official  within   10 km: no point
+      official  within   20 km: no point
+      automatic within    5 km: n   26: no aerosol layer where they cross the track
+      automatic within   10 km: n   59: no aerosol layer where they cross the track
+      automatic within   20 km: n   89: no aerosol layer where they cross the track
+-- summary: one median per crossing and distance class; unique points (1900 rows for both rules); 'inside' = within the layer of the rule (dominant: largest extinction x thickness; nearest: closest to the MISR height) +- 0.05 km
+   dominant official     0- 5 km:  1 crossings,   37 points | inside the lidar's aerosol layer:  86% of the points,  86% as the mean over crossings | inside any lidar feature, cloud included:  86% of the 37 points with a feature (0% nearest to a cloud layer) | W - top  -258 m (MAD   0) | W - centroid  +254 m
+   dominant official     5-10 km:  1 crossings,   21 points | inside the lidar's aerosol layer:  81% of the points,  81% as the mean over crossings | inside any lidar feature, cloud included:  81% of the 21 points with a feature (0% nearest to a cloud layer) | W - top   -39 m (MAD   0) | W - centroid  +473 m
+   dominant official    10-20 km:  3 crossings,   68 points | inside the lidar's aerosol layer: 100% of the points, 100% as the mean over crossings | inside any lidar feature, cloud included: 100% of the 68 points with a feature (0% nearest to a cloud layer) | W - top  -377 m (MAD  63) | W - centroid  +167 m
+   dominant automatic    0- 5 km:  5 crossings,   16 points | inside the lidar's aerosol layer:  25% of the points,  25% as the mean over crossings | inside any lidar feature, cloud included:  40% of the 121 points with a feature (94% nearest to a cloud layer) | W - top   -11 m (MAD 504) | W - centroid  +500 m
+   dominant automatic    5-10 km:  7 crossings,   42 points | inside the lidar's aerosol layer:  17% of the points,  44% as the mean over crossings | inside any lidar feature, cloud included:  53% of the 151 points with a feature (93% nearest to a cloud layer) | W - top  -314 m (MAD 547) | W - centroid  +110 m
+   dominant automatic   10-20 km:  9 crossings,  128 points | inside the lidar's aerosol layer:  22% of the points,  35% as the mean over crossings | inside any lidar feature, cloud included:  43% of the 403 points with a feature (82% nearest to a cloud layer) | W - top  -333 m (MAD 1505) | W - centroid  +160 m
+   nearest  official     0- 5 km:  1 crossings,   37 points | inside the lidar's aerosol layer:  86% of the points,  86% as the mean over crossings | inside any lidar feature, cloud included:  86% of the 37 points with a feature (0% nearest to a cloud layer) | W - top  -258 m (MAD   0) | W - centroid  +254 m
+   nearest  official     5-10 km:  1 crossings,   21 points | inside the lidar's aerosol layer:  81% of the points,  81% as the mean over crossings | inside any lidar feature, cloud included:  81% of the 21 points with a feature (0% nearest to a cloud layer) | W - top  -159 m (MAD   0) | W - centroid  +393 m
+   nearest  official    10-20 km:  3 crossings,   68 points | inside the lidar's aerosol layer: 100% of the points, 100% as the mean over crossings | inside any lidar feature, cloud included: 100% of the 68 points with a feature (0% nearest to a cloud layer) | W - top  -377 m (MAD  63) | W - centroid  +167 m
+   nearest  automatic    0- 5 km:  5 crossings,   16 points | inside the lidar's aerosol layer:  31% of the points,  35% as the mean over crossings | inside any lidar feature, cloud included:  40% of the 121 points with a feature (94% nearest to a cloud layer) | W - top   -11 m (MAD 252) | W - centroid  +500 m
+   nearest  automatic    5-10 km:  7 crossings,   42 points | inside the lidar's aerosol layer:  17% of the points,  44% as the mean over crossings | inside any lidar feature, cloud included:  53% of the 151 points with a feature (93% nearest to a cloud layer) | W - top  -314 m (MAD 547) | W - centroid  +110 m
+   nearest  automatic   10-20 km:  9 crossings,  128 points | inside the lidar's aerosol layer:  22% of the points,  35% as the mean over crossings | inside any lidar feature, cloud included:  43% of the 403 points with a feature (82% nearest to a cloud layer) | W - top  -333 m (MAD 1505) | W - centroid  +160 m
+   official against automatic on the same crossings, points within 20 km (3): median (official - automatic) +26 m, MAD 8 m; | E33 +0.03 km, E36 -0.18 km, E37 +0.03 km
+   312 points with a lidar layer at the nearest profile (all distances, dominant rule): layer classified as smoke (polluted continental/smoke or elevated smoke) in 67%, polluted dust 21%, dust 8% | a cloud layer above it at 2% of the points

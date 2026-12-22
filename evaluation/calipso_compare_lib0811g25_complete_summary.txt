@@ -1,0 +1,26 @@
+== /mnt/ssd2/minx_auto/results_auto/calipso_compare_lib0811g25_complete.csv: points within 5 km of the track, dominant layer, tolerance 50 m
+   intersections: automatic 10, official 1, shared 1
+
+   event | automatic inside/points (share) | official inside/points (share) | block
+   E011 |    0/1    (  0.0%) |    --            | other
+   E023 |    1/2    ( 50.0%) |    --            | other
+   E029 |    0/23   (  0.0%) |    --            | other
+   E034 |    0/11   (  0.0%) |    --            | other
+   E042 |    4/5    ( 80.0%) |    --            | other
+   E048 |    0/1    (  0.0%) |    --            | other
+   E056 |    0/7    (  0.0%) |    --            | other
+   E068 |    3/4    ( 75.0%) |   32/37   ( 86.5%) | digitised
+   E074 |    0/8    (  0.0%) |    --            | other
+   E077 |    0/1    (  0.0%) |    --            | other
+
+   shared intersections (1)
+      automatic pooled    3/4    =  75.0% | mean over intersections  75.0% | intersections 1
+      official  pooled   32/37   =  86.5% | mean over intersections  86.5% | intersections 1
+
+   all intersections of each source
+      automatic pooled    8/63   =  12.7% | mean over intersections  20.5% | intersections 10
+      official  pooled   32/37   =  86.5% | mean over intersections  86.5% | intersections 1
+
+   class digitised: shared 1, automatic 1, official 1
+      automatic pooled    3/4    =  75.0% | mean over intersections  75.0% | intersections 1
+      official  pooled   32/37   =  86.5% | mean over intersections  86.5% | intersections 1

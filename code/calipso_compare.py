@@ -263,7 +263,7 @@ def main():
                          f" | inside any lidar feature, cloud included: {100 * anyq.in_any.mean():3.0f}% of the {len(anyq)} points with a feature ({100 * anyq.near_kind.eq('cloud').mean():.0f}% nearest to a cloud layer)"
                          f" | W - top {dtop.median():+5.0f} m (MAD {np.median(np.abs(dtop - dtop.median())):3.0f}) | W - centroid {dcen.median():+5.0f} m")
     both = U[U.rule == "dominant"].groupby(["event", "src"]).wwnd.median().unstack("src").dropna()
-    if len(both):
+    if len(both) and {"official", "automatic"} <= set(both.columns):      # tables with one source only (blocks without digitised plumes)
         dd = both.official - both.automatic
         L.append(f"   official against automatic on the same crossings, points within {a.max_dist:g} km ({len(both)}): median (official - automatic) {dd.median():+.0f} m, MAD {np.median(np.abs(dd - dd.median())):.0f} m;"
                  f" | {', '.join(f'E{int(e):02d} {v / 1000:+.2f} km' for e, v in dd.items())}")
