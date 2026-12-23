@@ -2,7 +2,7 @@ sha256  path  size
 c089a07bdd340a77ac5759ab1814b2bc10c11d8992542251fc74956020f83f49  .gitignore  308 bytes
 742fe97764a0def270aba46453b87a087ec85543c86ca02da481981bd0ec16a7  LICENSE  1,631 bytes
 727bce0c4387e187b378645f84e4946b4c8deaac9f11ec9a21ece2003886ce0c  NOTICE.md  270 bytes
-f3ee5ea37e3db9129952e720995be52a7115fcf6c8ab6bfc93e534f4f122c98b  README.md  27,608 bytes
+7e7427dd896198aee84a9e0ab7a35fd5a61f02516bc9a348c7556f42d5a483f6  README.md  28,170 bytes
 9e3a6a40c33d6a34cd24e54e6c49ff10429ad5dd5691be1c64f73cb4a0e8e1ee  code/area_threshold_check.py  4,202 bytes
 4632a3925b9cd70e8c5f62d11cceb395c6d83d37cf4682c4e1e1598ccc5128d6  code/areav1_gate_audit.py  35,674 bytes
 03544d4057d5432e2b4313f53962062fbd932198c61a049dc80d76f082398067  code/audit_gallery.py  11,372 bytes
@@ -89,7 +89,7 @@ be44d705ddc7f8bb5646aaff2cc6e5fe473b4c3c87774f35c8aa449e4562d9ec  code/test_minx
 f5f4f3d407680637f39d886e4dc885aa87337ab13856b42a22d0180f10389e6b  code/verifier.py  4,283 bytes
 76842e21e120231429ec94266cffd38949d76623d2722c7eb16098cb6e94f7a1  evaluation/01_spire_v11_audit.json  97,186 bytes
 d6a89d2c05c2a6c23b01343c96d8a362d36fc70ed79abfb23ebc31811d38529e  evaluation/01_spire_v1_audit.json  7,953 bytes
-0ef0b71db1be5ba9e040b0cdd346ac973022b5551bf32af0ad9e806b016698bf  evaluation/README.md  13,900 bytes
+aada78506267ba934f41f791d500bf8b8ad2e4008dfe3d50bf444c3e508e2acb  evaluation/README.md  14,029 bytes
 02aa640a317dff415550c1994cf4b5ee770cd3af51bde9a345e96e1b3a70eb04  evaluation/answers_user_score.txt  1,144 bytes
 c9f312d9738f488d8091a3be537f3d993b77c81c574d753f0724913e06534312  evaluation/calipso_blind_lib0811_b0.txt  2,571 bytes
 5586c28787c2c6993ae07c5b762ad1981f8b92f26369575e89731be90f7e16e0  evaluation/calipso_blind_lib0811_b10.txt  2,571 bytes
